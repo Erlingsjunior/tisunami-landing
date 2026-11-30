@@ -1,134 +1,124 @@
-import { type FormEvent, useEffect, useRef, useState } from 'react'
-import type { FaseDoGerador } from '@/components/GeradorDeCartao/GeradorDeCartao.types'
+import {
+  type ClipboardEvent,
+  type FormEvent,
+  type KeyboardEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import type { Oceano } from '@/lib/oceano/criarOceano'
 import {
-  entrarNoGerador,
-  gerarCartaoDaEquipe,
-  situacaoDoGerador,
+  abrirCartaoDaEquipe,
+  type CartaoDoTime,
 } from '@/services/cartaoDaEquipe'
-import {
-  type CartaoDaEquipeCampo,
-  type CartaoGerado,
-  cartaoDaEquipeSchema,
-} from '@/services/cartaoDaEquipe.schema'
 import type { CartaoGeradorTemplateProps } from '@/templates/CartaoGeradorTemplate/CartaoGeradorTemplate.types'
 import { montarCartaoDaEquipe } from '@/utils/cartaoDaEquipe'
 import { lerCartaoSalvo, salvarCartao } from '@/utils/cartaoSalvo'
-import { errosPorCampo, lerFormulario } from '@/utils/formulario'
-import { formatarTelefone } from '@/utils/telefone'
 
-type Fase = FaseDoGerador | 'cartao'
+type Fase = 'carregando' | 'codigo' | 'cartao'
+
+// O código só tem letras e números; o resto que a pessoa digitar ou colar é ignorado.
+const limpar = (texto: string) => texto.replace(/[^a-z0-9]/gi, '').toUpperCase()
 
 /**
- * Toda a lógica da tela do gerador: descobre se o navegador já tem um cartão,
- * confere o código da equipe, valida o formulário, pede ao servidor o código
- * assinado do cartão e guarda o resultado neste navegador.
+ * Toda a lógica da tela /cartao: descobre se o navegador já tem um cartão,
+ * cuida das caixas do código (andar, apagar, colar), busca o cartão no
+ * servidor quando o código fica completo e guarda o resultado neste navegador.
  */
 export function useCartaoGerador(dados: CartaoGeradorTemplateProps) {
+  const { tamanho } = dados.gerador
+  const vazio = () => Array.from({ length: tamanho }, () => '')
   const [fase, setFase] = useState<Fase>('carregando')
-  const [cartao, setCartao] = useState<CartaoGerado | null>(null)
-  const [erros, setErros] = useState<
-    Partial<Record<CartaoDaEquipeCampo, string>>
-  >({})
+  const [cartao, setCartao] = useState<CartaoDoTime | null>(null)
+  const [letras, setLetras] = useState<string[]>(vazio)
   const [codigoErrado, setCodigoErrado] = useState(false)
-  const [falhou, setFalhou] = useState(false)
   const [ocupado, setOcupado] = useState(false)
+  const caixas = useRef<(HTMLInputElement | null)[]>([])
   const oceanoRef = useRef<Oceano | null>(null)
 
-  // Pergunta ao servidor em que pé está o gerador: fechado, pedindo o código
-  // ou já liberado para este navegador.
-  const abrirGerador = async () => {
-    setFase('carregando')
-    try {
-      const situacao = await situacaoDoGerador()
-      if (!situacao.ativo) setFase('inativo')
-      else setFase(situacao.liberado ? 'formulario' : 'portao')
-    } catch {
-      setFase('portao')
-    }
-  }
-
   // Na chegada: se este navegador já tem um cartão, é ele que aparece.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: roda uma vez, quando a página abre
   useEffect(() => {
     const salvo = lerCartaoSalvo()
-    if (salvo) {
-      setCartao(salvo)
-      setFase('cartao')
-    } else {
-      abrirGerador()
-    }
+    if (salvo) setCartao(salvo)
+    setFase(salvo ? 'cartao' : 'codigo')
   }, [])
 
-  const aoEntrar = async (evento: FormEvent<HTMLFormElement>) => {
-    evento.preventDefault()
-    if (ocupado) return
-    const codigo = String(
-      new FormData(evento.currentTarget).get('codigo') ?? '',
-    )
+  const focar = (posicao: number) =>
+    caixas.current[Math.max(0, Math.min(posicao, tamanho - 1))]?.focus()
+
+  // Código completo: busca o cartão. Não achou, limpa as caixas e avisa.
+  const buscar = async (codigo: string) => {
     setOcupado(true)
+    setCodigoErrado(false)
+    let achado: CartaoDoTime | null = null
     try {
-      const { liberado } = await entrarNoGerador({ data: { codigo } })
-      setCodigoErrado(!liberado)
-      if (liberado) setFase('formulario')
+      achado = await abrirCartaoDaEquipe({ data: { codigo } })
     } catch {
-      setCodigoErrado(true)
-    } finally {
-      setOcupado(false)
+      achado = null
     }
-  }
-
-  const aoGerar = async (evento: FormEvent<HTMLFormElement>) => {
-    evento.preventDefault()
-    if (ocupado) return
-    const formulario = evento.currentTarget
-    const validacao = cartaoDaEquipeSchema.safeParse(lerFormulario(formulario))
-
-    if (!validacao.success) {
-      const encontrados = errosPorCampo<CartaoDaEquipeCampo>(
-        validacao.error,
-        dados.gerador.formulario.erros,
-      )
-      setErros(encontrados)
-      // Leva o foco ao primeiro campo com problema.
-      const primeiro = Object.keys(encontrados)[0]
-      formulario.querySelector<HTMLElement>(`[name="${primeiro}"]`)?.focus()
+    setOcupado(false)
+    if (achado) {
+      salvarCartao(achado)
+      setCartao(achado)
+      setLetras(vazio())
+      setFase('cartao')
       return
     }
+    setCodigoErrado(true)
+    setLetras(vazio())
+    // As caixas voltam a aceitar digitação no próximo quadro.
+    window.requestAnimationFrame(() => focar(0))
+  }
 
-    setErros({})
-    setFalhou(false)
-    setOcupado(true)
-    try {
-      const resposta = await gerarCartaoDaEquipe({ data: validacao.data })
-      if (resposta.codigo && resposta.dados) {
-        const novo = { ...resposta.dados, codigo: resposta.codigo }
-        salvarCartao(novo)
-        setCartao(novo)
-        setFase('cartao')
-      } else {
-        // O passe da equipe venceu: volta à porta.
-        setFase('portao')
+  // Escreve a partir de uma caixa (uma letra digitada ou um código colado).
+  const escrever = (posicao: number, texto: string) => {
+    const novas = [...letras]
+    const entrada = limpar(texto).slice(0, tamanho - posicao)
+    for (let i = 0; i < entrada.length; i++) novas[posicao + i] = entrada[i]
+    setLetras(novas)
+    setCodigoErrado(false)
+    if (novas.every(Boolean)) buscar(novas.join(''))
+    else focar(posicao + entrada.length)
+  }
+
+  const aoDigitar =
+    (posicao: number) => (evento: FormEvent<HTMLInputElement>) => {
+      const texto = limpar(evento.currentTarget.value)
+      if (!texto) {
+        setLetras(letras.map((letra, i) => (i === posicao ? '' : letra)))
+        return
       }
-    } catch {
-      setFalhou(true)
-    } finally {
-      setOcupado(false)
+      // Se a caixa já tinha letra, vale a que acabou de entrar.
+      escrever(posicao, texto.length > 1 ? texto.slice(-1) : texto)
     }
+
+  const aoTeclar =
+    (posicao: number) => (evento: KeyboardEvent<HTMLInputElement>) => {
+      if (evento.key === 'Backspace' && !letras[posicao] && posicao > 0) {
+        evento.preventDefault()
+        setLetras(letras.map((letra, i) => (i === posicao - 1 ? '' : letra)))
+        focar(posicao - 1)
+      }
+      if (evento.key === 'ArrowLeft') focar(posicao - 1)
+      if (evento.key === 'ArrowRight') focar(posicao + 1)
+    }
+
+  const aoColar = (evento: ClipboardEvent<HTMLInputElement>) => {
+    evento.preventDefault()
+    escrever(0, evento.clipboardData.getData('text'))
   }
 
-  // Corrigiu o campo? O aviso dele some na hora.
-  const aoMudar = (evento: FormEvent<HTMLFormElement>) => {
-    const campo = (evento.target as HTMLInputElement)
-      .name as CartaoDaEquipeCampo
-    if (erros[campo]) setErros((atuais) => ({ ...atuais, [campo]: undefined }))
-  }
+  const registrarCaixa =
+    (posicao: number) => (caixa: HTMLInputElement | null) => {
+      caixas.current[posicao] = caixa
+    }
 
-  // "Gerar outro cartão": o formulário volta, já com os dados do cartão atual.
+  // "Gerar outro cartão": as caixas voltam, vazias.
   const gerarOutro = () => {
-    setErros({})
-    setFalhou(false)
-    abrirGerador()
+    setLetras(vazio())
+    setCodigoErrado(false)
+    setFase('codigo')
+    window.requestAnimationFrame(() => focar(0))
   }
 
   const voltarAoCartao = () => setFase('cartao')
@@ -152,18 +142,15 @@ export function useCartaoGerador(dados: CartaoGeradorTemplateProps) {
     cartaoPronto: mostrandoCartao ? montarCartaoDaEquipe(cartao) : null,
     gerador: {
       ...dados.gerador,
-      fase: fase === 'cartao' ? ('carregando' as const) : fase,
-      inicial: cartao
-        ? { ...cartao, telefone: formatarTelefone(cartao.telefone) }
-        : {},
-      erros,
+      fase: fase === 'codigo' ? ('codigo' as const) : ('carregando' as const),
+      letras,
       codigoErrado,
-      falhou,
       ocupado,
       temCartao: cartao !== null,
-      aoEntrar,
-      aoGerar,
-      aoMudar,
+      registrarCaixa,
+      aoDigitar,
+      aoTeclar,
+      aoColar,
       aoVoltar: voltarAoCartao,
     },
     registrarOceano,

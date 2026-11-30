@@ -1,28 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  cargosDaEquipe,
-  cartaoDaEquipeConteudo,
-  timesDaEquipe,
-} from '@/content/cartaoDaEquipe'
+import { cartaoGeradorConteudo } from '@/content/cartaoGerador'
 import { GeradorDeCartao } from './GeradorDeCartao'
 
 const meta = {
   title: 'Componentes/GeradorDeCartao',
   component: GeradorDeCartao,
   args: {
-    ...cartaoDaEquipeConteudo.gerador,
-    cargos: [...cargosDaEquipe],
-    times: [...timesDaEquipe],
-    fase: 'formulario',
-    inicial: {},
-    erros: {},
+    ...cartaoGeradorConteudo.gerador,
+    fase: 'codigo',
+    letras: ['', '', '', '', '', ''],
     codigoErrado: false,
-    falhou: false,
     ocupado: false,
     temCartao: false,
-    aoEntrar: () => {},
-    aoGerar: () => {},
-    aoMudar: () => {},
+    registrarCaixa: () => () => {},
+    aoDigitar: () => () => {},
+    aoTeclar: () => () => {},
+    aoColar: () => {},
     aoVoltar: () => {},
   },
   parameters: { layout: 'centered' },
@@ -31,22 +24,16 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Formulario: Story = {}
+export const Vazio: Story = {}
 
-export const ComErros: Story = {
-  args: {
-    erros: {
-      nome: cartaoDaEquipeConteudo.gerador.formulario.erros.nomeCurto,
-      telefone:
-        cartaoDaEquipeConteudo.gerador.formulario.erros.telefoneInvalido,
-    },
-  },
+export const Digitando: Story = {
+  args: { letras: ['M', 'M', 'G', '', '', ''] },
 }
-
-export const Portao: Story = { args: { fase: 'portao' } }
 
 export const CodigoErrado: Story = {
-  args: { fase: 'portao', codigoErrado: true },
+  args: { letras: ['X', 'X', 'X', 'X', '0', '0'], codigoErrado: true },
 }
 
-export const Inativo: Story = { args: { fase: 'inativo' } }
+export const Buscando: Story = {
+  args: { letras: ['M', 'M', 'G', 'V', '2', '6'], ocupado: true },
+}

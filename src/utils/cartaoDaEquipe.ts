@@ -1,58 +1,52 @@
 import type { CartaoDeVisitaProps } from '@/components/CartaoDeVisita/CartaoDeVisita.types'
 import { baseDoCartao, paginaDoCartao } from '@/content/cartao'
-import {
-  cargosDaEquipe,
-  cartaoDaEquipeConteudo,
-  timesDaEquipe,
-} from '@/content/cartaoDaEquipe'
+import { cartaoDaEquipeConteudo } from '@/content/cartaoDaEquipe'
 import { SITE } from '@/content/idiomas'
-import type { CartaoGerado } from '@/services/cartaoDaEquipe.schema'
+import type { CartaoDoTime } from '@/services/cartaoDaEquipe'
 import type { CartaoTemplateProps } from '@/templates/CartaoTemplate/CartaoTemplate.types'
 import { formatarTelefone } from './telefone'
 
-const rotuloDe = (
-  lista: readonly { id: string; rotulo: string }[],
-  id: string,
-) => lista.find((item) => item.id === id)?.rotulo ?? id
+/** "Novos negócios · Growth Vendas": função e time, como aparecem no cartão. */
+export const cargoNoCartao = (cartao: CartaoDoTime) =>
+  cartao.time ? `${cartao.funcao} · ${cartao.time}` : cartao.funcao
 
-/** "Frontend · Time TI": o cargo como aparece no cartão. */
-export function cargoNoCartao(cartao: Pick<CartaoGerado, 'cargo' | 'time'>) {
-  const textos = cartaoDaEquipeConteudo.cartao
-  return `${rotuloDe(cargosDaEquipe, cartao.cargo)} · ${textos.time(rotuloDe(timesDaEquipe, cartao.time))}`
-}
-
-/** Monta o cartão de visita de uma pessoa do time a partir do que ela preencheu. */
+/** Monta o cartão de visita de uma pessoa do time a partir do cadastro dela. */
 export function montarCartaoDaEquipe(
-  cartao: CartaoGerado,
+  cartao: CartaoDoTime,
 ): CartaoDeVisitaProps {
   const textos = cartaoDaEquipeConteudo.cartao
+  const { telefone } = cartao
   return {
     ...baseDoCartao,
     nome: cartao.nome,
     cargo: cargoNoCartao(cartao),
     contatos: [
-      { tipo: 'site', ...textos.contatos.site, href: SITE },
-      {
-        tipo: 'telefone',
-        rotulo: textos.contatos.telefone.rotulo,
-        valor: formatarTelefone(cartao.telefone),
-        href: `tel:+${cartao.telefone}`,
-      },
-      { tipo: 'mensagem', ...textos.contatos.mensagem },
+      { tipo: 'site' as const, ...textos.contatos.site, href: SITE },
+      ...(telefone
+        ? [
+            {
+              tipo: 'telefone' as const,
+              rotulo: textos.contatos.telefone.rotulo,
+              valor: formatarTelefone(telefone),
+              href: `tel:+${telefone}`,
+            },
+          ]
+        : []),
+      { tipo: 'mensagem' as const, ...textos.contatos.mensagem },
     ],
     codigo: {
-      conteudo: `${SITE}/cartao/${cartao.codigo}`,
+      conteudo: `${SITE}/cartao/${cartao.codigo.toLowerCase()}`,
       alt: textos.codigoAlt(cartao.nome),
       legenda: textos.codigoLegenda,
     },
-    vcard: { site: SITE, telefone: `+${cartao.telefone}` },
+    vcard: { site: SITE, ...(telefone ? { telefone: `+${telefone}` } : {}) },
     rotulos: { ...baseDoCartao.rotulos, virar: textos.virar(cartao.nome) },
   }
 }
 
 /** A página inteira do cartão de uma pessoa do time: é o que abre pelo QR code. */
 export function montarPaginaDoCartao(
-  cartao: CartaoGerado,
+  cartao: CartaoDoTime,
 ): CartaoTemplateProps {
   const textos = cartaoDaEquipeConteudo.cartao
   const cargo = cargoNoCartao(cartao)

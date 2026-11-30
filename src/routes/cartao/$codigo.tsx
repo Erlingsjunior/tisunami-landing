@@ -4,13 +4,13 @@ import { CartaoTemplate } from '@/templates/CartaoTemplate/CartaoTemplate'
 import { montarPaginaDoCartao } from '@/utils/cartaoDaEquipe'
 
 // O cartão de uma pessoa do time: é o que abre para quem aponta a câmera no
-// QR code. O código do endereço é assinado pelo servidor; se não conferir, a
-// visita segue para a home.
+// QR code. O código do endereço é o código da pessoa no cadastro do time; se não
+// existir, a visita segue para a home.
 export const Route = createFileRoute('/cartao/$codigo')({
   loader: async ({ params }) => {
     const dados = await abrirCartaoDaEquipe({ data: { codigo: params.codigo } })
     if (!dados) throw redirect({ to: '/' })
-    return { ...dados, codigo: params.codigo }
+    return dados
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {}

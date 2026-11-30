@@ -1,20 +1,13 @@
+import { TAMANHO_DO_CODIGO } from '@/services/cartaoDaEquipe'
 import { cartaoGeradorTemplateDataSchema } from '@/templates/CartaoGeradorTemplate/CartaoGeradorTemplate.schema'
 import { paginaDoCartao } from './cartao'
-import {
-  cargosDaEquipe,
-  cartaoDaEquipeConteudo,
-  timesDaEquipe,
-} from './cartaoDaEquipe'
+import { cartaoDaEquipeConteudo } from './cartaoDaEquipe'
 
-/** Conteúdo da tela do gerador, em /cartao. O parse valida no build. */
+/** Conteúdo da tela /cartao. O parse valida no build. */
 export const cartaoGeradorConteudo = cartaoGeradorTemplateDataSchema.parse({
   seo: cartaoDaEquipeConteudo.seo,
   titulo: cartaoDaEquipeConteudo.titulo,
   ...paginaDoCartao,
   gerarOutro: cartaoDaEquipeConteudo.gerarOutro,
-  gerador: {
-    ...cartaoDaEquipeConteudo.gerador,
-    cargos: [...cargosDaEquipe],
-    times: [...timesDaEquipe],
-  },
+  gerador: { ...cartaoDaEquipeConteudo.gerador, tamanho: TAMANHO_DO_CODIGO },
 })
