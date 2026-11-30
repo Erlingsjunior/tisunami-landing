@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 export const iaFirstStyles = {
-  raiz: 'relative overflow-hidden px-5 py-24 sm:px-10 sm:py-36',
+  raiz: 'relative overflow-hidden bg-abismo px-5 py-24 sm:px-10 sm:py-36',
   luz: 'pointer-events-none absolute -right-[25%] top-[8%] size-[80vw] rounded-full bg-[radial-gradient(closest-side,rgb(47_240_222/0.09),transparent)]',
   miolo: 'relative mx-auto flex w-full max-w-[90rem] flex-col gap-16 lg:gap-24',
   cabecalho: 'flex flex-col gap-5',

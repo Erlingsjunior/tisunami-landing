@@ -148,14 +148,19 @@ float fbm(vec2 p) {
 // vem da coordenada contínua: assim o mipmap não cria emenda entre células e
 // o código miúdo, lá longe, vira um grão liso em vez de serrilhar.
 const glifos = /* glsl */ `
-float glifo(vec2 p, float troca) {
+float glifoG(vec2 p, float troca, vec2 gx, vec2 gy) {
   vec2 celula = floor(p);
   float vez = floor(troca + hash(celula * 1.7) * 9.0);
   float indice = floor(hash(celula + vez * 13.1) * 63.99);
   vec2 quadro = vec2(mod(indice, 8.0), floor(indice / 8.0));
-  vec2 dentro = 0.14 + 0.72 * fract(p);
-  vec2 passo = vec2(0.72 / 8.0);
-  return textureGrad(uGlifos, (quadro + dentro) / 8.0, dFdx(p) * passo, dFdy(p) * passo).r;
+  // Janela estreita no quadro do atlas: as letras ficam coladas umas nas outras.
+  vec2 janela = vec2(0.52, 0.72);
+  vec2 dentro = (1.0 - janela) * 0.5 + janela * fract(p);
+  return textureGrad(uGlifos, (quadro + dentro) / 8.0, gx * janela / 8.0, gy * janela / 8.0).r;
+}
+
+float glifo(vec2 p, float troca) {
+  return glifoG(p, troca, dFdx(p), dFdy(p));
 }
 `
 
@@ -170,22 +175,37 @@ varying vec3 vMundo;
 // Texto disposto como código: linhas com recuo, palavras, espaços e linhas em
 // branco, em blocos lado a lado. Cada linha se escreve aos poucos, com o
 // cursor na ponta, e recomeça.
-float codigo(vec2 p) {
+float codigo(vec2 p, vec2 gx, vec2 gy) {
   vec2 celula = floor(p);
   float bloco = floor(celula.x / 54.0);
   float coluna = celula.x - bloco * 54.0;
   float semente = hash(vec2(celula.y, bloco * 7.3));
   float recuo = floor(ruido(vec2(celula.y * 0.35, bloco * 3.1)) * 5.0) * 2.0;
-  float comprimento = 8.0 + floor(semente * 30.0);
-  float temTexto = step(0.14, hash(vec2(celula.y, bloco + 11.0)));
+  float comprimento = 22.0 + floor(semente * 30.0);
+  float temTexto = step(0.07, hash(vec2(celula.y, bloco + 11.0)));
   float c = coluna - recuo;
   float naLinha = step(0.0, c) * step(c, comprimento) * temTexto;
-  float palavra = step(0.34, ruido(vec2(c * 0.6 + semente * 50.0, celula.y * 3.7)));
+  float palavra = step(0.2, ruido(vec2(c * 0.6 + semente * 50.0, celula.y * 3.7)));
   float cursor = fract(uTempo * (0.025 + 0.04 * semente) + semente * 9.0) * (comprimento + 40.0);
+  float escrito = step(c, cursor);
   vec2 f = fract(p);
   float bloquinho = step(0.2, f.x) * step(f.x, 0.8) * step(0.12, f.y) * step(f.y, 0.88);
   float ponta = step(abs(c - floor(cursor)), 0.5) * step(cursor, comprimento + 1.0) * bloquinho;
-  return naLinha * (palavra * step(c, cursor) * glifo(p, 0.0) + ponta * 0.8);
+  // Um fio fino sob cada linha costura as letras: é o que faz disso uma malha.
+  float fio = smoothstep(0.08, 0.0, abs(f.y - 0.08)) * 0.2;
+  return naLinha * (escrito * (palavra * glifoG(p, 0.0, gx, gy) + fio) + ponta * 0.8);
+}
+
+// Uma coluna de caracteres caindo, para um tamanho de célula. A ponta é mais
+// clara e o rastro some para cima.
+float chuvaNoNivel(vec2 ponto, float tamanho, vec2 gx, vec2 gy) {
+  vec2 celula = vec2(tamanho, tamanho * 1.35);
+  vec2 pc = ponto / celula;
+  float sorte = hash(vec2(floor(pc.x), 3.1 + tamanho));
+  float volta = 12.0 + 16.0 * hash(vec2(floor(pc.x), 8.4 + tamanho));
+  float fase = fract((floor(pc.y) + uTempo * (2.4 + 3.6 * sorte)) / volta + sorte * 5.0);
+  float luz = pow(1.0 - fase, 4.0) * 0.6 + smoothstep(0.05, 0.0, fase) * 0.9;
+  return glifoG(pc, uTempo * 0.8, gx / celula, gy / celula) * luz;
 }
 
 vec3 superficie(vec2 b, float detalhe) {
@@ -271,9 +291,20 @@ void main() {
   // onde a lua acende a água, em manchas que vão e vêm. Células compridas em
   // profundidade compensam a vista rasante.
   float calmo = 1.0 - smoothstep(0.05, 0.3, relativa);
-  float visivel = smoothstep(12.0, 21.0, dist) * (1.0 - smoothstep(34.0, 60.0, dist)) * calmo;
-  vec2 pMalha = vec2(vBase.x / 0.3, -vBase.y / 0.95);
-  float texto = codigo(pMalha);
+  float visivel = smoothstep(8.0, 13.0, dist) * (1.0 - smoothstep(130.0, 240.0, dist)) * calmo;
+  // Malha de alta densidade: a célula dobra de largura (e quadruplica em
+  // profundidade, por causa da vista rasante) cada vez que a distância dobra,
+  // então a letra tem sempre o mesmo tamanho miúdo na tela, de perto ao longe.
+  vec2 gxBase = dFdx(vBase);
+  vec2 gyBase = dFdy(vBase);
+  float nivelMar = log2(max(dist, 9.0) / 13.0);
+  float escalaMar = exp2(floor(nivelMar));
+  vec2 celulaMar = vec2(0.14 * escalaMar, -0.4 * escalaMar * escalaMar);
+  float texto = codigo(vBase / celulaMar, gxBase / celulaMar, gyBase / celulaMar);
+  // Na troca de tamanho a malha some por um instante de distância, em vez de
+  // sobrepor dois textos: fica um respiro fino entre uma faixa e outra.
+  float naFaixa = fract(nivelMar);
+  texto *= smoothstep(0.0, 0.07, naFaixa) * (1.0 - smoothstep(0.93, 1.0, naFaixa));
   float luar = pow(brilho, 9.0);
   float lampejo = clamp(pow(brilho, 120.0) * 3.0, 0.0, 1.0);
   float mancha = smoothstep(0.42, 0.7, fbm(vBase * 0.045 + vec2(uTempo * 0.05, -uTempo * 0.03)));
@@ -298,20 +329,22 @@ void main() {
   malha += (nervo * 0.45 + nervoGrande * 1.3 + varredura * 0.1) * calmo;
   cor += vec3(0.3, 1.0, 0.9) * malha * 0.55;
 
-  // Na parede da onda o código escorre: colunas de caracteres descendo, cada
-  // uma no seu passo, com a ponta mais clara e o rastro sumindo para cima.
-  vec2 pParede = vec2(vBase.x / 2.4, altura / 3.1);
-  float sorteParede = hash(vec2(floor(pParede.x), 3.1));
-  float queda = uTempo * (1.8 + 2.8 * sorteParede);
-  float volta = 11.0 + 13.0 * hash(vec2(floor(pParede.x), 8.4));
-  float faseDaQueda = fract((floor(pParede.y) + queda) / volta + sorteParede * 5.0);
-  float rastro = pow(1.0 - faseDaQueda, 4.0);
-  float ponta = smoothstep(0.035, 0.0, faseDaQueda);
+  // Na parede da onda o código escorre desde que ela nasce no horizonte. O
+  // tamanho da célula acompanha a distância: a letra é sempre miúda na tela,
+  // com a onda lá longe ou em cima de quem olha.
+  vec2 pontoParede = vec2(vBase.x, altura);
+  vec2 gxParede = dFdx(pontoParede);
+  vec2 gyParede = dFdy(pontoParede);
+  float nivelParede = log2(max(dist, 10.0) / 22.0);
+  float tamanho = 0.26 * exp2(floor(nivelParede));
+  float chuva = chuvaNoNivel(pontoParede, tamanho, gxParede, gyParede);
+  float trocaNaParede = smoothstep(0.55, 1.0, fract(nivelParede));
+  if (trocaNaParede > 0.0) {
+    chuva = mix(chuva, chuvaNoNivel(pontoParede, tamanho * 2.0, gxParede, gyParede), trocaNaParede);
+  }
   float faixasDeCodigo = smoothstep(0.3, 0.62, fbm(vec2(vBase.x * 0.02, altura * 0.02 - uTempo * 0.05)));
-  float chuva = glifo(pParede, uTempo * 0.8) * (rastro * 0.6 + ponta * 0.9) * (0.35 + 0.65 * faixasDeCodigo);
-  chuva *= smoothstep(0.08, 0.3, relativa) * (1.0 - smoothstep(0.82, 0.97, relativa));
-  chuva *= smoothstep(6.0, 14.0, dist) * (1.0 - smoothstep(120.0, 230.0, dist));
-  cor += mix(vec3(0.2, 0.95, 0.85), vec3(0.85, 1.0, 0.98), ponta) * chuva * 0.8;
+  chuva *= (0.4 + 0.6 * faixasDeCodigo) * smoothstep(0.06, 0.22, relativa) * (1.0 - smoothstep(0.82, 0.97, relativa));
+  cor += mix(vec3(0.2, 0.95, 0.85), vec3(0.85, 1.0, 0.98), smoothstep(0.5, 0.9, chuva)) * chuva * 0.9;
 
   // Por onde a arraia passa, o reflexo do céu e da lua escurece junto.
   cor *= 1.0 - 0.72 * sombraArraia;

@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 export const contatoStyles = {
-  raiz: 'relative overflow-hidden px-5 pt-24 pb-32 sm:px-10 sm:pt-36 sm:pb-48',
+  raiz: 'relative overflow-hidden bg-abismo px-5 pt-24 pb-32 sm:px-10 sm:pt-36 sm:pb-48',
   luz: 'luz-submersa pointer-events-none absolute inset-0',
   // A corrente passa por baixo da seção: é para onde a mensagem vai.
   corrente:

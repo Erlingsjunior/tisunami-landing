@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 // `motion-safe:lg:` liga a corrente: tela larga e movimento permitido.
 // Fora disso (celular ou "reduzir movimento") vira uma pilha comum.
 export const servicosStyles = {
-  raiz: 'relative',
+  raiz: 'relative bg-abismo',
   palco:
     'relative flex flex-col gap-10 px-5 py-24 sm:px-10 sm:py-32 motion-reduce:lg:mx-auto motion-reduce:lg:max-w-[68.75rem] motion-safe:lg:min-h-dvh motion-safe:lg:justify-center motion-safe:lg:gap-[4dvh] motion-safe:lg:overflow-hidden motion-safe:lg:px-0 motion-safe:lg:pt-24 motion-safe:lg:pb-10',
   // Letreiro gigante ao fundo, andando no sentido contrário ao dos painéis.
