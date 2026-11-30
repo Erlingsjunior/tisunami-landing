@@ -33,9 +33,11 @@ export const Route = createRootRoute({
         rel: 'stylesheet',
         href: appCss,
       },
-      // Ainda sem marca própria: um ícone vazio evita que o navegador mostre
-      // o ícone antigo que ficou guardado para este domínio.
-      { rel: 'icon', href: 'data:,' },
+      // A marca na aba do navegador: o T.I dentro da onda.
+      { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+      { rel: 'icon', href: '/icone-96.png', type: 'image/png', sizes: '96x96' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      { rel: 'manifest', href: '/manifest.webmanifest' },
     ],
   }),
   shellComponent: RootDocument,
