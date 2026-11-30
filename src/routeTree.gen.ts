@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CartaoceoRouteImport } from './routes/cartaoceo'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as EsRouteImport } from './routes/es'
+import { Route as PainelRouteImport } from './routes/painel'
 import { Route as CartaoIndexRouteImport } from './routes/cartao/index'
 import { Route as CartaoCodigoRouteImport } from './routes/cartao/$codigo'
 
@@ -36,6 +37,11 @@ const EsRoute = EsRouteImport.update({
   path: '/es',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PainelRoute = PainelRouteImport.update({
+  id: '/painel',
+  path: '/painel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CartaoIndexRoute = CartaoIndexRouteImport.update({
   id: '/cartao/',
   path: '/cartao/',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/cartaoceo': typeof CartaoceoRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/painel': typeof PainelRoute
   '/cartao/$codigo': typeof CartaoCodigoRoute
   '/cartao/': typeof CartaoIndexRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/cartaoceo': typeof CartaoceoRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/painel': typeof PainelRoute
   '/cartao/$codigo': typeof CartaoCodigoRoute
   '/cartao': typeof CartaoIndexRoute
 }
@@ -69,20 +77,36 @@ export interface FileRoutesById {
   '/cartaoceo': typeof CartaoceoRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/painel': typeof PainelRoute
   '/cartao/$codigo': typeof CartaoCodigoRoute
   '/cartao/': typeof CartaoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cartaoceo' | '/en' | '/es' | '/cartao/$codigo' | '/cartao/'
+  fullPaths:
+    | '/'
+    | '/cartaoceo'
+    | '/en'
+    | '/es'
+    | '/painel'
+    | '/cartao/$codigo'
+    | '/cartao/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cartaoceo' | '/en' | '/es' | '/cartao/$codigo' | '/cartao'
+  to:
+    | '/'
+    | '/cartaoceo'
+    | '/en'
+    | '/es'
+    | '/painel'
+    | '/cartao/$codigo'
+    | '/cartao'
   id:
     | '__root__'
     | '/'
     | '/cartaoceo'
     | '/en'
     | '/es'
+    | '/painel'
     | '/cartao/$codigo'
     | '/cartao/'
   fileRoutesById: FileRoutesById
@@ -92,6 +116,7 @@ export interface RootRouteChildren {
   CartaoceoRoute: typeof CartaoceoRoute
   EnRoute: typeof EnRoute
   EsRoute: typeof EsRoute
+  PainelRoute: typeof PainelRoute
   CartaoCodigoRoute: typeof CartaoCodigoRoute
   CartaoIndexRoute: typeof CartaoIndexRoute
 }
@@ -126,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/painel': {
+      id: '/painel'
+      path: '/painel'
+      fullPath: '/painel'
+      preLoaderRoute: typeof PainelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cartao/': {
       id: '/cartao/'
       path: '/cartao'
@@ -148,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   CartaoceoRoute: CartaoceoRoute,
   EnRoute: EnRoute,
   EsRoute: EsRoute,
+  PainelRoute: PainelRoute,
   CartaoCodigoRoute: CartaoCodigoRoute,
   CartaoIndexRoute: CartaoIndexRoute,
 }

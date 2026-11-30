@@ -26,8 +26,10 @@ export const abrirCartaoDaEquipe = createServerFn({ method: 'GET' })
     z.object({ codigo: z.string().max(40) }).parse(dados),
   )
   .handler(async ({ data }): Promise<CartaoDoTime | null> => {
-    const { acharNoTime } = await import('./equipe.servidor')
-    const pessoa = acharNoTime(data.codigo)
+    const { lerArmazem } = await import('./armazem.servidor')
+    const codigo = data.codigo.trim().toUpperCase()
+    const { equipe } = await lerArmazem()
+    const pessoa = equipe.find((outra) => outra.codigo === codigo) ?? null
     if (!pessoa) {
       await new Promise((resolver) => setTimeout(resolver, ESPERA_DO_ERRO))
     }
