@@ -1,12 +1,15 @@
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useEffect, useRef, useState } from 'react'
 import {
   type ContatoCampo,
   contatoMensagemSchema,
 } from '@/services/contato.schema'
-import { enviarContato } from '@/services/enviarContato'
+import { aquecerContato, enviarContato } from '@/services/enviarContato'
 import { errosPorCampo, lerFormulario } from '@/utils/formulario'
 
 type Estado = 'parado' | 'enviando' | 'enviado' | 'falhou'
+
+// Depois deste tempo enviando, o aviso muda para "está demorando".
+const TEMPO_ATE_AVISAR_DEMORA = 5000
 
 /**
  * Lógica do formulário de contato: valida no navegador com o mesmo schema do
@@ -15,6 +18,34 @@ type Estado = 'parado' | 'enviando' | 'enviado' | 'falhou'
 export function useContato(mensagens: Record<string, string>) {
   const [estado, setEstado] = useState<Estado>('parado')
   const [erros, setErros] = useState<Partial<Record<ContatoCampo, string>>>({})
+  const [demorando, setDemorando] = useState(false)
+  const aquecido = useRef(false)
+  const enviando = estado === 'enviando'
+
+  // Enquanto a mensagem sai: se passar de alguns segundos, avisa que está
+  // demorando; e se a pessoa tentar fechar ou atualizar a página, o navegador
+  // pergunta antes, para a mensagem não se perder no meio do caminho.
+  useEffect(() => {
+    if (!enviando) return
+    const espera = window.setTimeout(
+      () => setDemorando(true),
+      TEMPO_ATE_AVISAR_DEMORA,
+    )
+    const aoSair = (evento: BeforeUnloadEvent) => evento.preventDefault()
+    window.addEventListener('beforeunload', aoSair)
+    return () => {
+      window.clearTimeout(espera)
+      window.removeEventListener('beforeunload', aoSair)
+      setDemorando(false)
+    }
+  }, [enviando])
+
+  // Começou a preencher: o servidor já vai acordando.
+  const aoFocar = () => {
+    if (aquecido.current) return
+    aquecido.current = true
+    aquecerContato()
+  }
 
   const aoEnviar = async (evento: FormEvent<HTMLFormElement>) => {
     evento.preventDefault()
@@ -60,8 +91,10 @@ export function useContato(mensagens: Record<string, string>) {
     erros,
     aoEnviar,
     aoMudar,
+    aoFocar,
     escreverOutra,
-    enviando: estado === 'enviando',
+    enviando,
+    demorando,
     enviado: estado === 'enviado',
     falhou: estado === 'falhou',
   }

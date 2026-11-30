@@ -380,7 +380,13 @@ export const homeConteudo = homeTemplateDataSchema.parse({
       },
     },
     opcional: 'opcional',
-    acao: { rotulo: 'Enviar mensagem', enviando: 'Enviando…' },
+    acao: {
+      rotulo: 'Enviar mensagem',
+      enviando: 'Enviando…',
+      aguarde: 'Enviando a sua mensagem. Não feche nem atualize a página.',
+      demora:
+        'Ainda enviando. Está levando mais que o normal, só mais um instante.',
+    },
     sucesso: {
       titulo: 'Mensagem na corrente',
       descricao:

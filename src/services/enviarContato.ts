@@ -24,6 +24,21 @@ const abrirEnvio = createServerFn({ method: 'POST' })
     return { ok: true as const, destino }
   })
 
+const acordar = createServerFn({ method: 'GET' }).handler(async () => ({
+  ok: true as const,
+}))
+
+/**
+ * Acorda o servidor assim que a pessoa começa a preencher o formulário. Na
+ * Vercel a primeira chamada depois de um tempo parado demora mais; feita
+ * aqui, essa espera não cai em cima do clique em "enviar".
+ */
+export function aquecerContato() {
+  acordar().catch(() => {
+    // Não acordou? O envio segue normal, só sem o adiantamento.
+  })
+}
+
 /**
  * Manda a mensagem de contato por e-mail pelo FormSubmit, o mesmo caminho do
  * KARMIKA e da Tagged. O envio sai do navegador: o FormSubmit recusa (403)

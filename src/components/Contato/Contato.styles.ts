@@ -35,7 +35,10 @@ export const contatoStyles = {
     'flex items-baseline gap-5 border-t border-espuma/10 py-5 text-base text-espuma last:border-b sm:text-lg',
   passoOrdem: 'font-mono text-sm text-onda',
   area: 'lg:col-span-8',
-  formulario: 'flex flex-col gap-12',
+  // Durante o envio os campos recuam e travam: fica claro que a mensagem já
+  // saiu das mãos de quem escreveu. O último filho é o rodapé, com o botão.
+  formulario:
+    'flex flex-col gap-12 *:transition-opacity *:duration-300 data-[enviando=true]:[&>*:not(:last-child)]:pointer-events-none data-[enviando=true]:[&>*:not(:last-child)]:opacity-40',
   dupla: 'grid gap-12 sm:grid-cols-2 sm:gap-x-14',
   campo: 'flex min-w-0 flex-col',
   // Mesmo campo, como grupo de opções (fieldset sem a largura mínima do navegador).
@@ -62,8 +65,14 @@ export const contatoStyles = {
   // Armadilha para robôs: fora da tela, fora do teclado e do leitor de tela.
   armadilha: 'absolute -left-[200vw] size-px overflow-hidden opacity-0',
   rodape: 'flex flex-col gap-6 pt-2',
-  acao: 'inline-flex min-h-16 items-center justify-center gap-4 self-start rounded-full bg-onda px-10 text-lg font-semibold text-abismo transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espuma active:scale-[0.98] disabled:cursor-progress disabled:opacity-70 disabled:hover:scale-100 max-sm:w-full',
+  acao: 'inline-flex min-h-16 items-center justify-center gap-4 self-start rounded-full bg-onda px-10 text-lg font-semibold text-abismo transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espuma active:scale-[0.98] disabled:cursor-progress disabled:hover:scale-100 motion-safe:disabled:animate-pulse max-sm:w-full',
   seta: 'size-5',
+  girando: 'size-5 motion-safe:animate-spin',
+  // O aviso de envio: uma gota de luz correndo no trilho e o recado embaixo.
+  aguarde: 'flex max-w-md flex-col gap-3 text-base text-neblina',
+  aguardeTrilho: 'block h-0.5 w-full overflow-hidden rounded-full bg-espuma/15',
+  aguardeBarra:
+    'block h-full w-[30%] rounded-full bg-onda shadow-[0_0_14px_rgb(47_240_222/0.9)] motion-safe:animate-[envio-corre_1.3s_ease-in-out_infinite] motion-reduce:w-full motion-reduce:opacity-60',
   falha:
     'rounded-2xl border border-[#ff8f7a]/40 bg-[#ff8f7a]/10 px-5 py-4 text-base text-[#ffd2c8]',
   sucesso: 'flex flex-col items-start gap-6 border-t border-onda/40 pt-10',

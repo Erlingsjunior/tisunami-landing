@@ -370,7 +370,13 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
       },
     },
     opcional: 'optional',
-    acao: { rotulo: 'Send message', enviando: 'Sending…' },
+    acao: {
+      rotulo: 'Send message',
+      enviando: 'Sending…',
+      aguarde: 'Sending your message. Please do not close or refresh the page.',
+      demora:
+        'Still sending. It is taking longer than usual, just a moment more.',
+    },
     sucesso: {
       titulo: 'Message in the current',
       descricao:

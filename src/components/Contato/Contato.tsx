@@ -77,6 +77,9 @@ export function Contato({
                 className={s.formulario}
                 onSubmit={contato.aoEnviar}
                 onChange={contato.aoMudar}
+                onFocus={contato.aoFocar}
+                aria-busy={contato.enviando}
+                data-enviando={contato.enviando}
                 noValidate
               >
                 <div className={s.dupla}>
@@ -236,21 +239,45 @@ export function Contato({
                     disabled={contato.enviando}
                   >
                     {contato.enviando ? acao.enviando : acao.rotulo}
-                    <svg
-                      className={s.seta}
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M2 8h11m0 0L8.5 3.5M13 8l-4.5 4.5"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    {contato.enviando ? (
+                      <svg
+                        className={s.girando}
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M8 2a6 6 0 1 0 6 6"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    ) : (
+                      <svg
+                        className={s.seta}
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M2 8h11m0 0L8.5 3.5M13 8l-4.5 4.5"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    )}
                   </button>
+                  {contato.enviando ? (
+                    <p className={s.aguarde}>
+                      <span className={s.aguardeTrilho} aria-hidden="true">
+                        <span className={s.aguardeBarra} />
+                      </span>
+                      {contato.demorando ? acao.demora : acao.aguarde}
+                    </p>
+                  ) : null}
                 </div>
               </form>
             )}

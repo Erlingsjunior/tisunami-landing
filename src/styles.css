@@ -259,6 +259,16 @@
   }
 }
 
+/* A gota de luz que corre no trilho enquanto a mensagem de contato sai. */
+@keyframes envio-corre {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 340% 0;
+  }
+}
+
 /* A gota de luz que desce pela divisa do contato. */
 @keyframes divisa-desce {
   0% {

@@ -25,7 +25,15 @@ export const contatoDataSchema = z.object({
     mensagem: campoSchema,
   }),
   opcional: z.string(),
-  acao: z.object({ rotulo: z.string(), enviando: z.string() }),
+  acao: z.object({
+    rotulo: z.string(),
+    /** Texto do botão enquanto a mensagem sai. */
+    enviando: z.string(),
+    /** Aviso embaixo do botão durante o envio. */
+    aguarde: z.string(),
+    /** O mesmo aviso, quando o envio passa de alguns segundos. */
+    demora: z.string(),
+  }),
   sucesso: z.object({
     titulo: z.string(),
     descricao: z.string(),
