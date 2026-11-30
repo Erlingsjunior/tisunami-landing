@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 const tema = { arte: '', laranja: '' }
 
 export const projetosStyles = {
-  raiz: 'relative bg-abismo pt-24 sm:pt-36',
+  raiz: 'relative pt-24 sm:pt-36',
   cabecalho:
     'mx-auto flex w-full max-w-[90rem] flex-col gap-4 px-5 pb-12 sm:px-10 sm:pb-16',
   selo: 'text-[0.6875rem] font-medium uppercase tracking-[0.28em] text-onda sm:text-sm',

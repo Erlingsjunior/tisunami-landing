@@ -56,19 +56,17 @@ export function useHero() {
             .from('[data-hero-sombra]', { autoAlpha: 0, duration: 1.2 }, 0)
             .from(
               '[data-hero-linha]',
-              { yPercent: 120, duration: 1.05, stagger: 0.09 },
+              { yPercent: 140, duration: 1.05, stagger: 0.09 },
               0,
             )
-            // A palavra-chave chega espremida e estoura de largura.
+            // A palavra-chave chega espremida e abre até a largura cheia. Sem
+            // mola: a largura final já é o limite da fonte, e o repique batia
+            // nesse teto e voltava aos trancos.
             .fromTo(
               '[data-hero-destaque]',
               { fontStretch: '62%' },
-              {
-                fontStretch: larguraFinal,
-                duration: 1.6,
-                ease: 'elastic.out(1, 0.4)',
-              },
-              0.35,
+              { fontStretch: larguraFinal, duration: 1.15, ease: 'expo.out' },
+              0.3,
             )
             .from(
               '[data-hero-apoio]',
@@ -141,6 +139,8 @@ export function useHero() {
             evento.preventDefault()
             evento.stopPropagation()
             arremessarTexto()
+            // Um pulso elétrico varre o mar antes de a onda nascer.
+            oceanoRef.current?.dispararPulso()
             rolarAte(destino, DURACAO_DA_CENA)
           }
           acao?.addEventListener('click', tocarCena)

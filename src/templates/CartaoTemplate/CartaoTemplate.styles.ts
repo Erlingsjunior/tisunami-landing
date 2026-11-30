@@ -11,7 +11,7 @@ export const cartaoTemplateStyles = {
     variants: {
       camada: {
         frente: 'top-[12%] opacity-45 [--passo:760px] [--tempo:12s]',
-        fundo: '-top-[8%] opacity-20 [--passo:1560px] [--tempo:34s]',
+        fundo: '-top-[8%] opacity-20 [--passo:1180px] [--tempo:34s]',
       },
     },
   }),

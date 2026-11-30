@@ -20,6 +20,11 @@ export function HomeTemplate(dados: HomeTemplateProps) {
     <div className={s.pagina}>
       <Cabecalho {...tela.cabecalho} aoAbrirSelo={tela.abrirJanelaIaFirst} />
       <main className={s.conteudo}>
+        <div className={s.codigo} aria-hidden="true">
+          <span className={s.lampejo({ vez: 'a' })} />
+          <span className={s.lampejo({ vez: 'b' })} />
+          <span className={s.lampejo({ vez: 'c' })} />
+        </div>
         <Hero {...tela.hero} />
         <NumerosDeck {...tela.numeros} />
         <Servicos {...tela.servicos} />

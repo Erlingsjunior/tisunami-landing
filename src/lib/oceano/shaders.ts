@@ -12,6 +12,10 @@ uniform float uProgresso;
 // Direção da lua, baixa no horizonte. Vem de fora para mudar com o formato da tela.
 uniform vec3 uLuz;
 uniform sampler2D uArraia;
+// Atlas 8×8 de caracteres: a água do T.I.Sunami é feita de código.
+uniform sampler2D uGlifos;
+// Pulso elétrico disparado no clique: -1 parado, 0 a 1 enquanto varre o mar.
+uniform float uPulso;
 #define LUZ uLuz
 
 const float PI = 3.14159265;
@@ -139,12 +143,50 @@ float fbm(vec2 p) {
 }
 `
 
+// Um caractere do atlas por célula. Cada célula troca de letra no seu ritmo e
+// só o miolo do quadro é usado, para a letra vizinha não vazar. O gradiente
+// vem da coordenada contínua: assim o mipmap não cria emenda entre células e
+// o código miúdo, lá longe, vira um grão liso em vez de serrilhar.
+const glifos = /* glsl */ `
+float glifo(vec2 p, float troca) {
+  vec2 celula = floor(p);
+  float vez = floor(troca + hash(celula * 1.7) * 9.0);
+  float indice = floor(hash(celula + vez * 13.1) * 63.99);
+  vec2 quadro = vec2(mod(indice, 8.0), floor(indice / 8.0));
+  vec2 dentro = 0.14 + 0.72 * fract(p);
+  vec2 passo = vec2(0.72 / 8.0);
+  return textureGrad(uGlifos, (quadro + dentro) / 8.0, dFdx(p) * passo, dFdy(p) * passo).r;
+}
+`
+
 export const fragmentoMar = /* glsl */ `
 precision highp float;
 ${comum}
 ${ruido}
+${glifos}
 varying vec2 vBase;
 varying vec3 vMundo;
+
+// Texto disposto como código: linhas com recuo, palavras, espaços e linhas em
+// branco, em blocos lado a lado. Cada linha se escreve aos poucos, com o
+// cursor na ponta, e recomeça.
+float codigo(vec2 p) {
+  vec2 celula = floor(p);
+  float bloco = floor(celula.x / 54.0);
+  float coluna = celula.x - bloco * 54.0;
+  float semente = hash(vec2(celula.y, bloco * 7.3));
+  float recuo = floor(ruido(vec2(celula.y * 0.35, bloco * 3.1)) * 5.0) * 2.0;
+  float comprimento = 8.0 + floor(semente * 30.0);
+  float temTexto = step(0.14, hash(vec2(celula.y, bloco + 11.0)));
+  float c = coluna - recuo;
+  float naLinha = step(0.0, c) * step(c, comprimento) * temTexto;
+  float palavra = step(0.34, ruido(vec2(c * 0.6 + semente * 50.0, celula.y * 3.7)));
+  float cursor = fract(uTempo * (0.025 + 0.04 * semente) + semente * 9.0) * (comprimento + 40.0);
+  vec2 f = fract(p);
+  float bloquinho = step(0.2, f.x) * step(f.x, 0.8) * step(0.12, f.y) * step(f.y, 0.88);
+  float ponta = step(abs(c - floor(cursor)), 0.5) * step(cursor, comprimento + 1.0) * bloquinho;
+  return naLinha * (palavra * step(c, cursor) * glifo(p, 0.0) + ponta * 0.8);
+}
 
 vec3 superficie(vec2 b, float detalhe) {
   vec3 d = desloca(b);
@@ -225,6 +267,52 @@ void main() {
   // Na parede da onda a lua está atrás: lá o reflexo quase some.
   float espelho = 1.0 - 0.88 * smoothstep(0.03, 0.3, perfilGigante(vBase));
   cor += vec3(0.8, 1.0, 0.97) * (pow(brilho, 420.0) * 4.0 + pow(brilho, 60.0) * 0.1) * espelho;
+  // Mar digital. A superfície é uma página de código miúdo, que só se mostra
+  // onde a lua acende a água, em manchas que vão e vêm. Células compridas em
+  // profundidade compensam a vista rasante.
+  float calmo = 1.0 - smoothstep(0.05, 0.3, relativa);
+  float visivel = smoothstep(12.0, 21.0, dist) * (1.0 - smoothstep(34.0, 60.0, dist)) * calmo;
+  vec2 pMalha = vec2(vBase.x / 0.3, -vBase.y / 0.95);
+  float texto = codigo(pMalha);
+  float luar = pow(brilho, 9.0);
+  float lampejo = clamp(pow(brilho, 120.0) * 3.0, 0.0, 1.0);
+  float mancha = smoothstep(0.42, 0.7, fbm(vBase * 0.045 + vec2(uTempo * 0.05, -uTempo * 0.03)));
+
+  // De tempos em tempos um pulso elétrico vem do fundo em direção a quem olha:
+  // uma frente trêmula, em trechos, que acende o código por onde passa.
+  float tremor = (ruido(vec2(vBase.x * 0.5, uTempo * 4.0)) - 0.5) * 1.6;
+  float ciclo = uTempo / 8.0;
+  float adiante = vBase.y - mix(-95.0, 24.0, fract(ciclo)) + tremor;
+  float trecho = smoothstep(0.5, 0.72, ruido(vec2(vBase.x * 0.045 + floor(ciclo) * 9.7, 2.0)));
+  float choque = (adiante > 0.0 ? exp(-adiante * adiante * 2.5) : exp(adiante * 0.3)) * trecho;
+  float nervo = exp(-adiante * adiante * 40.0) * trecho;
+
+  // No clique, um pulso só, enorme: sai de quem olha e varre o mar inteiro
+  // até o horizonte, chamando a onda.
+  float ligado = step(0.0, uPulso) * (1.0 - smoothstep(0.7, 1.0, uPulso));
+  float alem = length(vBase - cameraPosition.xz) - uPulso * 620.0 + tremor * 2.0;
+  float varredura = (alem < 0.0 ? exp(alem * 0.07) : exp(-alem * alem * 0.8)) * ligado;
+  float nervoGrande = exp(-alem * alem * 6.0) * ligado;
+
+  float malha = texto * visivel * (0.05 + 0.6 * luar * mancha + 0.4 * lampejo + 1.3 * choque + 1.7 * varredura);
+  malha += (nervo * 0.45 + nervoGrande * 1.3 + varredura * 0.1) * calmo;
+  cor += vec3(0.3, 1.0, 0.9) * malha * 0.55;
+
+  // Na parede da onda o código escorre: colunas de caracteres descendo, cada
+  // uma no seu passo, com a ponta mais clara e o rastro sumindo para cima.
+  vec2 pParede = vec2(vBase.x / 2.4, altura / 3.1);
+  float sorteParede = hash(vec2(floor(pParede.x), 3.1));
+  float queda = uTempo * (1.8 + 2.8 * sorteParede);
+  float volta = 11.0 + 13.0 * hash(vec2(floor(pParede.x), 8.4));
+  float faseDaQueda = fract((floor(pParede.y) + queda) / volta + sorteParede * 5.0);
+  float rastro = pow(1.0 - faseDaQueda, 4.0);
+  float ponta = smoothstep(0.035, 0.0, faseDaQueda);
+  float faixasDeCodigo = smoothstep(0.3, 0.62, fbm(vec2(vBase.x * 0.02, altura * 0.02 - uTempo * 0.05)));
+  float chuva = glifo(pParede, uTempo * 0.8) * (rastro * 0.6 + ponta * 0.9) * (0.35 + 0.65 * faixasDeCodigo);
+  chuva *= smoothstep(0.08, 0.3, relativa) * (1.0 - smoothstep(0.82, 0.97, relativa));
+  chuva *= smoothstep(6.0, 14.0, dist) * (1.0 - smoothstep(120.0, 230.0, dist));
+  cor += mix(vec3(0.2, 0.95, 0.85), vec3(0.85, 1.0, 0.98), ponta) * chuva * 0.8;
+
   // Por onde a arraia passa, o reflexo do céu e da lua escurece junto.
   cor *= 1.0 - 0.72 * sombraArraia;
 
@@ -272,6 +360,7 @@ float hash(vec2 p) {
   return fract(p.x * p.y);
 }
 
+${glifos}
 void main() {
   vec3 dir = normalize(vDirecao);
   vec3 cor = ceu(dir);
@@ -311,6 +400,14 @@ void main() {
     float nucleo = smoothstep(0.0032, 0.0, length(d)) + exp(-dot(d, d) / 0.000018) * 0.35;
     vec3 corDaCauda = mix(vec3(0.94, 1.0, 0.98), vec3(0.2, 0.8, 0.78), ao);
     cor += (corDaCauda * cauda + vec3(1.0, 1.0, 0.98) * nucleo * 1.2) * brilho;
+    // O rastro é pó estelar de código: caracteres miúdos que cintilam num
+    // cone que abre atrás da cabeça e se apaga.
+    vec2 pPoeira = dir.xy * 150.0;
+    float grao = hash(floor(pPoeira) + volta * 3.7);
+    float cone = smoothstep(0.004 + 0.034 * ao, 0.0, fora) * step(0.0, atras);
+    float cintilaPoeira = 0.55 + 0.45 * sin(uTempo * 9.0 + grao * 40.0);
+    float poeira = glifo(pPoeira, uTempo * 2.0) * step(0.4, grao) * cone * pow(1.0 - ao, 1.3);
+    cor += vec3(0.5, 1.0, 0.93) * poeira * cintilaPoeira * brilho * 0.85;
   }
   gl_FragColor = vec4(revela(cor), 1.0);
 }
@@ -331,6 +428,7 @@ export const fragmentoCortina = /* glsl */ `
 precision highp float;
 ${comum}
 ${ruido}
+${glifos}
 uniform float uProporcao;
 varying vec2 vUv;
 
@@ -367,6 +465,16 @@ void main() {
   agua += vec3(0.008, 0.3, 0.28) * (1.0 - smoothstep(0.0, 0.4, atras)) * (0.4 + 0.6 * fios);
   vec3 branco = vec3(0.82, 0.96, 0.95);
   vec3 cor = mix(agua, branco, espuma);
+
+  // A água que quebra também é código: colunas de caracteres caem com ela,
+  // claras sobre a água escura e como tinta sobre a espuma.
+  vec2 pCodigo = vec2(p.x * 46.0, vUv.y * 28.0);
+  float sorteCodigo = hash(vec2(floor(pCodigo.x), 6.2));
+  float desceCodigo = uTempo * (3.0 + 4.0 * sorteCodigo) + q * 46.0;
+  float faseCodigo = fract((floor(pCodigo.y) + desceCodigo) / (9.0 + 12.0 * hash(vec2(floor(pCodigo.x), 2.7))) + sorteCodigo * 5.0);
+  float letras = glifo(pCodigo, uTempo * 0.9) * (pow(1.0 - faseCodigo, 3.0) * 0.75 + smoothstep(0.05, 0.0, faseCodigo));
+  cor += vec3(0.25, 1.0, 0.9) * letras * 0.6 * (1.0 - espuma);
+  cor = mix(cor, vec3(0.02, 0.3, 0.33), clamp(letras, 0.0, 1.0) * espuma * 0.7);
 
   // Respingos à frente da água: riscos irregulares, em cachos.
   float grao = ruido(vec2(p.x * 95.0, p.y * 26.0 + queda * 11.0));

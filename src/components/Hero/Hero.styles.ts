@@ -12,9 +12,11 @@ export const heroStyles = {
     'aguarda-js relative z-10 mx-auto flex h-full w-full max-w-[90rem] flex-col justify-end gap-5 px-5 pb-[13dvh] sm:gap-6 sm:px-10 lg:justify-center lg:pb-0 lg:pt-16',
   selo: 'text-[0.6875rem] font-medium uppercase tracking-[0.28em] text-onda sm:text-sm',
   titulo:
-    'font-display text-[clamp(2.25rem,min(9.6vw,13.6dvh),8.75rem)] font-black uppercase leading-[0.98] tracking-[-0.02em] text-espuma [font-stretch:100%] lg:[font-stretch:110%] text-balance',
-  // A máscara corta a linha na entrada; a folga em cima preserva os acentos.
-  mascara: '-mt-[0.2em] block overflow-hidden pt-[0.2em] pb-[0.03em]',
+    'font-display text-[clamp(2.25rem,min(9.6vw,12.4dvh),8.75rem)] font-black uppercase leading-[0.98] tracking-[-0.02em] text-espuma [font-stretch:100%] lg:[font-stretch:110%] text-balance',
+  // A máscara corta a linha na entrada; a folga em cima preserva os acentos
+  // e a de baixo, a cedilha. As margens negativas mantêm o entrelinha.
+  mascara:
+    '-mt-[0.2em] -mb-[0.15em] block overflow-hidden pt-[0.2em] pb-[0.18em]',
   linha: cva('block will-change-transform', {
     variants: {
       destaque: {

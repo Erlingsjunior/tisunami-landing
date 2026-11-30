@@ -165,19 +165,39 @@
   }
 
   /*
-   * Fios de água correndo sem parar. --passo é o comprimento de uma onda e
+   * Fios de água correndo sem parar, escritos em código: o texto segue a
+   * curva da onda. --passo é o comprimento de uma onda e
    * --tempo quanto ela leva para passar; camadas com valores diferentes dão
    * profundidade à corrente.
    */
   .linhas-de-corrente {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q160 0 320 60 T640 60' fill='none' stroke='%232ff0de' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 120'%3E%3Cpath id='c' d='M0 60 Q160 0 320 60 T640 60' fill='none'/%3E%3Ctext font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='8.4' fill='%232ff0de'%3E%3CtextPath href='%23c' startOffset='4' textLength='652' lengthAdjust='spacing'%3Econst onda = (ti) =&gt; fluxo(ti).map(ia =&gt; humano(ia)).deploy(); if (pronto) { producao.push(onda) } // 0110 t.i.sunami%3C/textPath%3E%3C/text%3E%3C/svg%3E");
     background-repeat: repeat-x;
-    background-size: var(--passo, 760px) 100%;
+    background-position: 0 50%;
+    background-size: var(--passo, 760px) auto;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .linhas-de-corrente {
       animation: corrente-corre var(--tempo, 14s) linear infinite;
+    }
+  }
+
+  /*
+   * O fundo das seções ainda é mar: de vez em quando um trecho de código
+   * acende lá embaixo e apaga. Camadas com --atraso e --tempo diferentes
+   * fazem os lampejos surgirem em lugares e horas diferentes.
+   */
+  .codigo-no-fundo {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1180 860'%3E%3Cg font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='13' fill='%232ff0de'%3E%3Ctext x='70' y='96'%3Econst onda = await fluxo(dados)%3C/text%3E%3Ctext x='70' y='116'%3Eonda.map(ia =&gt; humano(ia))%3C/text%3E%3Ctext x='650' y='262'%3Eif (pronto) { deploy(producao) }%3C/text%3E%3Ctext x='270' y='470'%3Efunction tisunami(ti) {%3C/text%3E%3Ctext x='290' y='490'%3Ereturn ti.semParar()%3C/text%3E%3Ctext x='270' y='510'%3E}%3C/text%3E%3Ctext x='830' y='640'%3E0110 1001 // t.i.sunami%3C/text%3E%3Ctext x='96' y='772'%3Eexport default fluxo%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-size: 1180px 860px;
+    opacity: 0.07;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .codigo-no-fundo {
+      opacity: 0;
+      animation: codigo-acende var(--tempo, 11s) ease-in-out var(--atraso, 0s) infinite;
     }
   }
 
@@ -233,6 +253,17 @@
   }
   50% {
     transform: translateY(-10px) rotateZ(0.6deg);
+  }
+}
+
+@keyframes codigo-acende {
+  0%,
+  34%,
+  100% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.34;
   }
 }
 

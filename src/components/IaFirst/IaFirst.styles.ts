@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 export const iaFirstStyles = {
-  raiz: 'relative overflow-hidden bg-abismo px-5 py-24 sm:px-10 sm:py-36',
+  raiz: 'relative overflow-hidden px-5 py-24 sm:px-10 sm:py-36',
   luz: 'pointer-events-none absolute -right-[25%] top-[8%] size-[80vw] rounded-full bg-[radial-gradient(closest-side,rgb(47_240_222/0.09),transparent)]',
   miolo: 'relative mx-auto flex w-full max-w-[90rem] flex-col gap-16 lg:gap-24',
   cabecalho: 'flex flex-col gap-5',
@@ -19,6 +19,18 @@ export const iaFirstStyles = {
   esteira: 'relative grid list-none gap-12 p-0 lg:grid-cols-3 lg:gap-10',
   trilho:
     'pointer-events-none absolute bg-espuma/15 max-lg:bottom-0 max-lg:left-[17px] max-lg:top-0 max-lg:w-px lg:left-1/2 lg:top-[17px] lg:h-px lg:w-screen lg:-translate-x-1/2',
+  // A mesma linha de fluxo do resto do site acompanha o trilho, em duas camadas.
+  fluxo: cva(
+    'linhas-de-corrente absolute inset-x-0 top-1/2 -translate-y-1/2 max-lg:hidden',
+    {
+      variants: {
+        camada: {
+          frente: 'h-36 opacity-35 [--passo:760px] [--tempo:12s]',
+          fundo: 'h-56 opacity-15 [--passo:1180px] [--tempo:26s]',
+        },
+      },
+    },
+  ),
   // --fluxo (0 a 1) é animado pelo hook; sem JS o trilho já nasce cheio.
   corrente:
     'absolute inset-0 bg-onda shadow-[0_0_18px_rgb(47_240_222/0.85)] [--fluxo:1] max-lg:origin-top max-lg:[scale:1_var(--fluxo)] lg:origin-left lg:[scale:var(--fluxo)_1]',

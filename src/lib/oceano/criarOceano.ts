@@ -1,6 +1,7 @@
 import {
   BackSide,
   DoubleSide,
+  LinearMipmapLinearFilter,
   Mesh,
   PerspectiveCamera,
   PlaneGeometry,
@@ -23,6 +24,8 @@ import {
 export type Oceano = {
   /** 0 = mar calmo; 1 = a onda gigante sobre a câmera. */
   definirProgresso: (valor: number) => void
+  /** Solta um pulso elétrico que varre o mar de quem olha até o horizonte. */
+  dispararPulso: () => void
   /** Posição do ponteiro, de -1 a 1 em cada eixo. */
   definirPonteiro: (x: number, y: number) => void
   iniciar: () => void
@@ -38,6 +41,9 @@ export type OpcoesOceano = {
 }
 
 const limitar = (v: number) => Math.min(1, Math.max(0, v))
+
+/** Segundos que o pulso elétrico do clique leva para cruzar o mar. */
+const DURACAO_DO_PULSO = 1.7
 
 /** smoothstep do GLSL, para a câmera acompanhar as curvas do shader. */
 function suave(inicio: number, fim: number, v: number) {
@@ -63,6 +69,11 @@ export function criarOceano(
   const alvo = new Vector3()
 
   const luz = new Vector3()
+  // Atlas de caracteres do mar digital. Com mipmaps e filtro anisotrópico o
+  // código miúdo não serrilha na água vista de lado.
+  const glifos = new TextureLoader().load('/texturas/glifos.png')
+  glifos.minFilter = LinearMipmapLinearFilter
+  glifos.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
   const uniformes = {
     uTempo: { value: movimento ? 0 : 12 },
     uProgresso: { value: 0 },
@@ -70,6 +81,9 @@ export function criarOceano(
     uProporcao: { value: 1 },
     // Silhueta da arraia vista de cima; vira sombra sob a água calma.
     uArraia: { value: new TextureLoader().load('/texturas/arraia.png') },
+    // Atlas de caracteres do mar digital.
+    uGlifos: { value: glifos },
+    uPulso: { value: -1 },
   }
 
   // Mar grande o bastante para a onda ser vista nascendo a centenas de metros.
@@ -125,6 +139,7 @@ export function criarOceano(
   let ponteiroX = 0
   let ponteiroY = 0
   let rodando = false
+  let pulso = -1
   let quadro = 0
   let ultimo = 0
 
@@ -192,6 +207,12 @@ export function criarOceano(
     const dt = Math.min(0.05, (agora - ultimo) / 1000 || 0)
     ultimo = agora
     uniformes.uTempo.value += dt
+    // O pulso do clique cruza o mar em pouco mais de um segundo e meio.
+    if (pulso >= 0) {
+      pulso += dt / DURACAO_DO_PULSO
+      if (pulso >= 1) pulso = -1
+      uniformes.uPulso.value = pulso
+    }
     const suaviza = Math.min(1, dt * 7)
     progresso += (progressoAlvo - progresso) * suaviza
     ponteiroX += (ponteiroAlvoX - ponteiroX) * Math.min(1, dt * 3)
@@ -215,6 +236,9 @@ export function criarOceano(
         progresso = progressoAlvo
         desenhar()
       }
+    },
+    dispararPulso() {
+      if (movimento) pulso = 0
     },
     definirPonteiro(x, y) {
       if (!movimento) return
@@ -242,6 +266,7 @@ export function criarOceano(
       geometriaCortina.dispose()
       materialCortina.dispose()
       uniformes.uArraia.value.dispose()
+      glifos.dispose()
       renderer.dispose()
     },
   }

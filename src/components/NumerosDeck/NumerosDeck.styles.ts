@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 export const numerosDeckStyles = {
-  raiz: 'relative overflow-hidden bg-abismo px-5 pt-24 pb-28 sm:px-10 sm:pt-32 sm:pb-36 lg:py-24',
+  raiz: 'relative overflow-hidden px-5 pt-24 pb-28 sm:px-10 sm:pt-32 sm:pb-36 lg:py-24',
   luz: 'luz-submersa pointer-events-none absolute inset-0',
   miolo:
     'relative mx-auto flex w-full max-w-[90rem] flex-col gap-12 lg:grid lg:min-h-[calc(100dvh-12rem)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:content-center lg:items-center lg:gap-x-16 lg:gap-y-6',

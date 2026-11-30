@@ -9,7 +9,7 @@ export const rodapeStyles = {
     variants: {
       camada: {
         frente: 'top-[10%] opacity-45 [--passo:760px] [--tempo:12s]',
-        fundo: '-top-[10%] opacity-20 [--passo:1560px] [--tempo:34s]',
+        fundo: '-top-[10%] opacity-20 [--passo:1180px] [--tempo:34s]',
       },
     },
   }),

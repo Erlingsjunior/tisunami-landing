@@ -38,6 +38,8 @@ export function IaFirst({
 
         <ol className={s.esteira} data-ia-esteira>
           <li className={s.trilho} aria-hidden="true" data-ia-trilho>
+            <span className={s.fluxo({ camada: 'fundo' })} />
+            <span className={s.fluxo({ camada: 'frente' })} />
             <span className={s.corrente} data-ia-corrente />
           </li>
           {etapas.map((etapa, indice) => (
