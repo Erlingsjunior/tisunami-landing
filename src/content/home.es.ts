@@ -275,6 +275,49 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
       'IA first',
     ],
   },
+  faq: {
+    id: 'perguntas',
+    selo: 'Preguntas frecuentes',
+    titulo: 'Preguntas directas, respuestas directas',
+    descricao: 'Lo que más nos preguntan antes de empezar un proyecto.',
+    itens: [
+      {
+        pergunta: '¿Qué es T.I.Sunami?',
+        resposta:
+          'Una consultoría de TI IA first: un equipo pequeño y extremadamente veloz que construye software web y móvil, chatbots, juegos en el navegador y design systems, y conduce la transformación digital de empresas.',
+      },
+      {
+        pergunta: '¿Qué significa ser IA first?',
+        resposta:
+          'Usamos IA donde más rinde: creación de componentes, pruebas de concepto rápidas, código que no va a producción y tests. Lo que va a producción siempre pasa por la reevaluación rigurosa de nuestro equipo técnico, de nivel especialista.',
+      },
+      {
+        pergunta: '¿La IA escribe el código que va a producción?',
+        resposta:
+          'Acelera el camino, pero no decide sola. Todo el código de producción es reevaluado por especialistas antes de salir al aire.',
+      },
+      {
+        pergunta: '¿Qué tipo de proyectos hacen?',
+        resposta:
+          'Seis frentes: software web (CRM, atención y gestión), software móvil, juegos que corren en el navegador con Three.js, chatbots con la voz de la marca, transformación digital con equipo completo y design system de cero a producción.',
+      },
+      {
+        pergunta: '¿Cuánto tiempo lleva construir un design system?',
+        resposta:
+          'Depende del tamaño del sistema. Nuestra referencia: llevamos a código los 84 componentes complejos de la plataforma +Unimed en 16 días, y ya entregamos más de 800 componentes en 4 design systems construidos desde cero.',
+      },
+      {
+        pergunta: '¿Tienen productos propios?',
+        resposta:
+          'Sí, tres: Tagged, plataforma cívica con IA; KARMIKA, MMORPG en tiempo real en el navegador; y PRUMO, gestión de obras desde la propia obra.',
+      },
+      {
+        pergunta: '¿Cómo empieza un proyecto?',
+        resposta:
+          'Nos cuentas lo que necesitas por el formulario de contacto, lo leemos y respondemos a tu correo, y agendamos una conversación para diseñar la solución.',
+      },
+    ],
+  },
   contato: {
     id: 'contato',
     selo: 'Contacto',
@@ -335,6 +378,7 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
       { rotulo: 'Qué hacemos', href: '#servicos' },
       { rotulo: 'Hecho en casa', href: '#projetos' },
       { rotulo: 'IA first', href: '#ia-first' },
+      { rotulo: 'Preguntas', href: '#perguntas' },
       { rotulo: 'Contacto', href: '#contato' },
     ],
     marca: pt.rodape.marca,

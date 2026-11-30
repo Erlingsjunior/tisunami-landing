@@ -9,6 +9,7 @@ const IMAGEM = `${SITE}/marca/previa-tisunami.png`
 export function cabecaDaHome(
   idioma: Idioma,
   seo: { titulo: string; descricao: string },
+  perguntas: { pergunta: string; resposta: string }[],
 ) {
   const endereco = `${SITE}${idiomas[idioma].caminho}`
   return {
@@ -28,6 +29,19 @@ export function cabecaDaHome(
       { name: 'twitter:title', content: seo.titulo },
       { name: 'twitter:description', content: seo.descricao },
       { name: 'twitter:image', content: IMAGEM },
+      // As perguntas frequentes também em dados estruturados (schema.org).
+      {
+        'script:ld+json': {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          inLanguage: idiomas[idioma].lang,
+          mainEntity: perguntas.map((item) => ({
+            '@type': 'Question',
+            name: item.pergunta,
+            acceptedAnswer: { '@type': 'Answer', text: item.resposta },
+          })),
+        },
+      },
     ],
     links: [
       { rel: 'canonical', href: endereco },

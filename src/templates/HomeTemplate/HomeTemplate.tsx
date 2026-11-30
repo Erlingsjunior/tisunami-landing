@@ -1,6 +1,7 @@
 import { Cabecalho } from '@/components/Cabecalho/Cabecalho'
 import { Contato } from '@/components/Contato/Contato'
 import { Faixa } from '@/components/Faixa/Faixa'
+import { Faq } from '@/components/Faq/Faq'
 import { Hero } from '@/components/Hero/Hero'
 import { IaFirst } from '@/components/IaFirst/IaFirst'
 import { Janela } from '@/components/Janela/Janela'
@@ -26,6 +27,7 @@ export function HomeTemplate(dados: HomeTemplateProps) {
         <Projetos {...tela.projetos} />
         <IaFirst {...tela.iaFirst} />
         <Faixa {...tela.faixa} />
+        <Faq {...tela.faq} />
         <Contato {...tela.contato} />
       </main>
       <Rodape {...tela.rodape} />

@@ -5,7 +5,8 @@ import { HomeTemplate } from '@/templates/HomeTemplate/HomeTemplate'
 
 // A rota só roteia: entrega os dados ao template e renderiza.
 export const Route = createFileRoute('/')({
-  head: () => cabecaDaHome(homeConteudo.idioma, homeConteudo.seo),
+  head: () =>
+    cabecaDaHome(homeConteudo.idioma, homeConteudo.seo, homeConteudo.faq.itens),
   component: Home,
 })
 

@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { cabecalhoDataSchema } from '@/components/Cabecalho/Cabecalho.schema'
 import { contatoDataSchema } from '@/components/Contato/Contato.schema'
 import { faixaDataSchema } from '@/components/Faixa/Faixa.schema'
+import { faqDataSchema } from '@/components/Faq/Faq.schema'
 import { heroDataSchema } from '@/components/Hero/Hero.schema'
 import { iaFirstDataSchema } from '@/components/IaFirst/IaFirst.schema'
 import { janelaDataSchema } from '@/components/Janela/Janela.schema'
@@ -23,6 +24,7 @@ export const homeTemplateDataSchema = z.object({
   servicos: servicosDataSchema,
   iaFirst: iaFirstDataSchema,
   faixa: faixaDataSchema,
+  faq: faqDataSchema,
   contato: contatoDataSchema,
   rodape: rodapeDataSchema,
   projetos: projetosDataSchema,

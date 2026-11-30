@@ -280,6 +280,49 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
       'AI first',
     ],
   },
+  faq: {
+    id: 'perguntas',
+    selo: 'Frequently asked questions',
+    titulo: 'Straight questions, straight answers',
+    descricao: 'What people ask us most before starting a project.',
+    itens: [
+      {
+        pergunta: 'What is T.I.Sunami?',
+        resposta:
+          'An AI-first IT consultancy: a small, extremely fast team that builds web and mobile software, chatbots, browser games and design systems, and leads the digital transformation of companies.',
+      },
+      {
+        pergunta: 'What does AI first mean?',
+        resposta:
+          'We use AI where it pays off most: building components, fast proofs of concept, code that does not go to production, and tests. What goes to production always goes through a rigorous review by our specialist-level technical team.',
+      },
+      {
+        pergunta: 'Does AI write the code that goes to production?',
+        resposta:
+          'It speeds up the path, but it does not decide alone. All production code is reviewed by specialists before it goes live.',
+      },
+      {
+        pergunta: 'What kind of projects do you take on?',
+        resposta:
+          'Six fronts: web software (CRMs, customer service and management), mobile software, games that run in the browser with Three.js, chatbots in your brand voice, digital transformation with a full team, and design systems from zero to production.',
+      },
+      {
+        pergunta: 'How long does it take to build a design system?',
+        resposta:
+          'It depends on the size of the system. Our reference: we took the 84 complex components of the +Unimed platform to code in 16 days, and we have delivered more than 800 components across 4 design systems built from scratch.',
+      },
+      {
+        pergunta: 'Do you have products of your own?',
+        resposta:
+          'Yes, three: Tagged, a civic platform with AI; KARMIKA, a real-time MMORPG in the browser; and PRUMO, construction management straight from the site.',
+      },
+      {
+        pergunta: 'How does a project start?',
+        resposta:
+          'You tell us what you need through the contact form, we read it and reply by e-mail, and we book a call to design the solution.',
+      },
+    ],
+  },
   contato: {
     id: 'contato',
     selo: 'Contact',
@@ -340,6 +383,7 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
       { rotulo: 'What we do', href: '#servicos' },
       { rotulo: 'Made in-house', href: '#projetos' },
       { rotulo: 'AI first', href: '#ia-first' },
+      { rotulo: 'Questions', href: '#perguntas' },
       { rotulo: 'Contact', href: '#contato' },
     ],
     marca: pt.rodape.marca,

@@ -290,6 +290,49 @@ export const homeConteudo = homeTemplateDataSchema.parse({
       'IA first',
     ],
   },
+  faq: {
+    id: 'perguntas',
+    selo: 'Perguntas frequentes',
+    titulo: 'Perguntas diretas, respostas diretas',
+    descricao: 'O que mais nos perguntam antes de começar um projeto.',
+    itens: [
+      {
+        pergunta: 'O que é a T.I.Sunami?',
+        resposta:
+          'Uma consultoria de T.I. IA first: um time pequeno e extremamente veloz que constrói software web e mobile, chatbots, games no navegador e design systems, e conduz a transformação digital de empresas.',
+      },
+      {
+        pergunta: 'O que significa ser IA first?',
+        resposta:
+          'Usamos IA onde ela rende mais: criação de componentes, POCs rápidas, código que não vai para produção e testes. O que vai para produção sempre passa pela reavaliação criteriosa do nosso time técnico, de nível especialista.',
+      },
+      {
+        pergunta: 'A IA escreve o código que vai para produção?',
+        resposta:
+          'Ela acelera o caminho, mas não decide sozinha. Todo código de produção é reavaliado por especialistas antes de ir ao ar.',
+      },
+      {
+        pergunta: 'Que tipo de projeto vocês fazem?',
+        resposta:
+          'Seis frentes: software web (CRMs, atendimento e gestão), software mobile, games que rodam no navegador com Three.js, chatbots com a voz da marca, transformação digital com time completo e design system do zero à produção.',
+      },
+      {
+        pergunta: 'Quanto tempo leva para construir um design system?',
+        resposta:
+          'Depende do tamanho do sistema. Nossa referência: levamos para código os 84 componentes complexos da plataforma +Unimed em 16 dias, e já entregamos mais de 800 componentes em 4 design systems construídos do zero.',
+      },
+      {
+        pergunta: 'Vocês têm produtos próprios?',
+        resposta:
+          'Sim, três: Tagged, plataforma cívica com IA; KARMIKA, MMORPG em tempo real no navegador; e PRUMO, gestão de obras direto do canteiro.',
+      },
+      {
+        pergunta: 'Como começa um projeto?',
+        resposta:
+          'Você conta o que precisa pelo formulário de contato, a gente lê e responde no seu e-mail e marcamos uma conversa para desenhar a solução.',
+      },
+    ],
+  },
   contato: {
     id: 'contato',
     selo: 'Contato',
@@ -349,6 +392,7 @@ export const homeConteudo = homeTemplateDataSchema.parse({
       { rotulo: 'O que fazemos', href: '#servicos' },
       { rotulo: 'Feito em casa', href: '#projetos' },
       { rotulo: 'IA first', href: '#ia-first' },
+      { rotulo: 'Perguntas', href: '#perguntas' },
       { rotulo: 'Contato', href: '#contato' },
     ],
     marca: {

@@ -5,7 +5,12 @@ import { HomeTemplate } from '@/templates/HomeTemplate/HomeTemplate'
 
 // A mesma home, em outro idioma: a rota só entrega o conteúdo traduzido.
 export const Route = createFileRoute('/en')({
-  head: () => cabecaDaHome(homeConteudoEn.idioma, homeConteudoEn.seo),
+  head: () =>
+    cabecaDaHome(
+      homeConteudoEn.idioma,
+      homeConteudoEn.seo,
+      homeConteudoEn.faq.itens,
+    ),
   component: Home,
 })
 
