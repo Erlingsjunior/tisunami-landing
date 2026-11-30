@@ -1,5 +1,5 @@
 import { useCartaoDeVisita } from '@/hooks/useCartaoDeVisita'
-import { tracosDoIcone } from './CartaoDeVisita.icones'
+import { tracosDaAcao, tracosDoIcone } from './CartaoDeVisita.icones'
 import { cartaoDeVisitaStyles as s } from './CartaoDeVisita.styles'
 import type { CartaoDeVisitaProps } from './CartaoDeVisita.types'
 
@@ -7,6 +7,7 @@ import type { CartaoDeVisitaProps } from './CartaoDeVisita.types'
 export function CartaoDeVisita(dados: CartaoDeVisitaProps) {
   const {
     marca,
+    simbolo,
     selo,
     nome,
     cargo,
@@ -21,10 +22,13 @@ export function CartaoDeVisita(dados: CartaoDeVisitaProps) {
 
   return (
     <div className={s.raiz}>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: o clique aqui só amplia a área de toque; pelo teclado o cartão vira pelos botões de dentro */}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: os botões de virar, aqui dentro, respondem a Enter e Espaço */}
       <div
         ref={cartao.palcoRef}
         className={s.palco}
         data-saindo={cartao.saindo}
+        onClick={cartao.aoClicarNoCartao}
       >
         <div className={s.boia}>
           <div className={s.inclina}>
@@ -32,8 +36,8 @@ export function CartaoDeVisita(dados: CartaoDeVisitaProps) {
               <button
                 type="button"
                 className={s.frente}
-                onClick={cartao.virar}
                 inert={cartao.virado}
+                data-escondida={cartao.virado}
                 aria-label={rotulos.virar}
               >
                 <span className={s.corrente} aria-hidden="true">
@@ -51,27 +55,40 @@ export function CartaoDeVisita(dados: CartaoDeVisitaProps) {
                   decoding="async"
                 />
                 <span className={s.dica}>
-                  <svg
-                    className={s.dicaIcone}
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M20 11a8 8 0 0 0-14.500-4.500L4 8" />
-                    <path d="M4 4v4h4" />
-                    <path d="M4 13a8 8 0 0 0 14.500 4.500L20 16" />
-                    <path d="M20 20v-4h-4" />
-                  </svg>
-                  {rotulos.dica}
+                  <Icone tracos={tracosDaAcao.virar} className={s.dicaIcone} />
+                  <span className={s.dicaToque}>{rotulos.dica}</span>
+                  <span className={s.dicaMouse}>{rotulos.dicaMouse}</span>
                 </span>
               </button>
 
-              <div className={s.verso} inert={!cartao.virado}>
+              <div
+                className={s.verso}
+                inert={!cartao.virado}
+                data-escondida={!cartao.virado}
+              >
                 <span className={s.brilho} aria-hidden="true" />
+
+                <div className={s.cabeca}>
+                  <img
+                    className={s.simbolo}
+                    src={simbolo.src}
+                    alt={simbolo.alt}
+                    width={simbolo.largura}
+                    height={simbolo.altura}
+                    decoding="async"
+                  />
+                  <button
+                    type="button"
+                    className={s.voltar}
+                    aria-label={rotulos.voltar}
+                  >
+                    <Icone
+                      tracos={tracosDaAcao.virar}
+                      className={s.voltarIcone}
+                    />
+                  </button>
+                </div>
+
                 <div className={s.topo}>
                   <div className={s.identidade}>
                     <p className={s.cargo}>{cargo}</p>
@@ -80,34 +97,6 @@ export function CartaoDeVisita(dados: CartaoDeVisitaProps) {
                       <span className={s.empresaNome}>{empresa}</span> ·{' '}
                       {assinatura}
                     </p>
-                    <ul className={s.contatos}>
-                      {contatos.map((contato) => (
-                        <li key={contato.tipo} className={s.contato}>
-                          <svg
-                            className={s.contatoIcone}
-                            role="img"
-                            aria-label={contato.rotulo}
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            {tracosDoIcone[contato.tipo].map((traco) => (
-                              <path key={traco} d={traco} />
-                            ))}
-                          </svg>
-                          {contato.href ? (
-                            <a className={s.contatoLink} href={contato.href}>
-                              {contato.valor}
-                            </a>
-                          ) : (
-                            <span>{contato.valor}</span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
                   </div>
 
                   <div className={s.codigo}>
@@ -122,6 +111,68 @@ export function CartaoDeVisita(dados: CartaoDeVisitaProps) {
                     </div>
                     <p className={s.codigoLegenda}>{codigo.legenda}</p>
                   </div>
+
+                  <ul className={s.contatos}>
+                    {contatos.map((contato) => (
+                      <li key={contato.tipo}>
+                        {contato.href ? (
+                          <a
+                            className={s.contato}
+                            href={contato.href}
+                            title={contato.valor}
+                            data-nao-vira
+                          >
+                            <span className={s.contatoBolha}>
+                              <Icone
+                                tracos={tracosDoIcone[contato.tipo]}
+                                className={s.contatoIcone}
+                              />
+                            </span>
+                            <span className={s.contatoRotulo}>
+                              {contato.rotulo}
+                            </span>
+                            <span className={s.contatoTexto}>
+                              {contato.valor}
+                            </span>
+                          </a>
+                        ) : (
+                          <span className={s.contato} title={contato.valor}>
+                            <span className={s.contatoBolha}>
+                              <Icone
+                                tracos={tracosDoIcone[contato.tipo]}
+                                className={s.contatoIcone}
+                              />
+                            </span>
+                            <span className={s.contatoRotulo}>
+                              {contato.rotulo}
+                            </span>
+                            <span className={s.contatoTexto}>
+                              {contato.valor}
+                            </span>
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                    <li className={s.soEmPe}>
+                      <button
+                        type="button"
+                        className={s.contato}
+                        onClick={cartao.salvarContato}
+                        title={rotulos.salvar}
+                        data-nao-vira
+                      >
+                        <span className={s.contatoBolha}>
+                          <Icone
+                            tracos={tracosDaAcao.salvar}
+                            className={s.contatoIcone}
+                          />
+                        </span>
+                        <span className={s.contatoRotulo}>
+                          {rotulos.salvarCurto}
+                        </span>
+                      </button>
+                    </li>
+                  </ul>
                 </div>
 
                 <div className={s.acoes}>
@@ -129,67 +180,27 @@ export function CartaoDeVisita(dados: CartaoDeVisitaProps) {
                     type="button"
                     className={s.salvar}
                     onClick={cartao.salvarContato}
+                    data-nao-vira
                   >
-                    <svg
+                    <Icone
+                      tracos={tracosDaAcao.salvar}
                       className={s.botaoIcone}
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M12 4v11" />
-                      <path d="m7 11 5 5 5-5" />
-                      <path d="M5 20h14" />
-                    </svg>
+                    />
                     {rotulos.salvar}
                   </button>
                   <a
                     className={s.entrar}
                     href={destino}
                     onClick={cartao.entrarNoSite}
+                    data-nao-vira
                   >
                     {rotulos.entrar}
-                    <svg
+                    <Icone
+                      tracos={tracosDaAcao.seta}
                       className={s.entrarSeta}
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M5 12h14" />
-                      <path d="m13 6 6 6-6 6" />
-                    </svg>
+                    />
                   </a>
                 </div>
-
-                <button
-                  type="button"
-                  className={s.voltar}
-                  onClick={cartao.virar}
-                  aria-label={rotulos.voltar}
-                >
-                  <svg
-                    className={s.voltarIcone}
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M20 11a8 8 0 0 0-14.500-4.500L4 8" />
-                    <path d="M4 4v4h4" />
-                    <path d="M4 13a8 8 0 0 0 14.500 4.500L20 16" />
-                    <path d="M20 20v-4h-4" />
-                  </svg>
-                </button>
               </div>
             </div>
           </div>
@@ -215,5 +226,25 @@ export function CartaoDeVisita(dados: CartaoDeVisitaProps) {
         </svg>
       </div>
     </div>
+  )
+}
+
+// Ícone de contorno, sempre decorativo: o texto ao lado é quem dá o nome.
+function Icone({ tracos, className }: { tracos: string[]; className: string }) {
+  return (
+    <svg
+      className={className}
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {tracos.map((traco) => (
+        <path key={traco} d={traco} />
+      ))}
+    </svg>
   )
 }

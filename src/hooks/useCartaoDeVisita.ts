@@ -20,6 +20,7 @@ export function useCartaoDeVisita({
   empresa,
   vcard,
   destino,
+  aoVirar,
 }: CartaoDeVisitaProps) {
   const palcoRef = useRef<HTMLDivElement>(null)
   const [virado, setVirado] = useState(false)
@@ -74,7 +75,18 @@ export function useCartaoDeVisita({
     }
   }, [])
 
-  const virar = () => setVirado((estava) => !estava)
+  const virar = () => {
+    setVirado((estava) => !estava)
+    aoVirar?.()
+  }
+
+  // O cartão inteiro vira com um clique ou toque. Os botões de virar não têm
+  // clique próprio: o deles sobe até aqui. Links e ações do verso, marcados
+  // com data-nao-vira, fazem só o próprio trabalho.
+  const aoClicarNoCartao = (evento: MouseEvent<HTMLElement>) => {
+    if ((evento.target as Element).closest('[data-nao-vira]')) return
+    virar()
+  }
 
   // Baixa um .vcf: o celular abre direto na agenda, já com os campos preenchidos.
   const salvarContato = () => {
@@ -117,7 +129,7 @@ export function useCartaoDeVisita({
     palcoRef,
     virado,
     saindo,
-    virar,
+    aoClicarNoCartao,
     salvarContato,
     entrarNoSite,
     aoCobrirATela,

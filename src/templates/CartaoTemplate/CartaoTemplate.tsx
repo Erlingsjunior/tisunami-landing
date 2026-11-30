@@ -1,4 +1,5 @@
 import { CartaoDeVisita } from '@/components/CartaoDeVisita/CartaoDeVisita'
+import { OceanoCanvas } from '@/components/OceanoCanvas/OceanoCanvas'
 import { useCartao } from '@/hooks/useCartao'
 import { cartaoTemplateStyles as s } from './CartaoTemplate.styles'
 import type { CartaoTemplateProps } from './CartaoTemplate.types'
@@ -9,12 +10,10 @@ export function CartaoTemplate(dados: CartaoTemplateProps) {
 
   return (
     <div className={s.pagina}>
-      <div className={s.fundo} aria-hidden="true" />
-      <div className={s.luz} aria-hidden="true" />
-      <div className={s.corrente} aria-hidden="true">
-        <span className={s.fio({ camada: 'fundo' })} />
-        <span className={s.fio({ camada: 'frente' })} />
+      <div className={s.mar}>
+        <OceanoCanvas aoCriar={tela.registrarOceano} />
       </div>
+      <div className={s.veu} aria-hidden="true" />
 
       <header className={s.topo}>
         <a
@@ -32,7 +31,7 @@ export function CartaoTemplate(dados: CartaoTemplateProps) {
 
       <main className={s.conteudo}>
         <h1 className={s.titulo}>{tela.titulo}</h1>
-        <CartaoDeVisita {...tela.cartao} />
+        <CartaoDeVisita {...tela.cartao} aoVirar={tela.pulsarOMar} />
       </main>
     </div>
   )

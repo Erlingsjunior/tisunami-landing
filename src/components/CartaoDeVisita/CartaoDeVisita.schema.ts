@@ -16,14 +16,19 @@ export const vcardSchema = z.object({
   linkedin: z.url().optional(),
 })
 
+const imagemSchema = z.object({
+  src: z.string(),
+  alt: z.string(),
+  largura: z.number(),
+  altura: z.number(),
+})
+
 /** Fonte única de verdade dos dados que CartaoDeVisita recebe. */
 export const cartaoDeVisitaDataSchema = z.object({
-  marca: z.object({
-    src: z.string(),
-    alt: z.string(),
-    largura: z.number(),
-    altura: z.number(),
-  }),
+  /** A marca inteira, na frente. */
+  marca: imagemSchema,
+  /** Só o símbolo, no alto do verso quando o cartão está em pé. */
+  simbolo: imagemSchema,
   selo: z.string(),
   nome: z.string(),
   cargo: z.string(),
@@ -37,9 +42,14 @@ export const cartaoDeVisitaDataSchema = z.object({
   destino: z.string(),
   rotulos: z.object({
     virar: z.string(),
+    /** Convite para virar, para quem toca na tela. */
     dica: z.string(),
+    /** O mesmo convite, para quem usa mouse. */
+    dicaMouse: z.string(),
     voltar: z.string(),
     salvar: z.string(),
+    /** Nome curto de "salvar", para o botão redondo do cartão em pé. */
+    salvarCurto: z.string(),
     entrar: z.string(),
   }),
 })

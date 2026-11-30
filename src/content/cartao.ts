@@ -22,6 +22,12 @@ export const cartaoConteudo = cartaoTemplateDataSchema.parse({
       largura: 1200,
       altura: 878,
     },
+    simbolo: {
+      src: '/marca/simbolo-tisunami.webp',
+      alt: 'T.I.Sunami',
+      largura: 1276,
+      altura: 660,
+    },
     selo: 'IA first',
     nome: 'Erling Sriubas',
     cargo: 'Diretor e CEO',
@@ -52,8 +58,10 @@ export const cartaoConteudo = cartaoTemplateDataSchema.parse({
     rotulos: {
       virar: 'Virar o cartão e ver os contatos de Erling Sriubas',
       dica: 'Toque para virar',
+      dicaMouse: 'Clique para virar',
       voltar: 'Virar o cartão de volta para a frente',
       salvar: 'Salvar contato',
+      salvarCurto: 'Salvar',
       entrar: 'Entrar no site',
     },
   },

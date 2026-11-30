@@ -1,5 +1,17 @@
 import type { TipoDeContato } from './CartaoDeVisita.types'
 
+/** Traços (24×24, só contorno) dos ícones das ações do cartão. */
+export const tracosDaAcao = {
+  virar: [
+    'M20 11a8 8 0 0 0-14.500-4.500L4 8',
+    'M4 4v4h4',
+    'M4 13a8 8 0 0 0 14.500 4.500L20 16',
+    'M20 20v-4h-4',
+  ],
+  salvar: ['M12 4v11', 'm7 11 5 5 5-5', 'M5 20h14'],
+  seta: ['M5 12h14', 'm13 6 6 6-6 6'],
+}
+
 /** Traços (24×24, só contorno) do ícone de cada tipo de contato. */
 export const tracosDoIcone: Record<TipoDeContato, string[]> = {
   site: [
