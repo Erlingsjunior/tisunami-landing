@@ -33,13 +33,19 @@ export const cartaoConteudo = cartaoTemplateDataSchema.parse({
     cargo: 'Diretor e CEO',
     empresa: 'T.I.Sunami',
     assinatura: 'Consultoria de T.I. IA first',
-    // WhatsApp, LinkedIn e e-mail entram aqui (e no vcard) quando forem públicos.
+    // LinkedIn e e-mail entram aqui (e no vcard) quando forem públicos.
     contatos: [
       {
         tipo: 'site',
         rotulo: 'Site',
         valor: 'tisunami.com',
         href: 'https://www.tisunami.com',
+      },
+      {
+        tipo: 'telefone',
+        rotulo: 'Ligar',
+        valor: '+55 11 99568-2825',
+        href: 'tel:+5511995682825',
       },
       {
         tipo: 'mensagem',
@@ -53,7 +59,7 @@ export const cartaoConteudo = cartaoTemplateDataSchema.parse({
       alt: 'QR code que abre este cartão: tisunami.com/cartao',
       legenda: 'Aponte a câmera e leve este cartão',
     },
-    vcard: { site: 'https://www.tisunami.com' },
+    vcard: { site: 'https://www.tisunami.com', telefone: '+5511995682825' },
     destino: '/',
     rotulos: {
       virar: 'Virar o cartão e ver os contatos de Erling Sriubas',
@@ -61,6 +67,7 @@ export const cartaoConteudo = cartaoTemplateDataSchema.parse({
       dicaMouse: 'Clique para virar',
       voltar: 'Virar o cartão de volta para a frente',
       salvar: 'Salvar contato',
+      salvarMouse: 'Baixar contato',
       salvarCurto: 'Salvar',
       entrar: 'Entrar no site',
     },

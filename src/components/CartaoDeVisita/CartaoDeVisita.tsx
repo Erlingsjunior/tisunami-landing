@@ -56,8 +56,8 @@ export function CartaoDeVisita(dados: CartaoDeVisitaProps) {
                 />
                 <span className={s.dica}>
                   <Icone tracos={tracosDaAcao.virar} className={s.dicaIcone} />
-                  <span className={s.dicaToque}>{rotulos.dica}</span>
-                  <span className={s.dicaMouse}>{rotulos.dicaMouse}</span>
+                  <span className={s.soNoToque}>{rotulos.dica}</span>
+                  <span className={s.soNoMouse}>{rotulos.dicaMouse}</span>
                 </span>
               </button>
 
@@ -68,138 +68,141 @@ export function CartaoDeVisita(dados: CartaoDeVisitaProps) {
               >
                 <span className={s.brilho} aria-hidden="true" />
 
-                <div className={s.cabeca}>
-                  <img
-                    className={s.simbolo}
-                    src={simbolo.src}
-                    alt={simbolo.alt}
-                    width={simbolo.largura}
-                    height={simbolo.altura}
-                    decoding="async"
-                  />
-                  <button
-                    type="button"
-                    className={s.voltar}
-                    aria-label={rotulos.voltar}
-                  >
-                    <Icone
-                      tracos={tracosDaAcao.virar}
-                      className={s.voltarIcone}
+                <div className={s.miolo}>
+                  <div className={s.cabeca}>
+                    <img
+                      className={s.simbolo}
+                      src={simbolo.src}
+                      alt={simbolo.alt}
+                      width={simbolo.largura}
+                      height={simbolo.altura}
+                      decoding="async"
                     />
-                  </button>
-                </div>
-
-                <div className={s.topo}>
-                  <div className={s.identidade}>
-                    <p className={s.cargo}>{cargo}</p>
-                    <p className={s.nome}>{nome}</p>
-                    <p className={s.empresa}>
-                      <span className={s.empresaNome}>{empresa}</span> ·{' '}
-                      {assinatura}
-                    </p>
-                  </div>
-
-                  <div className={s.codigo}>
-                    <div className={s.codigoMoldura}>
-                      <img
-                        className={s.codigoImagem}
-                        src={codigo.src}
-                        alt={codigo.alt}
-                        width="29"
-                        height="29"
+                    <button
+                      type="button"
+                      className={s.voltar}
+                      aria-label={rotulos.voltar}
+                    >
+                      <Icone
+                        tracos={tracosDaAcao.virar}
+                        className={s.voltarIcone}
                       />
-                    </div>
-                    <p className={s.codigoLegenda}>{codigo.legenda}</p>
+                    </button>
                   </div>
 
-                  <ul className={s.contatos}>
-                    {contatos.map((contato) => (
-                      <li key={contato.tipo}>
-                        {contato.href ? (
-                          <a
-                            className={s.contato}
-                            href={contato.href}
-                            title={contato.valor}
-                            data-nao-vira
-                          >
-                            <span className={s.contatoBolha}>
-                              <Icone
-                                tracos={tracosDoIcone[contato.tipo]}
-                                className={s.contatoIcone}
-                              />
-                            </span>
-                            <span className={s.contatoRotulo}>
-                              {contato.rotulo}
-                            </span>
-                            <span className={s.contatoTexto}>
-                              {contato.valor}
-                            </span>
-                          </a>
-                        ) : (
-                          <span className={s.contato} title={contato.valor}>
-                            <span className={s.contatoBolha}>
-                              <Icone
-                                tracos={tracosDoIcone[contato.tipo]}
-                                className={s.contatoIcone}
-                              />
-                            </span>
-                            <span className={s.contatoRotulo}>
-                              {contato.rotulo}
-                            </span>
-                            <span className={s.contatoTexto}>
-                              {contato.valor}
-                            </span>
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                    <li className={s.soEmPe}>
-                      <button
-                        type="button"
-                        className={s.contato}
-                        onClick={cartao.salvarContato}
-                        title={rotulos.salvar}
-                        data-nao-vira
-                      >
-                        <span className={s.contatoBolha}>
-                          <Icone
-                            tracos={tracosDaAcao.salvar}
-                            className={s.contatoIcone}
-                          />
-                        </span>
-                        <span className={s.contatoRotulo}>
-                          {rotulos.salvarCurto}
-                        </span>
-                      </button>
-                    </li>
-                  </ul>
-                </div>
+                  <div className={s.topo}>
+                    <div className={s.identidade}>
+                      <p className={s.cargo}>{cargo}</p>
+                      <p className={s.nome}>{nome}</p>
+                      <p className={s.empresa}>
+                        <span className={s.empresaNome}>{empresa}</span> ·{' '}
+                        {assinatura}
+                      </p>
+                    </div>
 
-                <div className={s.acoes}>
-                  <button
-                    type="button"
-                    className={s.salvar}
-                    onClick={cartao.salvarContato}
-                    data-nao-vira
-                  >
-                    <Icone
-                      tracos={tracosDaAcao.salvar}
-                      className={s.botaoIcone}
-                    />
-                    {rotulos.salvar}
-                  </button>
-                  <a
-                    className={s.entrar}
-                    href={destino}
-                    onClick={cartao.entrarNoSite}
-                    data-nao-vira
-                  >
-                    {rotulos.entrar}
-                    <Icone
-                      tracos={tracosDaAcao.seta}
-                      className={s.entrarSeta}
-                    />
-                  </a>
+                    <div className={s.codigo}>
+                      <div className={s.codigoMoldura}>
+                        <img
+                          className={s.codigoImagem}
+                          src={codigo.src}
+                          alt={codigo.alt}
+                          width="29"
+                          height="29"
+                        />
+                      </div>
+                      <p className={s.codigoLegenda}>{codigo.legenda}</p>
+                    </div>
+
+                    <ul className={s.contatos}>
+                      {contatos.map((contato) => (
+                        <li key={contato.tipo}>
+                          {contato.href ? (
+                            <a
+                              className={s.contato}
+                              href={contato.href}
+                              title={contato.valor}
+                              data-nao-vira
+                            >
+                              <span className={s.contatoBolha}>
+                                <Icone
+                                  tracos={tracosDoIcone[contato.tipo]}
+                                  className={s.contatoIcone}
+                                />
+                              </span>
+                              <span className={s.contatoRotulo}>
+                                {contato.rotulo}
+                              </span>
+                              <span className={s.contatoTexto}>
+                                {contato.valor}
+                              </span>
+                            </a>
+                          ) : (
+                            <span className={s.contato} title={contato.valor}>
+                              <span className={s.contatoBolha}>
+                                <Icone
+                                  tracos={tracosDoIcone[contato.tipo]}
+                                  className={s.contatoIcone}
+                                />
+                              </span>
+                              <span className={s.contatoRotulo}>
+                                {contato.rotulo}
+                              </span>
+                              <span className={s.contatoTexto}>
+                                {contato.valor}
+                              </span>
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                      <li className={s.soEmPe}>
+                        <button
+                          type="button"
+                          className={s.contato}
+                          onClick={cartao.salvarContato}
+                          title={rotulos.salvar}
+                          data-nao-vira
+                        >
+                          <span className={s.contatoBolha}>
+                            <Icone
+                              tracos={tracosDaAcao.salvar}
+                              className={s.contatoIcone}
+                            />
+                          </span>
+                          <span className={s.contatoRotulo}>
+                            {rotulos.salvarCurto}
+                          </span>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className={s.acoes}>
+                    <button
+                      type="button"
+                      className={s.salvar}
+                      onClick={cartao.salvarContato}
+                      data-nao-vira
+                    >
+                      <Icone
+                        tracos={tracosDaAcao.salvar}
+                        className={s.botaoIcone}
+                      />
+                      <span className={s.soNoToque}>{rotulos.salvar}</span>
+                      <span className={s.soNoMouse}>{rotulos.salvarMouse}</span>
+                    </button>
+                    <a
+                      className={s.entrar}
+                      href={destino}
+                      onClick={cartao.entrarNoSite}
+                      data-nao-vira
+                    >
+                      {rotulos.entrar}
+                      <Icone
+                        tracos={tracosDaAcao.seta}
+                        className={s.entrarSeta}
+                      />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

@@ -19,6 +19,9 @@ export const tracosDoIcone: Record<TipoDeContato, string[]> = {
     'M3 12h18',
     'M12 3c2.500 2.600 3.800 5.600 3.800 9s-1.300 6.400-3.800 9c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z',
   ],
+  telefone: [
+    'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+  ],
   mensagem: ['M4 5h16v11H9l-5 4z'],
   email: ['M3 6h18v12H3z', 'm3 7 9 6 9-6'],
   whatsapp: [

@@ -4,10 +4,12 @@ import { cva } from 'class-variance-authority'
 // recebe clique: as camadas que boiam, inclinam e giram ficam no mesmo plano
 // dela e, se pudessem ser clicadas, "roubariam" o clique de metade do cartão.
 const face =
-  'absolute inset-0 overflow-hidden rounded-[1.4rem] border border-onda/25 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.9),0_0_70px_-24px_rgb(47_240_222/0.4)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [container-type:size] pointer-events-auto data-[escondida=true]:pointer-events-none'
+  'pointer-events-auto absolute inset-0 overflow-hidden rounded-[1.4rem] border border-onda/25 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.9),0_0_70px_-24px_rgb(47_240_222/0.4)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [container-type:size] data-[escondida=true]:pointer-events-none'
 
+// Em pé o botão tem tamanho fixo; deitado, letra e respiro acompanham o
+// tamanho do cartão (cqw), para a fileira de ações caber em qualquer tela.
 const botao =
-  'w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[0.8125rem] font-semibold transition-[scale,background-color,color,border-color,box-shadow] duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espuma sm:w-auto sm:px-6 sm:text-sm'
+  'w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[0.8125rem] font-semibold transition-[scale,background-color,color,border-color,box-shadow] duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espuma sm:w-auto sm:gap-[1cqw] sm:px-[2.6cqw] sm:py-[1.5cqw] sm:text-[clamp(0.5625rem,1.85cqw,0.875rem)]'
 
 export const cartaoDeVisitaStyles = {
   raiz: 'relative flex w-full justify-center',
@@ -25,9 +27,13 @@ export const cartaoDeVisitaStyles = {
   giro: 'relative size-full transition-transform duration-[950ms] ease-[cubic-bezier(0.3,1.35,0.45,1)] [transform-style:preserve-3d] data-[virado=true]:[transform:rotateY(180deg)] motion-reduce:transition-none',
 
   frente: `${face} group grid cursor-pointer place-items-center bg-[radial-gradient(120%_90%_at_72%_0%,#0b3a52_0%,#061a2b_38%,#020812_78%)] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda`,
-  // As margens são em % da largura do cartão (as unidades cq só valem para o
-  // que está dentro da face, não para a própria face).
-  verso: `${face} flex flex-col gap-[2.2cqh] bg-[radial-gradient(120%_90%_at_18%_0%,#0a3040_0%,#051a28_40%,#020812_80%)] p-[7.5%] [transform:rotateY(180deg)] sm:justify-between sm:gap-[3cqh] sm:p-[9.5%]`,
+  verso: `${face} bg-[radial-gradient(120%_90%_at_18%_0%,#0a3040_0%,#051a28_40%,#020812_80%)] [transform:rotateY(180deg)]`,
+  // O conteúdo do verso. Fica dentro da face para que as medidas em cq valham
+  // pelo tamanho do cartão, em qualquer tela.
+  // Em pé: uma coluna. Deitado: quem é, contatos e ações à esquerda; o QR
+  // code, grande, ocupa a direita de cima a baixo.
+  miolo:
+    "relative flex size-full flex-col gap-[2.2cqh] p-[7.5cqw] sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:grid-rows-[auto_1fr_auto] sm:gap-x-[5.5cqw] sm:gap-y-[2.4cqh] sm:px-[8.5cqw] sm:py-[7.6cqw] sm:[grid-template-areas:'id_qr'_'contatos_qr'_'acoes_qr']",
 
   // Reflexo que anda pela superfície conforme o cartão inclina.
   brilho:
@@ -48,61 +54,66 @@ export const cartaoDeVisitaStyles = {
   dica: 'absolute inset-x-0 bottom-[5cqh] flex items-center justify-center gap-2 text-[0.6875rem] font-medium uppercase tracking-[0.24em] text-neblina transition-colors duration-300 group-hover:text-onda sm:bottom-[7cqh]',
   dicaIcone:
     'size-4 transition-[rotate] duration-700 motion-safe:group-hover:rotate-180',
-  // O convite muda com o aparelho: "toque" no dedo, "clique" no mouse.
-  dicaToque: 'pointer-fine:hidden',
-  dicaMouse: 'hidden pointer-fine:inline',
+  // O texto muda com o aparelho: "toque" e "salvar" no dedo, "clique" e
+  // "baixar" no mouse.
+  soNoToque: 'pointer-fine:hidden',
+  soNoMouse: 'hidden pointer-fine:inline',
 
-  // Verso em pé (celular): símbolo e botão de virar no alto; depois, tudo
-  // centralizado, com o QR code no meio como peça principal, os contatos em
-  // botões redondos e, no pé, a entrada para o site.
-  // Verso deitado: quem é e os contatos à esquerda, o QR code à direita.
+  // Em pé, símbolo e botão de virar ficam no alto; deitado, só o botão, no canto.
   cabeca:
     'flex items-center justify-between sm:absolute sm:top-[3.4cqw] sm:right-[3.4cqw]',
   simbolo:
     'h-[10.5cqw] w-auto drop-shadow-[0_0_14px_rgb(47_240_222/0.25)] sm:hidden',
   voltar:
-    'grid size-10 cursor-pointer place-items-center rounded-full border border-espuma/20 text-neblina transition-[color,border-color,rotate] duration-500 hover:border-onda hover:text-onda focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda motion-safe:hover:-rotate-180',
-  voltarIcone: 'size-4',
+    'grid size-10 cursor-pointer place-items-center rounded-full border border-espuma/20 text-neblina transition-[color,border-color,rotate] duration-500 hover:border-onda hover:text-onda focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda motion-safe:hover:-rotate-180 sm:size-[clamp(1.75rem,5.4cqw,2.5rem)]',
+  voltarIcone: 'size-4 sm:size-[clamp(0.75rem,2.2cqw,1rem)]',
 
-  topo: "grid flex-1 content-evenly justify-items-center gap-[1.6cqh] text-center [grid-template-areas:'id'_'qr'_'contatos'] sm:flex-none sm:grid-cols-[minmax(0,1fr)_auto] sm:content-start sm:justify-items-start sm:gap-x-[5cqw] sm:gap-y-[3cqh] sm:text-left sm:[grid-template-areas:'id_qr'_'contatos_qr']",
+  // Em pé, este bloco empilha quem é, o QR code e os contatos. Deitado ele
+  // "some" (display: contents) e os três vão direto para a grade do verso.
+  topo: "grid flex-1 content-evenly justify-items-center gap-[1.6cqh] text-center [grid-template-areas:'id'_'qr'_'contatos'] sm:contents sm:text-left",
   identidade:
-    'flex min-w-0 flex-col items-center gap-[1.1cqh] [grid-area:id] sm:items-start sm:gap-[2.4cqh]',
+    'flex min-w-0 flex-col items-center gap-[1.1cqh] [grid-area:id] sm:items-start sm:gap-[1.8cqh]',
   cargo:
-    'text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-onda sm:text-xs',
-  nome: 'text-balance font-display text-[clamp(1.5rem,12cqw,2.75rem)] font-black uppercase leading-[0.9] text-espuma [font-stretch:112%] sm:text-[clamp(1.75rem,6.8cqw,3.25rem)]',
-  empresa: 'text-[0.75rem] leading-snug text-neblina sm:text-sm',
+    'text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-onda sm:text-[clamp(0.5625rem,1.65cqw,0.75rem)]',
+  nome: 'text-balance font-display text-[clamp(1.5rem,12cqw,2.75rem)] font-black uppercase leading-[0.9] text-espuma [font-stretch:112%] sm:text-[clamp(1.25rem,6.6cqw,3.25rem)]',
+  empresa:
+    'text-[0.75rem] leading-snug text-neblina sm:text-[clamp(0.625rem,1.9cqw,0.875rem)]',
   empresaNome: 'font-semibold text-espuma',
 
+  // O QR code é a peça principal dos dois formatos. Deitado, uma divisa fina
+  // o separa do texto.
   codigo:
-    'flex flex-col items-center gap-[1.5cqh] [grid-area:qr] sm:items-end sm:gap-[2.4cqh] sm:self-start',
+    "flex flex-col items-center gap-[1.5cqh] [grid-area:qr] sm:relative sm:gap-[2.4cqh] sm:self-center sm:before:pointer-events-none sm:before:absolute sm:before:-inset-y-[3cqh] sm:before:-left-[2.75cqw] sm:before:w-px sm:before:bg-[linear-gradient(180deg,transparent,rgb(234_246_247/0.18)_18%,rgb(47_240_222/0.45)_50%,rgb(234_246_247/0.18)_82%,transparent)] sm:before:content-['']",
   codigoMoldura:
-    'w-[min(50cqw,27cqh)] shrink-0 rounded-2xl bg-espuma p-[2.6cqw] shadow-[0_0_0_1px_rgb(47_240_222/0.35),0_0_54px_-6px_rgb(47_240_222/0.6)] sm:w-[21cqw] sm:rounded-xl sm:p-[1.4cqw] sm:shadow-[0_0_34px_-8px_rgb(47_240_222/0.55)]',
+    'w-[min(50cqw,27cqh)] shrink-0 rounded-2xl bg-espuma p-[2.6cqw] shadow-[0_0_0_1px_rgb(47_240_222/0.35),0_0_54px_-6px_rgb(47_240_222/0.6)] sm:w-[min(31cqw,56cqh)] sm:p-[1.7cqw]',
   codigoImagem: 'block size-full',
   codigoLegenda:
-    'max-w-[78cqw] text-balance text-[0.5625rem] font-medium uppercase leading-relaxed tracking-[0.2em] text-neblina sm:max-w-[21cqw] sm:text-right sm:text-[0.625rem]',
+    'max-w-[78cqw] text-balance text-center text-[0.5625rem] font-medium uppercase leading-relaxed tracking-[0.2em] text-neblina sm:max-w-[31cqw] sm:text-[clamp(0.5rem,1.35cqw,0.625rem)]',
 
+  // Em pé, os contatos dividem a largura em colunas iguais, cada um um botão
+  // redondo com o nome embaixo; deitado, viram uma lista de ícone e texto.
+  // O texto que some para os olhos fica para leitores de tela.
   contatos:
-    'flex list-none flex-row flex-wrap justify-center gap-x-[6cqw] gap-y-2 p-0 [grid-area:contatos] sm:flex-col sm:flex-nowrap sm:gap-[2.2cqh]',
-  // Em pé, cada contato é um botão redondo com o nome embaixo; deitado, ícone
-  // e texto lado a lado. O texto que some para os olhos fica para leitores de tela.
+    'grid w-full list-none auto-cols-fr grid-flow-col justify-items-center gap-x-[1cqw] p-0 [grid-area:contatos] sm:flex sm:w-auto sm:flex-col sm:items-start sm:gap-[1.9cqh] sm:self-center',
   contato:
-    'group/contato flex cursor-pointer flex-col items-center gap-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda sm:flex-row sm:gap-3',
+    'group/contato flex cursor-pointer flex-col items-center gap-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda sm:flex-row sm:gap-[1.6cqw]',
   contatoBolha:
     'grid size-11 place-items-center rounded-full border border-onda/35 bg-onda/[0.08] text-onda transition-[background-color,color,border-color,scale] duration-300 group-hover/contato:border-onda group-hover/contato:bg-onda group-hover/contato:text-abismo group-active/contato:scale-95 sm:size-auto sm:rounded-none sm:border-0 sm:bg-transparent sm:group-hover/contato:bg-transparent sm:group-hover/contato:text-onda',
-  contatoIcone: 'size-5 shrink-0 sm:size-[1.125rem]',
+  contatoIcone: 'size-5 shrink-0 sm:size-[clamp(0.8125rem,2.3cqw,1.125rem)]',
   contatoRotulo:
-    'text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-neblina transition-colors duration-300 group-hover/contato:text-onda sm:sr-only',
+    'text-[clamp(0.5rem,2.6cqw,0.5625rem)] font-semibold uppercase tracking-[0.16em] text-neblina transition-colors duration-300 group-hover/contato:text-onda sm:sr-only',
   contatoTexto:
-    'sr-only sm:not-sr-only sm:text-sm sm:text-espuma sm:underline sm:decoration-onda/40 sm:underline-offset-4 sm:transition-colors sm:duration-300 sm:group-hover/contato:text-onda sm:group-hover/contato:decoration-onda',
+    'sr-only sm:not-sr-only sm:text-[clamp(0.625rem,1.9cqw,0.875rem)] sm:text-espuma sm:underline sm:decoration-onda/40 sm:underline-offset-4 sm:transition-colors sm:duration-300 sm:group-hover/contato:text-onda sm:group-hover/contato:decoration-onda',
   soEmPe: 'sm:hidden',
 
-  acoes: 'flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3',
+  acoes:
+    'flex flex-col gap-2.5 [grid-area:acoes] sm:flex-row sm:items-center sm:gap-[1.4cqw]',
   // Em pé, "salvar" é um dos botões redondos; deitado, é este aqui.
   salvar: `hidden sm:inline-flex ${botao} border border-espuma/25 text-espuma hover:border-onda hover:text-onda`,
   entrar: `inline-flex ${botao} group/entrar bg-onda text-abismo hover:bg-espuma hover:shadow-[0_0_40px_rgb(47_240_222/0.55)]`,
-  botaoIcone: 'size-4 shrink-0',
+  botaoIcone: 'size-4 shrink-0 sm:size-[clamp(0.75rem,2.1cqw,1rem)]',
   entrarSeta:
-    'size-4 shrink-0 transition-[translate] duration-300 motion-safe:group-hover/entrar:translate-x-1',
+    'size-4 shrink-0 transition-[translate] duration-300 motion-safe:group-hover/entrar:translate-x-1 sm:size-[clamp(0.75rem,2.1cqw,1rem)]',
 
   // A saída: a água sobe do pé da tela, cobre tudo e a página troca por baixo.
   onda: 'pointer-events-none fixed inset-0 z-50 translate-y-[125%] bg-abismo transition-[translate] duration-[850ms] ease-[cubic-bezier(0.7,0,0.2,1)] data-[saindo=true]:translate-y-0',

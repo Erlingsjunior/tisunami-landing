@@ -2,7 +2,15 @@ import { z } from 'zod'
 
 /** Cada linha de contato do verso. O tipo escolhe o ícone. */
 export const contatoDoCartaoSchema = z.object({
-  tipo: z.enum(['site', 'mensagem', 'email', 'whatsapp', 'linkedin', 'local']),
+  tipo: z.enum([
+    'site',
+    'telefone',
+    'mensagem',
+    'email',
+    'whatsapp',
+    'linkedin',
+    'local',
+  ]),
   rotulo: z.string(),
   valor: z.string(),
   href: z.string().optional(),
@@ -48,6 +56,8 @@ export const cartaoDeVisitaDataSchema = z.object({
     dicaMouse: z.string(),
     voltar: z.string(),
     salvar: z.string(),
+    /** O mesmo botão, para quem usa mouse: no computador ele baixa um arquivo. */
+    salvarMouse: z.string(),
     /** Nome curto de "salvar", para o botão redondo do cartão em pé. */
     salvarCurto: z.string(),
     entrar: z.string(),
