@@ -132,13 +132,13 @@
 }
 
 /*
- * Telas grandes (Quad HD, 4K): acima de 1920 px a base da fonte cresce junto
- * com a largura. Como tamanhos e espaços estão em rem, o site inteiro escala
+ * Telas grandes (Quad HD, 4K): acima de 1920 px a base da fonte cresce um pouco
+ * com a largura (no máximo 18 px), sem dar cara de zoom. Como tamanhos e espaços estão em rem, o site inteiro escala
  * em proporção, em vez de ficar miúdo no meio de uma tela enorme.
  */
 @media (min-width: 1920px) {
   html {
-    font-size: clamp(16px, 0.8333vw, 26px);
+    font-size: clamp(16px, calc(0.25vw + 11.2px), 18px);
   }
 }
 

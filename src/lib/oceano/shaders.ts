@@ -185,6 +185,22 @@ void main() {
   float contraLuz = pow(clamp(dot(V, -LUZ) * 0.5 + 0.5, 0.0, 1.0), 2.0);
   corpo += vec3(0.01, 0.62, 0.55) * pow(relativa, 4.0) * (0.35 + 0.65 * contraLuz) * 0.7;
   corpo += vec3(0.01, 0.2, 0.2) * contraLuz * smoothstep(0.6, 3.5, altura) * (1.0 - smoothstep(0.0, 0.2, relativa)) * 0.35;
+
+  // Mar calmo e cristalino: perto de nós a lua atravessa a água, e a sombra
+  // de uma arraia gigante passa por baixo, vindo do fundo em direção a quem olha.
+  float calmaria = 1.0 - smoothstep(0.04, 0.26, uProgresso);
+  float perto = exp(-dist * 0.024) * calmaria;
+  corpo += vec3(0.0, 0.034, 0.042) * perto;
+  float nado = fract((uTempo + 30.0) / 58.0);
+  vec2 arraia = vBase - vec2(-8.0 + 7.0 * sin(uTempo * 0.11), mix(-110.0, 34.0, nado));
+  float envergadura = 11.5 * (1.0 - 0.1 * (0.5 + 0.5 * sin(uTempo * 1.5)));
+  float k = abs(arraia.x) / envergadura;
+  float eixo = arraia.y - 3.2 * k * k;
+  float dentro = 1.0 - (k + abs(eixo) / (eixo > 0.0 ? 4.2 : 6.2));
+  float manto = smoothstep(0.0, 0.2, dentro);
+  float rabo = smoothstep(0.32, 0.0, abs(arraia.x)) * smoothstep(-19.0, -14.0, arraia.y) * step(arraia.y, -4.5);
+  float sombraArraia = max(manto, rabo * 0.85) * calmaria * exp(-dist * 0.012);
+  corpo *= 1.0 - 0.82 * sombraArraia;
   // Estrias e faixas na parede: desenhadas em (x, altura), que não estica
   // quando a malha sobe; é o que dá escala e nitidez à onda vista de perto.
   float naParede = smoothstep(0.12, 0.4, relativa);
@@ -249,7 +265,34 @@ void main() {
   vec2 celula = dir.xy * 300.0;
   float sorte = step(0.994, hash(floor(celula)));
   float ponto = smoothstep(0.32, 0.0, length(fract(celula) - 0.5));
-  cor += vec3(0.7, 0.9, 1.0) * sorte * ponto * smoothstep(0.2, 0.65, dir.y) * 0.55;
+  // Cada estrela cintila no seu próprio ritmo.
+  float semente = hash(floor(celula) + 7.0);
+  float cintila = 0.55 + 0.45 * sin(uTempo * (1.2 + 3.0 * semente) + 40.0 * semente);
+  cor += vec3(0.7, 0.9, 1.0) * sorte * ponto * smoothstep(0.2, 0.65, dir.y) * 0.6 * cintila;
+
+  // Uma estrela maior, que pisca devagar, do lado oposto ao da lua.
+  vec3 guia = normalize(vec3(-LUZ.x * 0.85, 0.3, -1.0));
+  float brilhoGuia = max(dot(dir, guia), 0.0);
+  float pisca = 0.5 + 0.5 * sin(uTempo * 1.7);
+  cor += vec3(0.75, 0.95, 1.0) * (pow(brilhoGuia, 60000.0) * 2.2 + pow(brilhoGuia, 4000.0) * 0.12) * (0.35 + 0.65 * pisca);
+
+  // De vez em quando um cometa rasga o céu: cabeça brilhante e cauda que some.
+  float volta = floor(uTempo / 13.0);
+  float vida = fract(uTempo / 13.0) * 13.0 / 1.7;
+  if (vida < 1.0) {
+    float s1 = hash(vec2(volta, 1.7));
+    float s2 = hash(vec2(volta, 9.2));
+    vec3 partida = normalize(vec3(mix(-0.85, 0.35, s1), mix(0.5, 0.78, s2), -1.0));
+    vec3 chegada = normalize(partida + vec3(mix(0.45, 0.8, s2), -0.36, 0.0));
+    vec3 cabeca = normalize(mix(partida, chegada, vida));
+    vec3 rumo = normalize(chegada - partida);
+    vec3 d = dir - cabeca;
+    float atras = dot(d, -rumo);
+    float fora = length(d + rumo * atras);
+    float cauda = step(0.0, atras) * smoothstep(0.42, 0.0, atras) * smoothstep(0.0045, 0.0, fora);
+    float nucleo = smoothstep(0.007, 0.0, length(d));
+    cor += vec3(0.8, 1.0, 0.97) * (cauda * 0.9 + nucleo * 1.6) * sin(vida * PI);
+  }
   gl_FragColor = vec4(revela(cor), 1.0);
 }
 `

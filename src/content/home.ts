@@ -106,7 +106,7 @@ export const homeConteudo = homeTemplateDataSchema.parse({
     descricao:
       'Do CRM ao game no navegador: escolha por onde a transformação começa.',
     rotulos: {
-      dica: 'Role ou arraste sobre os painéis',
+      dica: 'Role sobre o painel em destaque ou use as setas',
       anterior: 'Serviço anterior',
       proximo: 'Próximo serviço',
     },

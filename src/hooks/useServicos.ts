@@ -8,8 +8,6 @@ import {
 
 /** Quanto a corrente demora para alcançar o comando: é o que dá peso de água. */
 const INERCIA = 0.1
-/** Margem de cada lado da tela (fração da largura) em que a roda continua rolando a página. */
-const MARGEM_LIVRE = 0.08
 /** Quantos painéis a corrente anda por pixel de roda. */
 const PASSO_DA_RODA = 0.0026
 /** Tempo parado até a corrente assentar no painel mais próximo. */
@@ -19,9 +17,9 @@ const ASSENTA_EM_MS = 170
  * Movimento da seção de serviços.
  * Tela larga: uma corrente sem fim. Um painel por vez fica em destaque, grande
  * e firme; os outros ficam menores, boiando sobre os fios de água; depois do
- * último vem o primeiro de novo. Quem move é a pessoa: roda do mouse ou arrasto
- * sobre a faixa dos painéis, ou as setas. Com o mouse fora dessa faixa (ou nas
- * margens laterais), a roda continua rolando a página normalmente.
+ * último vem o primeiro de novo. Quem move é a pessoa: roda do mouse sobre o
+ * painel em destaque, arrasto sobre a faixa dos painéis, ou as setas. Com o
+ * mouse fora do painel em destaque, a roda rola a página normalmente.
  * Celular: os painéis ficam empilhados e sobem ao entrar na tela.
  * Com "reduzir movimento" nada roda: é uma lista comum.
  */
@@ -156,15 +154,10 @@ export function useServicos() {
             }
           }
 
-          // A roda só vira corrente com o mouse sobre a faixa dos painéis e
-          // fora das margens laterais; no resto ela rola a página.
           const aoRodar = (evento: WheelEvent) => {
-            const margem = window.innerWidth * MARGEM_LIVRE
-            if (
-              evento.clientX < margem ||
-              evento.clientX > window.innerWidth - margem
-            )
-              return
+            // Só o painel em destaque segura a roda; tirou o mouse dele, a página rola.
+            const alvo = evento.target instanceof Element ? evento.target : null
+            if (!alvo?.closest('[data-servico][data-em-foco="true"]')) return
             const delta =
               Math.abs(evento.deltaX) > Math.abs(evento.deltaY)
                 ? evento.deltaX
