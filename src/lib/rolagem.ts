@@ -7,6 +7,18 @@ export function registrarRolagem(instancia: Lenis | null) {
   lenis = instancia
 }
 
+/**
+ * Rola até um elemento no ritmo dos links internos do site; com `naHora`,
+ * pula direto. Sem scroll suave (reduzir movimento), sempre pula direto.
+ */
+export function rolarPara(alvo: HTMLElement, { naHora = false } = {}) {
+  if (!lenis) {
+    alvo.scrollIntoView()
+    return
+  }
+  lenis.scrollTo(alvo, { immediate: naHora, force: true })
+}
+
 // Velocidade constante: a cena começa a andar no mesmo instante do clique.
 const constante = (t: number) => t
 

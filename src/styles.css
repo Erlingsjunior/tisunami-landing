@@ -121,6 +121,25 @@
   #app {
     min-height: 100%;
   }
+  /* O site se comporta como um produto, não como um documento: nada de texto
+     marcado ao arrastar ou clicar duas vezes, nem imagem saindo arrastada.
+     Os campos do formulário continuam selecionáveis, senão não dá para digitar. */
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+  /* Seção que recebe o foco ao chegar por um link interno: sem contorno. */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
   body {
     @apply bg-background text-foreground antialiased;
     margin: 0;

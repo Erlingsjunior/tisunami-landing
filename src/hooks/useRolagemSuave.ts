@@ -6,13 +6,14 @@ import { prefereMenosMovimento } from '@/utils/movimento'
 
 /**
  * Scroll suave do site inteiro. O Lenis roda no relógio do GSAP, então scroll,
- * ScrollTrigger e WebGL andam no mesmo quadro.
+ * ScrollTrigger e WebGL andam no mesmo quadro. Os links internos (#contato...)
+ * são tratados em useEnderecoLimpo, que rola sem sujar o endereço.
  */
 export function useRolagemSuave() {
   useEffect(() => {
     if (prefereMenosMovimento()) return
 
-    const lenis = new Lenis({ autoRaf: false, anchors: true })
+    const lenis = new Lenis({ autoRaf: false })
     const aoRolar = () => ScrollTrigger.update()
     const aCadaQuadro = (tempo: number) => lenis.raf(tempo * 1000)
 

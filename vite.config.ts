@@ -15,7 +15,8 @@ const config = defineConfig(({ command, isPreview }) => ({
     (command === 'build' || isPreview) &&
       nitro({
         // Na Vercel, quem chega na raiz com o navegador em ingles ou espanhol
-        // vai para /en ou /es. ?idioma=pt (o link PT do seletor) fica na raiz.
+        // vai para /en ou /es. ?idioma=pt (o link PT do seletor) fica na raiz,
+        // e o site guarda essa escolha num cookie e limpa o endereço.
         // Buscadores nao mandam Accept-Language: continuam vendo o portugues.
         vercel: {
           config: {
@@ -29,7 +30,10 @@ const config = defineConfig(({ command, isPreview }) => ({
                   value: `^${idioma}.*`,
                 },
               ],
-              missing: [{ type: 'query', key: 'idioma' }],
+              missing: [
+                { type: 'query', key: 'idioma' },
+                { type: 'cookie', key: 'idioma' },
+              ],
               status: 307,
               headers: { Location: `/${idioma}` },
             })),
