@@ -16,11 +16,17 @@ export function lerFormulario(
 }
 
 /** Primeira mensagem de erro de cada campo, pronta para mostrar ao lado dele. */
-export function errosPorCampo<Campo extends string>(erro: z.ZodError) {
+export function errosPorCampo<Campo extends string>(
+  erro: z.ZodError,
+  mensagens: Record<string, string> = {},
+) {
   const erros: Partial<Record<Campo, string>> = {}
   for (const problema of erro.issues) {
     const campo = problema.path[0] as Campo | undefined
-    if (campo && !erros[campo]) erros[campo] = problema.message
+    // O schema devolve um código; o texto vem do conteúdo, no idioma da página.
+    if (campo && !erros[campo]) {
+      erros[campo] = mensagens[problema.message] ?? problema.message
+    }
   }
   return erros
 }

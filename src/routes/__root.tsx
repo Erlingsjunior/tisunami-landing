@@ -1,8 +1,9 @@
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-
+import { useIdiomaDaPagina } from '@/hooks/useIdiomaDaPagina'
 import { Provedores } from '@/lib/provedores'
+import { dadosDaEmpresa } from '@/lib/seo'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -16,17 +17,12 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'T.I.Sunami — Consultoria de T.I. IA first',
-      },
-      {
         name: 'theme-color',
         content: '#020812',
       },
-      {
-        name: 'description',
-        content:
-          'Um tsunami de T.I. para a sua empresa: ativos de IA, transformação digital, design system e soluções web e mobile, com um time pequeno e extremamente veloz.',
-      },
+      // Quem é a empresa, em dados estruturados. Título, descrição e idiomas
+      // de cada página ficam na própria rota.
+      { 'script:ld+json': dadosDaEmpresa },
     ],
     links: [
       {
@@ -44,8 +40,9 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const idioma = useIdiomaDaPagina()
   return (
-    <html lang="pt-BR">
+    <html lang={idioma}>
       <head>
         <HeadContent />
       </head>

@@ -1,11 +1,21 @@
 import { homeTemplateDataSchema } from '@/templates/HomeTemplate/HomeTemplate.schema'
+import { seletorDeIdioma } from './idiomas'
 
 /** Conteúdo da tela Home. O parse valida no build: dado errado quebra antes de ir ao ar. */
 export const homeConteudo = homeTemplateDataSchema.parse({
+  idioma: 'pt',
+  seo: {
+    titulo:
+      'T.I.Sunami | Consultoria de T.I. IA first: software, IA e design system',
+    descricao:
+      'Um tsunami de T.I. para a sua empresa: ativos de IA, transformação digital, design system e soluções web e mobile, com um time pequeno e extremamente veloz.',
+  },
   cabecalho: {
     marca: { sigla: 'T.I.', nome: 'Sunami', href: '#topo' },
+    inicio: 'início',
     selo: 'IA first',
     acao: { rotulo: 'Contato', href: '#contato' },
+    idiomas: { rotulo: 'Idioma do site', opcoes: seletorDeIdioma('pt') },
   },
   hero: {
     selo: 'Consultoria de T.I. · IA first',
@@ -322,6 +332,15 @@ export const homeConteudo = homeTemplateDataSchema.parse({
     },
     falha:
       'Não conseguimos enviar agora. Tente de novo em instantes: o que você escreveu continua aí.',
+    erros: {
+      nomeCurto: 'Diga como podemos te chamar.',
+      nomeLongo: 'Nome muito longo.',
+      emailInvalido: 'Confira o e-mail: é por ele que vamos responder.',
+      emailLongo: 'E-mail muito longo.',
+      empresaLonga: 'Nome de empresa muito longo.',
+      mensagemCurta: 'Conte um pouco mais: uma ou duas frases já ajudam.',
+      mensagemLonga: 'Mensagem muito longa: resuma em até 4.000 caracteres.',
+    },
   },
   rodape: {
     chamada: 'Um fluxo que não pode ser parado.',

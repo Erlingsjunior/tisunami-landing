@@ -14,8 +14,9 @@ export function Contato({
   acao,
   sucesso,
   falha,
+  erros,
 }: ContatoProps) {
-  const contato = useContato()
+  const contato = useContato(erros)
 
   return (
     <section id={id} className={s.raiz} aria-label={selo}>

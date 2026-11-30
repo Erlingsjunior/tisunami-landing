@@ -2,14 +2,21 @@ import { cabecalhoStyles as s } from './Cabecalho.styles'
 import type { CabecalhoProps } from './Cabecalho.types'
 
 // Só JSX. Estado e efeitos ficam em src/hooks/, regras puras em src/utils/.
-export function Cabecalho({ marca, selo, acao, aoAbrirSelo }: CabecalhoProps) {
+export function Cabecalho({
+  marca,
+  inicio,
+  selo,
+  acao,
+  idiomas,
+  aoAbrirSelo,
+}: CabecalhoProps) {
   return (
     <header className={s.raiz}>
       <div className={s.miolo}>
         <a
           className={s.marca}
           href={marca.href}
-          aria-label={`${marca.sigla}${marca.nome}, início`}
+          aria-label={`${marca.sigla}${marca.nome}, ${inicio}`}
         >
           <span className={s.sigla}>{marca.sigla}</span>
           {marca.nome}
@@ -27,6 +34,23 @@ export function Cabecalho({ marca, selo, acao, aoAbrirSelo }: CabecalhoProps) {
           ) : (
             <span className={s.selo}>{selo}</span>
           )}
+          {idiomas ? (
+            <nav className={s.idiomas} aria-label={idiomas.rotulo}>
+              {idiomas.opcoes.map((opcao) => (
+                <a
+                  key={opcao.lang}
+                  className={s.idioma}
+                  href={opcao.href}
+                  hrefLang={opcao.lang}
+                  lang={opcao.lang}
+                  title={opcao.nome}
+                  aria-current={opcao.atual ? 'page' : undefined}
+                >
+                  {opcao.rotulo}
+                </a>
+              ))}
+            </nav>
+          ) : null}
           {acao ? (
             <a className={s.acao} href={acao.href}>
               {acao.rotulo}

@@ -32,4 +32,6 @@ export const contatoDataSchema = z.object({
     acao: z.string(),
   }),
   falha: z.string(),
+  /** Texto de cada erro de validação, pela chave que o schema da mensagem devolve. */
+  erros: z.record(z.string(), z.string()),
 })

@@ -12,7 +12,30 @@ const config = defineConfig(({ command, isPreview }) => ({
     devtools(),
     // Nitro so no build/preview: no `vite dev` o worker dele trava o SSR
     // (bug conhecido do nitro 3 beta: nitrojs/nitro#4638)
-    (command === 'build' || isPreview) && nitro(),
+    (command === 'build' || isPreview) &&
+      nitro({
+        // Na Vercel, quem chega na raiz com o navegador em ingles ou espanhol
+        // vai para /en ou /es. ?idioma=pt (o link PT do seletor) fica na raiz.
+        // Buscadores nao mandam Accept-Language: continuam vendo o portugues.
+        vercel: {
+          config: {
+            version: 3,
+            routes: ['en', 'es'].map((idioma) => ({
+              src: '^/$',
+              has: [
+                {
+                  type: 'header',
+                  key: 'accept-language',
+                  value: `^${idioma}.*`,
+                },
+              ],
+              missing: [{ type: 'query', key: 'idioma' }],
+              status: 307,
+              headers: { Location: `/${idioma}` },
+            })),
+          },
+        },
+      }),
     tailwindcss(),
     tanstackStart({
       // Landing estatica: gera o HTML no build (SEO e preview de link)

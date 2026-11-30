@@ -1,30 +1,22 @@
 import { z } from 'zod'
 
 /**
- * Contrato da mensagem de contato. É a única fonte de verdade: o formulário
+ * Contrato da mensagem de contato. As mensagens de erro são códigos: o texto
+ * de cada um vem do conteúdo, no idioma da página.
+ * É a única fonte de verdade: o formulário
  * valida com ele antes de enviar e o servidor valida de novo ao receber.
  */
 export const contatoMensagemSchema = z.object({
-  nome: z
-    .string()
-    .trim()
-    .min(2, 'Diga como podemos te chamar.')
-    .max(120, 'Nome muito longo.'),
-  email: z
-    .email('Confira o e-mail: é por ele que vamos responder.')
-    .max(200, 'E-mail muito longo.'),
-  empresa: z
-    .string()
-    .trim()
-    .max(160, 'Nome de empresa muito longo.')
-    .default(''),
+  nome: z.string().trim().min(2, 'nomeCurto').max(120, 'nomeLongo'),
+  email: z.email('emailInvalido').max(200, 'emailLongo'),
+  empresa: z.string().trim().max(160, 'empresaLonga').default(''),
   /** Uma ou várias frentes: a pessoa marca quantas quiser, ou nenhuma. */
   interesse: z.array(z.string().trim().max(80)).max(12).default([]),
   mensagem: z
     .string()
     .trim()
-    .min(10, 'Conte um pouco mais: uma ou duas frases já ajudam.')
-    .max(4000, 'Mensagem muito longa: resuma em até 4.000 caracteres.'),
+    .min(10, 'mensagemCurta')
+    .max(4000, 'mensagemLonga'),
   /** Armadilha para robôs: fica escondido, gente não preenche. */
   site: z.string().max(200).default(''),
 })

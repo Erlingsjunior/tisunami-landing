@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CartaoRouteImport } from './routes/cartao'
+import { Route as EnRouteImport } from './routes/en'
+import { Route as EsRouteImport } from './routes/es'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +24,49 @@ const CartaoRoute = CartaoRouteImport.update({
   path: '/cartao',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnRoute = EnRouteImport.update({
+  id: '/en',
+  path: '/en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsRoute = EsRouteImport.update({
+  id: '/es',
+  path: '/es',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cartao': typeof CartaoRoute
+  '/en': typeof EnRoute
+  '/es': typeof EsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cartao': typeof CartaoRoute
+  '/en': typeof EnRoute
+  '/es': typeof EsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cartao': typeof CartaoRoute
+  '/en': typeof EnRoute
+  '/es': typeof EsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cartao'
+  fullPaths: '/' | '/cartao' | '/en' | '/es'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cartao'
-  id: '__root__' | '/' | '/cartao'
+  to: '/' | '/cartao' | '/en' | '/es'
+  id: '__root__' | '/' | '/cartao' | '/en' | '/es'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CartaoRoute: typeof CartaoRoute
+  EnRoute: typeof EnRoute
+  EsRoute: typeof EsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +85,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CartaoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en': {
+      id: '/en'
+      path: '/en'
+      fullPath: '/en'
+      preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es': {
+      id: '/es'
+      path: '/es'
+      fullPath: '/es'
+      preLoaderRoute: typeof EsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CartaoRoute: CartaoRoute,
+  EnRoute: EnRoute,
+  EsRoute: EsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

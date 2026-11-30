@@ -9,9 +9,14 @@ import { numerosDeckDataSchema } from '@/components/NumerosDeck/NumerosDeck.sche
 import { projetosDataSchema } from '@/components/Projetos/Projetos.schema'
 import { rodapeDataSchema } from '@/components/Rodape/Rodape.schema'
 import { servicosDataSchema } from '@/components/Servicos/Servicos.schema'
+import { IDIOMAS } from '@/content/idiomas'
 
 /** Contrato dos dados que a tela Home recebe da rota. */
 export const homeTemplateDataSchema = z.object({
+  /** Idioma desta versão da página. */
+  idioma: z.enum(IDIOMAS),
+  /** Título e descrição da aba, da busca e da prévia do link. */
+  seo: z.object({ titulo: z.string(), descricao: z.string() }),
   cabecalho: cabecalhoDataSchema,
   hero: heroDataSchema,
   numeros: numerosDeckDataSchema,

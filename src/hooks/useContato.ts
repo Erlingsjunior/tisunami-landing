@@ -12,7 +12,7 @@ type Estado = 'parado' | 'enviando' | 'enviado' | 'falhou'
  * Lógica do formulário de contato: valida no navegador com o mesmo schema do
  * servidor, envia e guarda em que pé está (parado, enviando, enviado, falhou).
  */
-export function useContato() {
+export function useContato(mensagens: Record<string, string>) {
   const [estado, setEstado] = useState<Estado>('parado')
   const [erros, setErros] = useState<Partial<Record<ContatoCampo, string>>>({})
 
@@ -25,7 +25,10 @@ export function useContato() {
     )
 
     if (!validacao.success) {
-      const encontrados = errosPorCampo<ContatoCampo>(validacao.error)
+      const encontrados = errosPorCampo<ContatoCampo>(
+        validacao.error,
+        mensagens,
+      )
       setErros(encontrados)
       setEstado('parado')
       // Leva o foco ao primeiro campo com problema.
