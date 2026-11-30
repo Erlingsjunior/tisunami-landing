@@ -18,7 +18,8 @@ export const contatoMensagemSchema = z.object({
     .trim()
     .max(160, 'Nome de empresa muito longo.')
     .default(''),
-  interesse: z.string().trim().max(80).default(''),
+  /** Uma ou várias frentes: a pessoa marca quantas quiser, ou nenhuma. */
+  interesse: z.array(z.string().trim().max(80)).max(12).default([]),
   mensagem: z
     .string()
     .trim()

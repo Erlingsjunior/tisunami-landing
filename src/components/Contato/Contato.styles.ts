@@ -36,6 +36,8 @@ export const contatoStyles = {
   formulario: 'flex flex-col gap-12',
   dupla: 'grid gap-12 sm:grid-cols-2 sm:gap-x-14',
   campo: 'flex min-w-0 flex-col',
+  // Mesmo campo, como grupo de opções (fieldset sem a largura mínima do navegador).
+  grupo: 'flex min-w-0 flex-col',
   rotulo:
     'flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs font-medium uppercase tracking-[0.22em] text-neblina',
   ordem: 'font-mono text-onda',
@@ -49,7 +51,8 @@ export const contatoStyles = {
   erro: 'pt-3 text-sm text-[#ffb3a3]',
   opcoes: 'flex flex-wrap gap-3 pt-6',
   opcao: 'relative',
-  // O rádio fica invisível por cima da pílula: clique e teclado continuam nativos.
+  // A caixa de marcar fica invisível por cima da pílula: clique e teclado
+  // continuam nativos, e dá para marcar quantas quiser.
   opcaoEntrada:
     'peer absolute inset-0 cursor-pointer appearance-none rounded-full outline-none',
   opcaoRotulo:

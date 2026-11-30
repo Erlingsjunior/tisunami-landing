@@ -157,9 +157,8 @@ export function Contato({
                   </div>
                 </div>
 
-                <div
-                  className={s.campo}
-                  role="radiogroup"
+                <fieldset
+                  className={s.grupo}
                   aria-labelledby={`${id}-interesse`}
                 >
                   <p className={s.rotulo} id={`${id}-interesse`}>
@@ -167,13 +166,15 @@ export function Contato({
                       04
                     </span>
                     {campos.interesse.rotulo}
-                    <span className={s.opcional}>({opcional})</span>
+                    <span className={s.opcional}>
+                      ({campos.interesse.dica})
+                    </span>
                   </p>
                   <div className={s.opcoes}>
                     {campos.interesse.opcoes.map((opcao) => (
                       <label key={opcao} className={s.opcao}>
                         <input
-                          type="radio"
+                          type="checkbox"
                           name="interesse"
                           value={opcao}
                           className={s.opcaoEntrada}
@@ -182,7 +183,7 @@ export function Contato({
                       </label>
                     ))}
                   </div>
-                </div>
+                </fieldset>
 
                 <div className={s.campo}>
                   <label className={s.rotulo} htmlFor={`${id}-mensagem`}>

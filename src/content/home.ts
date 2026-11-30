@@ -297,6 +297,7 @@ export const homeConteudo = homeTemplateDataSchema.parse({
       empresa: { rotulo: 'Empresa', dica: 'Onde você trabalha' },
       interesse: {
         rotulo: 'O que você procura',
+        dica: 'opcional, marque quantos quiser',
         opcoes: [
           'Software web',
           'Software mobile',

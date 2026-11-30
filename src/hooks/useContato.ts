@@ -4,7 +4,7 @@ import {
   contatoMensagemSchema,
 } from '@/services/contato.schema'
 import { enviarContato } from '@/services/enviarContato'
-import { errosPorCampo } from '@/utils/formulario'
+import { errosPorCampo, lerFormulario } from '@/utils/formulario'
 
 type Estado = 'parado' | 'enviando' | 'enviado' | 'falhou'
 
@@ -21,7 +21,7 @@ export function useContato() {
     if (estado === 'enviando') return
     const formulario = evento.currentTarget
     const validacao = contatoMensagemSchema.safeParse(
-      Object.fromEntries(new FormData(formulario)),
+      lerFormulario(formulario, ['interesse']),
     )
 
     if (!validacao.success) {
@@ -37,9 +37,9 @@ export function useContato() {
     setErros({})
     setEstado('enviando')
     try {
-      const resposta = await enviarContato({ data: validacao.data })
-      if (resposta.ok) formulario.reset()
-      setEstado(resposta.ok ? 'enviado' : 'falhou')
+      const enviado = await enviarContato(validacao.data)
+      if (enviado) formulario.reset()
+      setEstado(enviado ? 'enviado' : 'falhou')
     } catch {
       setEstado('falhou')
     }

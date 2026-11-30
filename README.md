@@ -88,12 +88,11 @@ Todo texto do site mora em `src/content/home.ts`. O arquivo passa pelo schema do
 
 ## Formulário de contato
 
-O envio roda no servidor (`src/services/enviarContato.ts`); o endereço de destino nunca chega ao navegador. Copie `.env.example` para `.env` e preencha:
+O servidor valida a mensagem e barra robôs (`src/services/enviarContato.ts`); o envio em si sai do navegador para o FormSubmit, que recusa chamadas feitas de servidor. O destino fica em variável de ambiente, fora do código e do HTML, e só chega ao navegador de quem envia. Para esconder o e-mail por completo, troque o valor pelo código que o FormSubmit fornece depois da ativação. Copie `.env.example` para `.env` e preencha:
 
 | Variável | Para quê |
 | --- | --- |
-| `CONTATO_DESTINO` | E-mail que recebe as mensagens (via FormSubmit) |
-| `WEB3FORMS_KEY` | Opcional: via de reserva se o FormSubmit falhar |
+| `CONTATO_DESTINO` | E-mail que recebe as mensagens (via FormSubmit), ou o código do FormSubmit que o substitui |
 | `SITE_URL` | Opcional: endereço público do site |
 
 Na primeira mensagem de um endereço novo, o FormSubmit manda um e-mail pedindo para ativar o formulário.
