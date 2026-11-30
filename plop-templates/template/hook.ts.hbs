@@ -1,0 +1,6 @@
+import type { {{pascalCase name}}TemplateProps } from '@/templates/{{pascalCase name}}Template/{{pascalCase name}}Template.types'
+
+/** Toda a lógica da tela {{pascalCase name}} mora aqui, não no TSX. */
+export function use{{pascalCase name}}(dados: {{pascalCase name}}TemplateProps) {
+  return { ...dados }
+}

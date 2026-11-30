@@ -1,0 +1,6 @@
+import type { z } from 'zod'
+import type { {{camelCase name}}DataSchema } from './{{pascalCase name}}.schema'
+
+export type {{pascalCase name}}Props = z.input<typeof {{camelCase name}}DataSchema> & {
+  // callbacks entram aqui: Zod cuida dos dados, TS cuida das funções
+}

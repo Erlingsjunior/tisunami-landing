@@ -1,0 +1,15 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { {{camelCase name}}Conteudo } from '@/content/{{camelCase name}}'
+import { {{pascalCase name}}Template } from './{{pascalCase name}}Template'
+
+const meta = {
+  title: 'Templates/{{pascalCase name}}',
+  component: {{pascalCase name}}Template,
+  args: {{camelCase name}}Conteudo,
+  parameters: { layout: 'fullscreen' },
+} satisfies Meta<typeof {{pascalCase name}}Template>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Padrao: Story = {}

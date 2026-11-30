@@ -1,0 +1,9 @@
+import { cva } from 'class-variance-authority'
+
+export const {{camelCase name}}Styles = {
+  raiz: cva('', {
+    variants: { destaque: { true: '', false: '' } },
+    defaultVariants: { destaque: false },
+  }),
+  titulo: 'text-base font-semibold',
+}

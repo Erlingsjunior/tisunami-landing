@@ -1,0 +1,6 @@
+import { {{camelCase name}}TemplateDataSchema } from '@/templates/{{pascalCase name}}Template/{{pascalCase name}}Template.schema'
+
+/** Conteúdo da tela {{pascalCase name}}. O parse valida no build: dado errado quebra antes de ir ao ar. */
+export const {{camelCase name}}Conteudo = {{camelCase name}}TemplateDataSchema.parse({
+  titulo: '{{pascalCase name}}',
+})

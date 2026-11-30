@@ -1,0 +1,313 @@
+import { homeTemplateDataSchema } from '@/templates/HomeTemplate/HomeTemplate.schema'
+
+/** Conteúdo da tela Home. O parse valida no build: dado errado quebra antes de ir ao ar. */
+export const homeConteudo = homeTemplateDataSchema.parse({
+  cabecalho: {
+    marca: { sigla: 'T.I.', nome: 'Sunami', href: '#topo' },
+    selo: 'IA first',
+    acao: { rotulo: 'Contato', href: '#contato' },
+  },
+  hero: {
+    selo: 'Consultoria de T.I. · IA first',
+    titulo: [
+      { texto: 'Uma onda' },
+      { texto: 'esmagadora', destaque: true },
+      { texto: 'de soluções' },
+      { texto: 'tecnológicas' },
+    ],
+    apoio:
+      'Um fluxo de mudança, informação e tecnologia que não pode ser parado. Time pequeno, extremamente veloz, construindo ativos de IA, produtos web e mobile e design systems que vão para produção.',
+    acao: { rotulo: 'Sentir a onda', href: '#numeros' },
+    manifesto: [
+      { texto: 'Um fluxo que' },
+      { texto: 'não pode', destaque: true },
+      { texto: 'ser parado' },
+    ],
+    dicaRolagem: 'Role para sentir a onda',
+  },
+  numeros: {
+    id: 'numeros',
+    selo: 'Prova, não promessa',
+    titulo: 'Números que saíram de produção',
+    descricao:
+      'Cada número veio de um projeto entregue. Deixe girar, arraste ou clique no cartão.',
+    intervaloMs: 4200,
+    itens: [
+      {
+        id: 'anos',
+        valor: 10,
+        unidade: 'anos',
+        rotulo: 'de software em produção',
+        contexto:
+          'Do primeiro commit ao produto no ar, usado por gente de verdade.',
+        origem: 'Trajetória',
+      },
+      {
+        id: 'componentes',
+        valor: 84,
+        unidade: 'componentes',
+        rotulo: 'complexos em 16 dias',
+        contexto:
+          'O design system inteiro da plataforma +Unimed levado para código, com a marca convertida em tokens.',
+        origem: 'Recorde',
+      },
+      {
+        id: 'componentes-total',
+        valor: 800,
+        marcador: '+',
+        unidade: 'componentes',
+        rotulo: 'de design system já entregues',
+        contexto:
+          'A soma de todos os design systems de sucesso que construímos.',
+        origem: 'Design system',
+      },
+      {
+        id: 'design-systems',
+        valor: 4,
+        unidade: 'design systems',
+        rotulo: 'construídos do zero',
+        contexto:
+          'Portobello, Delta Energia, Bosch e Unimed: da arquitetura base à biblioteca de componentes.',
+        origem: 'Design system',
+      },
+      {
+        id: 'crm-energia',
+        valor: 3,
+        marcador: '+',
+        unidade: 'anos',
+        rotulo: 'no CRM do mercado livre de energia',
+        contexto:
+          'Web e mobile em paralelo, transformando regra de negócio pesada em tela que o usuário entende.',
+        origem: 'Energia',
+      },
+      {
+        id: 'produtos',
+        valor: 3,
+        unidade: 'produtos',
+        rotulo: 'próprios, da ideia ao código',
+        contexto:
+          'Tagged, plataforma cívica com IA; KARMIKA, MMORPG em tempo real no navegador; e PRUMO, gestão de obras direto do canteiro.',
+        origem: 'Produto próprio',
+      },
+    ],
+    rotulos: {
+      deck: 'Números da T.I.Sunami',
+      anterior: 'Cartão anterior',
+      proximo: 'Próximo cartão',
+      pausar: 'Pausar o giro dos cartões',
+      retomar: 'Retomar o giro dos cartões',
+      irPara: 'Ir para o cartão',
+    },
+  },
+  servicos: {
+    id: 'servicos',
+    selo: 'O que fazemos',
+    titulo: 'Seis frentes. Uma só onda.',
+    descricao:
+      'Do CRM ao game no navegador: escolha por onde a transformação começa.',
+    rotulos: {
+      dica: 'Role ou arraste sobre os painéis',
+      anterior: 'Serviço anterior',
+      proximo: 'Próximo serviço',
+    },
+    itens: [
+      {
+        id: 'web',
+        titulo: 'Software web',
+        chamada: 'A solução web que você deseja, no tempo que você precisa.',
+        descricao:
+          'CRMs, softwares de atendimento e de gestão para empresas de saúde, hotelaria, tecnologia e do seu setor.',
+        etiquetas: ['CRM', 'Atendimento', 'Gestão', 'Saúde', 'Hotelaria'],
+      },
+      {
+        id: 'mobile',
+        titulo: 'Software mobile',
+        chamada: 'Sua ideia de negócio mobile vira realidade em nossas mãos.',
+        descricao:
+          'Aplicativos para supermercados, compras, redes sociais e para o negócio que você ainda está desenhando. Foi assim que nasceu o PRUMO, nosso app de gestão de obras.',
+        etiquetas: ['Supermercados', 'Compras', 'Redes sociais', 'PRUMO'],
+      },
+      {
+        id: 'games',
+        titulo: 'Games',
+        chamada: 'Tudo o que o seu game precisa para sair do papel.',
+        descricao:
+          'Jogos que rodam direto no navegador, feitos com Three.js, com um time de design que cria e desenvolve os personagens.',
+        etiquetas: ['Three.js', 'Roda no navegador', 'Personagens'],
+      },
+      {
+        id: 'chatbots',
+        titulo: 'Chatbots',
+        chamada: 'Atendimento com personalidade e qualidade de verdade.',
+        descricao:
+          'Chatbots de qualidade para o atendimento do seu negócio: respondem com a voz da sua marca, não com resposta de robô.',
+        etiquetas: ['Atendimento automatizado', 'RAG', 'Voz da marca'],
+      },
+      {
+        id: 'transformacao',
+        titulo: 'Transformação digital',
+        chamada: 'Tudo o que você precisa para transformar sua empresa.',
+        descricao:
+          'Para empresas que precisam se adaptar a essa nova realidade: times com frontend, backend e P.O. trabalhando no mesmo ritmo.',
+        etiquetas: ['Frontend', 'Backend', 'P.O.', 'Time completo'],
+      },
+      {
+        id: 'design-system',
+        titulo: 'Design system',
+        chamada: 'Do zero à produção, em sistemas complexos.',
+        descricao:
+          'Uma ferramenta web poderosa e duradoura pede um design system eficiente, com qualidade e fácil de manter. Somos especialistas: já entregamos design systems para diversas empresas parceiras.',
+        etiquetas: [
+          'Do zero à produção',
+          'Fácil manutenção',
+          '+800 componentes',
+        ],
+      },
+    ],
+  },
+  iaFirst: {
+    id: 'ia-first',
+    selo: 'IA first',
+    titulo: [
+      { texto: 'IA com' },
+      { texto: 'inteligência real', destaque: true },
+    ],
+    descricao:
+      'Usamos IA onde ela se destaca: para ganhar velocidade. O que vai para produção é outra conversa.',
+    etapas: [
+      {
+        id: 'ia',
+        papel: 'IA',
+        titulo: 'A IA acelera',
+        descricao: 'Ela entra onde rende mais e nos dá velocidade em:',
+        itens: [
+          'Criação de componentes',
+          'POCs rápidas',
+          'Código que não vai para produção',
+          'Testes',
+        ],
+      },
+      {
+        id: 'especialista',
+        papel: 'Humano',
+        titulo: 'O especialista reavalia',
+        descricao:
+          'O código que vai para produção sempre passa por um processo criterioso de reavaliação do nosso time técnico, de nível especialista.',
+      },
+      {
+        id: 'producao',
+        papel: 'Produção',
+        titulo: 'A produção recebe',
+        descricao: 'Só chega aqui o que passou pela reavaliação.',
+        destaque: true,
+      },
+    ],
+    fecho: [
+      { texto: 'O melhor da IA' },
+      { texto: 'com o melhor do humano', destaque: true },
+    ],
+  },
+  projetos: {
+    id: 'projetos',
+    selo: 'Feito em casa',
+    titulo: 'Também construímos para nós',
+    descricao:
+      'Antes de levar a onda para a sua empresa, a gente testa nos nossos próprios produtos.',
+    itens: [
+      {
+        id: 'karmika',
+        tema: 'arte',
+        tipo: 'Jogo próprio · MMORPG no navegador',
+        nome: 'KARMIKA',
+        frase: 'O MMORPG onde cada escolha volta para você.',
+        descricao:
+          'Um mundo em tempo real rodando direto no navegador, com beta fechado e inscrições abertas.',
+        etiquetas: ['MMORPG', 'Tempo real', 'Navegador'],
+        link: {
+          rotulo: 'Conhecer o KARMIKA',
+          href: 'https://karmikaonline.com',
+        },
+        imagem: {
+          src: '/projetos/karmika.webp',
+          alt: 'Arte do KARMIKA: uma vila medieval de madeira e pedra com uma fonte no centro.',
+        },
+      },
+      {
+        id: 'tagged',
+        tema: 'laranja',
+        tipo: 'Produto próprio · Plataforma cívica com IA',
+        nome: 'Tagged',
+        frase: 'Sua indignação nunca teve para onde ir. Agora tem.',
+        descricao: 'Sua voz, nossa força, muda tudo.',
+        etiquetas: ['App mobile', 'IA', 'Cidadania'],
+        link: { rotulo: 'Conhecer a Tagged', href: 'https://apptagged.com' },
+        leque: {
+          telas: [
+            '/projetos/tagged-tela-1.jpg',
+            '/projetos/tagged-tela-2.jpg',
+            '/projetos/tagged-tela-3.jpg',
+            '/projetos/tagged-tela-4.jpg',
+          ],
+          video: {
+            src: '/projetos/tagged-video.webm',
+            capa: '/projetos/tagged-video-capa.jpg',
+          },
+        },
+      },
+    ],
+  },
+  janelaIaFirst: {
+    id: 'janela-ia-first',
+    selo: 'IA first',
+    titulo: 'IA com inteligência real',
+    paragrafos: [
+      'Usamos IA onde ela se destaca: velocidade na criação de componentes, POCs rápidas, geração de código que não vai para produção e testes.',
+      'O código que vai para produção sempre passa por um processo criterioso de reavaliação do nosso time técnico, de nível especialista.',
+      'É a junção do que existe de melhor em IA com o melhor do humano.',
+    ],
+    acao: { rotulo: 'Ver como funciona', href: '#ia-first' },
+    fechar: 'Fechar',
+  },
+  contato: {
+    id: 'contato',
+    selo: 'Contato',
+    titulo: [{ texto: 'Chame' }, { texto: 'a onda', destaque: true }],
+    descricao:
+      'Conte em poucas linhas o que a sua empresa precisa. A mensagem cai direto com quem vai tocar o projeto.',
+    passos: [
+      'Você escreve o que precisa',
+      'A gente lê e responde no seu e-mail',
+      'Marcamos uma conversa para desenhar a solução',
+    ],
+    campos: {
+      nome: { rotulo: 'Seu nome', dica: 'Como podemos te chamar' },
+      email: { rotulo: 'Seu e-mail', dica: 'voce@empresa.com.br' },
+      empresa: { rotulo: 'Empresa', dica: 'Onde você trabalha' },
+      interesse: {
+        rotulo: 'O que você procura',
+        opcoes: [
+          'Software web',
+          'Software mobile',
+          'Games',
+          'Chatbots',
+          'Transformação digital',
+          'Design system',
+        ],
+      },
+      mensagem: {
+        rotulo: 'Sua mensagem',
+        dica: 'O que você quer construir ou transformar?',
+      },
+    },
+    opcional: 'opcional',
+    acao: { rotulo: 'Enviar mensagem', enviando: 'Enviando…' },
+    sucesso: {
+      titulo: 'Mensagem na corrente',
+      descricao:
+        'Recebemos o que você escreveu. A resposta chega no e-mail que você deixou.',
+      acao: 'Escrever outra mensagem',
+    },
+    falha:
+      'Não conseguimos enviar agora. Tente de novo em instantes: o que você escreveu continua aí.',
+  },
+})

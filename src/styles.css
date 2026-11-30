@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Tipografia: Archivo (largura variável) para títulos, Geist para texto */
+  --font-sans: 'Geist Variable', sans-serif;
+  --font-display: 'Archivo Variable', 'Geist Variable', sans-serif;
+  --font-heading: var(--font-display);
+
+  /* Marca T.I.Sunami: do abismo à espuma */
+  --color-abismo: var(--abismo);
+  --color-profundo: var(--profundo);
+  --color-mar: var(--mar);
+  --color-corrente: var(--corrente);
+  --color-onda: var(--onda);
+  --color-espuma: var(--espuma);
+  --color-neblina: var(--neblina);
+
+  /* Papéis semânticos usados pelas peças do shadcn */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: dark;
+
+  --abismo: #020812;
+  --profundo: #061a2b;
+  --mar: #0b3a52;
+  --corrente: #0f6f86;
+  --onda: #2ff0de;
+  --espuma: #eaf6f7;
+  --neblina: #a3bcc6;
+
+  --background: var(--abismo);
+  --foreground: var(--espuma);
+  --card: #06131f;
+  --card-foreground: var(--espuma);
+  --popover: #06131f;
+  --popover-foreground: var(--espuma);
+  --primary: var(--onda);
+  --primary-foreground: #021016;
+  --secondary: #0a2233;
+  --secondary-foreground: var(--espuma);
+  --muted: #0a1c2a;
+  --muted-foreground: var(--neblina);
+  --accent: #0d2a3d;
+  --accent-foreground: var(--espuma);
+  --destructive: #ff6b5e;
+  --border: rgb(163 188 198 / 16%);
+  --input: rgb(163 188 198 / 22%);
+  --ring: var(--onda);
+  --chart-1: var(--onda);
+  --chart-2: var(--corrente);
+  --chart-3: var(--mar);
+  --chart-4: var(--neblina);
+  --chart-5: var(--espuma);
+  --radius: 0.875rem;
+  --sidebar: #06131f;
+  --sidebar-foreground: var(--espuma);
+  --sidebar-primary: var(--onda);
+  --sidebar-primary-foreground: #021016;
+  --sidebar-accent: #0d2a3d;
+  --sidebar-accent-foreground: var(--espuma);
+  --sidebar-border: rgb(163 188 198 / 16%);
+  --sidebar-ring: var(--onda);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    background: var(--abismo);
+  }
+  html,
+  body,
+  #app {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    margin: 0;
+  }
+  ::selection {
+    background: var(--onda);
+    color: var(--abismo);
+  }
+}
+
+/*
+ * Telas grandes (Quad HD, 4K): acima de 1920 px a base da fonte cresce junto
+ * com a largura. Como tamanhos e espaços estão em rem, o site inteiro escala
+ * em proporção, em vez de ficar miúdo no meio de uma tela enorme.
+ */
+@media (min-width: 1920px) {
+  html {
+    font-size: clamp(16px, 0.8333vw, 26px);
+  }
+}
+
+@layer utilities {
+  /* Horizonte estático: aparece antes do WebGL carregar e quando ele não existe */
+  .fundo-mar {
+    background:
+      radial-gradient(60% 26% at 62% 55%, rgb(47 240 222 / 22%), transparent 70%),
+      linear-gradient(
+        180deg,
+        #020812 0%,
+        #04121f 38%,
+        #0a3040 55%,
+        #051a28 56%,
+        #020812 100%
+      );
+  }
+
+  /* Luz que desce da superfície, para as seções "debaixo d'água" */
+  .luz-submersa {
+    background:
+      radial-gradient(65% 42% at 50% 46%, rgb(15 111 134 / 30%), transparent 72%),
+      radial-gradient(34% 26% at 80% 34%, rgb(47 240 222 / 9%), transparent 72%);
+  }
+
+  /*
+   * Fios de água correndo sem parar. --passo é o comprimento de uma onda e
+   * --tempo quanto ela leva para passar; camadas com valores diferentes dão
+   * profundidade à corrente.
+   */
+  .linhas-de-corrente {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q160 0 320 60 T640 60' fill='none' stroke='%232ff0de' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: var(--passo, 760px) 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .linhas-de-corrente {
+      animation: corrente-corre var(--tempo, 14s) linear infinite;
+    }
+  }
+
+  /* A mesma água, descendo: divisa vertical entre as metades de uma tela dividida. */
+  .queda-de-agua {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 480' preserveAspectRatio='none'%3E%3Cpath d='M36 0 Q0 120 36 240 T36 480' fill='none' stroke='%232ff0de' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M36 0 Q72 120 36 240 T36 480' fill='none' stroke='%23eaf6f7' stroke-opacity='0.55' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    background-repeat: repeat-y;
+    background-size: 100% 480px;
+    filter: drop-shadow(0 0 10px rgb(47 240 222 / 70%));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .queda-de-agua {
+      animation: agua-cai 7s linear infinite;
+    }
+  }
+
+  /*
+   * Conteúdo que entra animado: fica invisível até o GSAP assumir (e tirar
+   * esta classe). Se o JS não rodar, a animação CSS revela sozinha em 4 s.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .aguarda-js {
+      opacity: 0;
+      animation: aguarda-js-revela 0s linear 4s forwards;
+    }
+  }
+}
+
+@keyframes aguarda-js-revela {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes corrente-corre {
+  to {
+    background-position-x: calc(var(--passo, 760px) * -1);
+  }
+}
+
+@keyframes agua-cai {
+  to {
+    background-position-y: 480px;
+  }
+}

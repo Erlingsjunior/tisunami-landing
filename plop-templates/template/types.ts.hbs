@@ -1,0 +1,4 @@
+import type { z } from 'zod'
+import type { {{camelCase name}}TemplateDataSchema } from './{{pascalCase name}}Template.schema'
+
+export type {{pascalCase name}}TemplateProps = z.input<typeof {{camelCase name}}TemplateDataSchema>

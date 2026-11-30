@@ -1,0 +1,11 @@
+import { {{camelCase name}}Styles as s } from './{{pascalCase name}}.styles'
+import type { {{pascalCase name}}Props } from './{{pascalCase name}}.types'
+
+// Só JSX. Estado e efeitos ficam em src/hooks/, regras puras em src/utils/.
+export function {{pascalCase name}}({ titulo }: {{pascalCase name}}Props) {
+  return (
+    <div className={s.raiz()}>
+      <h3 className={s.titulo}>{titulo}</h3>
+    </div>
+  )
+}

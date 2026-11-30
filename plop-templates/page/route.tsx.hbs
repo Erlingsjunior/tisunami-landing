@@ -1,0 +1,10 @@
+import { createFileRoute } from '@tanstack/react-router'
+import { {{camelCase name}}Conteudo } from '@/content/{{camelCase name}}'
+import { {{pascalCase name}}Template } from '@/templates/{{pascalCase name}}Template/{{pascalCase name}}Template'
+
+// A rota só roteia: entrega os dados ao template e renderiza.
+export const Route = createFileRoute('/{{kebabCase name}}')({ component: Pagina })
+
+function Pagina() {
+  return <{{pascalCase name}}Template {...{{camelCase name}}Conteudo} />
+}
