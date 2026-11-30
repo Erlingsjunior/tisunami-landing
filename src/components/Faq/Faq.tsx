@@ -5,6 +5,11 @@ import type { FaqProps } from './Faq.types'
 export function Faq({ id, selo, titulo, descricao, itens }: FaqProps) {
   return (
     <section id={id} className={s.raiz} aria-labelledby={`${id}-titulo`}>
+      <div className={s.corrente} aria-hidden="true">
+        <span className={s.fio({ camada: 'fundo' })} />
+        <span className={s.fio({ camada: 'meio' })} />
+        <span className={s.fio({ camada: 'frente' })} />
+      </div>
       <div className={s.miolo}>
         <div className={s.cabecalho}>
           <p className={s.selo}>{selo}</p>
@@ -15,7 +20,7 @@ export function Faq({ id, selo, titulo, descricao, itens }: FaqProps) {
         </div>
         <ul className={s.lista}>
           {itens.map((item, indice) => (
-            <li key={item.pergunta}>
+            <li key={item.pergunta} className={s.linha}>
               <details className={s.item} name={id}>
                 <summary className={s.pergunta}>
                   <span className={s.ordem} aria-hidden="true">

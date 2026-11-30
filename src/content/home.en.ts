@@ -309,7 +309,21 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
       {
         pergunta: 'How long does it take to build a design system?',
         resposta:
-          'It depends on the size of the system. Our reference: we took the 84 complex components of the +Unimed platform to code in 16 days, and we have delivered more than 800 components across 4 design systems built from scratch.',
+          'In the market, the numbers point to around 2 years. At T.I.Sunami it takes far less: first we understand the business rules, then we pick up the pace building the components. Our estimate is around 8 months. One reference: we took the 84 complex components of the +Unimed platform to code in 16 days.',
+      },
+      {
+        pergunta: 'How long does it take to make a game?',
+        resposta:
+          'From zero to pre-alpha, 6 months of accelerated development.',
+      },
+      {
+        pergunta: 'What about my CRM or my web solution?',
+        resposta: 'Our estimate is 1 year.',
+      },
+      {
+        pergunta: 'Why do you deliver in less time?',
+        resposta:
+          'Because the idea behind T.I.Sunami is not to earn more from long projects: it is to make your digital transformation fast, so you get results fast. No large company faces just one technology problem, and a job well done earns us all the others. We move fast, with quality.',
       },
       {
         pergunta: 'Do you have products of your own?',

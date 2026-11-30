@@ -240,6 +240,35 @@
   }
 }
 
+/* A gota de luz que desce pela divisa do contato. */
+@keyframes divisa-desce {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  18%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 3.5rem);
+    opacity: 0;
+  }
+}
+
+/* O sinal de mais das perguntas piscando: apaga e acende com um clarão. */
+@keyframes sinal-pisca {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 18px rgb(47 240 222 / 75%);
+  }
+  50% {
+    opacity: 0.2;
+    box-shadow: 0 0 0 rgb(47 240 222 / 0%);
+  }
+}
+
 /* O cartão de visita boiando: sobe, desce e balança de leve. */
 @keyframes cartao-boia {
   0%,

@@ -304,7 +304,21 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
       {
         pergunta: '¿Cuánto tiempo lleva construir un design system?',
         resposta:
-          'Depende del tamaño del sistema. Nuestra referencia: llevamos a código los 84 componentes complejos de la plataforma +Unimed en 16 días, y ya entregamos más de 800 componentes en 4 design systems construidos desde cero.',
+          'En el mercado, los números rondan los 2 años. En T.I.Sunami el tiempo es mucho menor: primero entendemos la regla de negocio y después aceleramos el paso en la creación de los componentes. Nuestra estimación ronda los 8 meses. Una referencia: llevamos a código los 84 componentes complejos de la plataforma +Unimed en 16 días.',
+      },
+      {
+        pergunta: '¿Cuánto tiempo lleva hacer un juego?',
+        resposta:
+          'De cero a la pre-alfa, 6 meses, en tiempo acelerado de desarrollo.',
+      },
+      {
+        pergunta: '¿Y mi CRM o mi solución web?',
+        resposta: 'Nuestra estimación es de 1 año.',
+      },
+      {
+        pergunta: '¿Por qué entregan en menos tiempo?',
+        resposta:
+          'Porque la idea de T.I.Sunami no es ganar más con proyectos largos: es hacer tu transformación digital rápido, para que tengas resultados rápido. Ninguna gran empresa enfrenta un solo problema tecnológico, y un servicio bien hecho nos garantiza todos los demás. Actuamos rápido y con calidad.',
       },
       {
         pergunta: '¿Tienen productos propios?',

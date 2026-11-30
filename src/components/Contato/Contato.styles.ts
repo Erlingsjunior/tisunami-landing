@@ -26,7 +26,9 @@ export const contatoStyles = {
     defaultVariants: { destaque: false },
   }),
   corpo: 'grid gap-16 lg:grid-cols-12 lg:gap-x-20',
-  lado: 'flex flex-col gap-10 lg:col-span-4',
+  // Entre os passos e o formulário, uma divisa fina no meio do vão: some nas
+  // pontas e, de tempos em tempos, uma gota de luz desce por ela.
+  lado: "relative flex flex-col gap-10 lg:col-span-4 lg:self-start lg:before:pointer-events-none lg:before:absolute lg:before:top-0 lg:before:-right-10 lg:before:h-14 lg:before:w-px lg:before:bg-[linear-gradient(180deg,transparent,#2ff0de,transparent)] lg:before:opacity-0 lg:before:shadow-[0_0_12px_rgb(47_240_222/0.9)] lg:before:content-[''] motion-safe:lg:before:animate-[divisa-desce_6s_ease-in-out_infinite] lg:after:pointer-events-none lg:after:absolute lg:after:inset-y-0 lg:after:-right-10 lg:after:w-px lg:after:bg-[linear-gradient(180deg,transparent,rgb(234_246_247/0.2)_16%,rgb(47_240_222/0.4)_50%,rgb(234_246_247/0.2)_84%,transparent)] lg:after:content-['']",
   descricao: 'text-lg leading-relaxed text-neblina sm:text-xl',
   passos: 'flex list-none flex-col p-0',
   passo:
