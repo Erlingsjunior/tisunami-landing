@@ -334,5 +334,6 @@ export const homeConteudo = homeTemplateDataSchema.parse({
     marca: { sigla: 'T.I.', nome: 'Sunami' },
     direitos: '© 2026 T.I.Sunami',
     dominio: { rotulo: 'tisunami.com', href: 'https://www.tisunami.com' },
+    voltar: { rotulo: 'Voltar ao começo', href: '#topo' },
   },
 })

@@ -22,5 +22,12 @@ export const rodapeStyles = {
   marca:
     'relative mx-auto w-full max-w-[90rem] font-display text-[clamp(3rem,11.5vw,13rem)] font-black leading-[0.8] tracking-[-0.03em] text-espuma [font-stretch:118%]',
   sigla: 'text-onda',
-  base: 'relative mx-auto flex w-full max-w-[90rem] flex-wrap items-center justify-between gap-3 border-t border-espuma/10 pt-6 text-sm text-neblina',
+  base: 'relative mx-auto flex w-full max-w-[90rem] flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-espuma/10 pt-6 text-sm text-neblina',
+  // Volta ao começo: a seta sobe dentro do botão, como quem volta à superfície.
+  voltar:
+    'group order-last flex w-full items-center justify-center gap-3 rounded-full font-semibold uppercase tracking-[0.22em] text-espuma transition-colors duration-300 hover:text-onda focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda sm:order-none sm:w-auto',
+  voltarBotao:
+    'grid size-11 place-items-center rounded-full border border-onda/50 text-onda transition-[background-color,color,border-color,box-shadow] duration-300 group-hover:border-onda group-hover:bg-onda group-hover:text-abismo group-hover:shadow-[0_0_32px_rgb(47_240_222/0.45)]',
+  voltarSeta:
+    'size-5 transition-[translate] duration-300 motion-safe:group-hover:-translate-y-0.5',
 }

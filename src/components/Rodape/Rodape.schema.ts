@@ -10,4 +10,6 @@ export const rodapeDataSchema = z.object({
   marca: z.object({ sigla: z.string(), nome: z.string() }),
   direitos: z.string(),
   dominio: linkSchema,
+  /** Atalho que leva de volta ao começo da página. */
+  voltar: linkSchema,
 })

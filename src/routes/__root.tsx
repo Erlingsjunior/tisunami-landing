@@ -19,6 +19,10 @@ export const Route = createRootRoute({
         title: 'T.I.Sunami — Consultoria de T.I. IA first',
       },
       {
+        name: 'theme-color',
+        content: '#020812',
+      },
+      {
         name: 'description',
         content:
           'Um tsunami de T.I. para a sua empresa: ativos de IA, transformação digital, design system e soluções web e mobile, com um time pequeno e extremamente veloz.',
@@ -29,6 +33,9 @@ export const Route = createRootRoute({
         rel: 'stylesheet',
         href: appCss,
       },
+      // Ainda sem marca própria: um ícone vazio evita que o navegador mostre
+      // o ícone antigo que ficou guardado para este domínio.
+      { rel: 'icon', href: 'data:,' },
     ],
   }),
   shellComponent: RootDocument,

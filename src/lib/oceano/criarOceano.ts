@@ -7,6 +7,7 @@ import {
   Scene,
   ShaderMaterial,
   SphereGeometry,
+  TextureLoader,
   Vector3,
   WebGLRenderer,
 } from 'three'
@@ -67,6 +68,8 @@ export function criarOceano(
     uProgresso: { value: 0 },
     uLuz: { value: luz },
     uProporcao: { value: 1 },
+    // Silhueta da arraia vista de cima; vira sombra sob a água calma.
+    uArraia: { value: new TextureLoader().load('/texturas/arraia.png') },
   }
 
   // Mar grande o bastante para a onda ser vista nascendo a centenas de metros.
@@ -238,6 +241,7 @@ export function criarOceano(
       materialCeu.dispose()
       geometriaCortina.dispose()
       materialCortina.dispose()
+      uniformes.uArraia.value.dispose()
       renderer.dispose()
     },
   }

@@ -11,6 +11,7 @@ uniform float uProgresso;
 
 // Direção da lua, baixa no horizonte. Vem de fora para mudar com o formato da tela.
 uniform vec3 uLuz;
+uniform sampler2D uArraia;
 #define LUZ uLuz
 
 const float PI = 3.14159265;
@@ -187,20 +188,31 @@ void main() {
   corpo += vec3(0.01, 0.2, 0.2) * contraLuz * smoothstep(0.6, 3.5, altura) * (1.0 - smoothstep(0.0, 0.2, relativa)) * 0.35;
 
   // Mar calmo e cristalino: perto de nós a lua atravessa a água, e a sombra
-  // de uma arraia gigante passa por baixo, vindo do fundo em direção a quem olha.
+  // de uma arraia gigante vem lá do oceano aberto, debaixo da lua, faz uma
+  // curva larga e passa por baixo de quem olha.
   float calmaria = 1.0 - smoothstep(0.04, 0.26, uProgresso);
   float perto = exp(-dist * 0.024) * calmaria;
   corpo += vec3(0.0, 0.034, 0.042) * perto;
-  float nado = fract((uTempo + 30.0) / 58.0);
-  vec2 arraia = vBase - vec2(-8.0 + 7.0 * sin(uTempo * 0.11), mix(-110.0, 34.0, nado));
-  float envergadura = 11.5 * (1.0 - 0.1 * (0.5 + 0.5 * sin(uTempo * 1.5)));
-  float k = abs(arraia.x) / envergadura;
-  float eixo = arraia.y - 3.2 * k * k;
-  float dentro = 1.0 - (k + abs(eixo) / (eixo > 0.0 ? 4.2 : 6.2));
-  float manto = smoothstep(0.0, 0.2, dentro);
-  float rabo = smoothstep(0.32, 0.0, abs(arraia.x)) * smoothstep(-19.0, -14.0, arraia.y) * step(arraia.y, -4.5);
-  float sombraArraia = max(manto, rabo * 0.85) * calmaria * exp(-dist * 0.012);
-  corpo *= 1.0 - 0.82 * sombraArraia;
+  float nado = fract((uTempo + 25.0) / 52.0);
+  vec2 largada = vec2(0.0, 16.0) + normalize(LUZ.xz) * 310.0;
+  vec2 curva = vec2(largada.x * 0.02 - 6.0, -70.0);
+  vec2 saida = vec2(-12.0, 58.0);
+  float falta = 1.0 - nado;
+  vec2 ondeNada = falta * falta * largada + 2.0 * falta * nado * curva + nado * nado * saida;
+  vec2 rumoDoNado = normalize(falta * (curva - largada) + nado * (saida - curva));
+  vec2 arraia = vBase - ondeNada;
+  float aoLongo = dot(arraia, rumoDoNado);
+  float deLado = dot(arraia, vec2(-rumoDoNado.y, rumoDoNado.x));
+  // As asas batem: vistas de cima, a envergadura encolhe e abre.
+  float envergadura = 17.5 * (1.0 - 0.11 * (0.5 + 0.5 * sin(uTempo * 1.4)));
+  // Vista rasante, de longe a sombra viraria um risco: quanto mais distante,
+  // mais comprida ela é desenhada, e o desenho da arraia se lê do horizonte.
+  float longe = length(vec3(ondeNada.x, 0.0, ondeNada.y) - cameraPosition);
+  float comprimentoDaArraia = 36.0 * (1.0 + 2.6 * smoothstep(15.0, 120.0, longe));
+  vec2 uvArraia = vec2(deLado / (2.0 * envergadura), aoLongo / comprimentoDaArraia) / 0.94 + 0.5;
+  float dentroDaFoto = step(0.0, uvArraia.x) * step(uvArraia.x, 1.0) * step(0.0, uvArraia.y) * step(uvArraia.y, 1.0);
+  float sombraArraia = texture2D(uArraia, uvArraia).r * dentroDaFoto * calmaria * exp(-dist * 0.005);
+  corpo *= 1.0 - 0.55 * sombraArraia;
   // Estrias e faixas na parede: desenhadas em (x, altura), que não estica
   // quando a malha sobe; é o que dá escala e nitidez à onda vista de perto.
   float naParede = smoothstep(0.12, 0.4, relativa);
@@ -213,6 +225,8 @@ void main() {
   // Na parede da onda a lua está atrás: lá o reflexo quase some.
   float espelho = 1.0 - 0.88 * smoothstep(0.03, 0.3, perfilGigante(vBase));
   cor += vec3(0.8, 1.0, 0.97) * (pow(brilho, 420.0) * 4.0 + pow(brilho, 60.0) * 0.1) * espelho;
+  // Por onde a arraia passa, o reflexo do céu e da lua escurece junto.
+  cor *= 1.0 - 0.72 * sombraArraia;
 
   // Veios de espuma escorrendo pela parede e a crista quebrando no topo.
   float r = fbm(vBase * 0.35 + vec2(0.0, uTempo * 0.5));
@@ -263,35 +277,40 @@ void main() {
   vec3 cor = ceu(dir);
   // Poucas estrelas, só no alto.
   vec2 celula = dir.xy * 300.0;
-  float sorte = step(0.994, hash(floor(celula)));
+  float sorte = step(0.992, hash(floor(celula)));
   float ponto = smoothstep(0.32, 0.0, length(fract(celula) - 0.5));
-  // Cada estrela cintila no seu próprio ritmo.
+  // As estrelas cintilam de leve, cada uma no seu ritmo.
   float semente = hash(floor(celula) + 7.0);
-  float cintila = 0.55 + 0.45 * sin(uTempo * (1.2 + 3.0 * semente) + 40.0 * semente);
-  cor += vec3(0.7, 0.9, 1.0) * sorte * ponto * smoothstep(0.2, 0.65, dir.y) * 0.6 * cintila;
+  float cintila = 0.7 + 0.3 * sin(uTempo * (1.2 + 3.0 * semente) + 40.0 * semente);
+  float tamanho = 0.55 + 0.45 * semente;
+  cor += vec3(0.75, 0.93, 1.0) * sorte * ponto * smoothstep(0.14, 0.5, dir.y) * 0.9 * tamanho * cintila;
 
-  // Uma estrela maior, que pisca devagar, do lado oposto ao da lua.
-  vec3 guia = normalize(vec3(-LUZ.x * 0.85, 0.3, -1.0));
-  float brilhoGuia = max(dot(dir, guia), 0.0);
-  float pisca = 0.5 + 0.5 * sin(uTempo * 1.7);
-  cor += vec3(0.75, 0.95, 1.0) * (pow(brilhoGuia, 60000.0) * 2.2 + pow(brilhoGuia, 4000.0) * 0.12) * (0.35 + 0.65 * pisca);
-
-  // De vez em quando um cometa rasga o céu: cabeça brilhante e cauda que some.
-  float volta = floor(uTempo / 13.0);
-  float vida = fract(uTempo / 13.0) * 13.0 / 1.7;
+  // De vez em quando um cometa risca o céu: um fio de luz fino e veloz, sem
+  // halo — a cabeça é um ponto e a cauda afina e esfria até sumir.
+  float volta = floor(uTempo / 19.0);
+  float vida = fract(uTempo / 19.0) * 19.0 / 1.9;
   if (vida < 1.0) {
     float s1 = hash(vec2(volta, 1.7));
     float s2 = hash(vec2(volta, 9.2));
-    vec3 partida = normalize(vec3(mix(-0.85, 0.35, s1), mix(0.5, 0.78, s2), -1.0));
-    vec3 chegada = normalize(partida + vec3(mix(0.45, 0.8, s2), -0.36, 0.0));
+    // O risco cruza o meio do céu visível, ora para um lado, ora para o outro.
+    float lado = step(0.5, hash(vec2(volta, 4.4))) * 2.0 - 1.0;
+    vec3 partida = normalize(vec3(lado * mix(-0.5, -0.08, s1), mix(0.3, 0.42, s2), -1.0));
+    vec3 chegada = normalize(partida + vec3(lado * mix(0.5, 0.75, s2), -0.17, 0.0));
     vec3 cabeca = normalize(mix(partida, chegada, vida));
     vec3 rumo = normalize(chegada - partida);
     vec3 d = dir - cabeca;
     float atras = dot(d, -rumo);
     float fora = length(d + rumo * atras);
-    float cauda = step(0.0, atras) * smoothstep(0.42, 0.0, atras) * smoothstep(0.0045, 0.0, fora);
-    float nucleo = smoothstep(0.007, 0.0, length(d));
-    cor += vec3(0.8, 1.0, 0.97) * (cauda * 0.9 + nucleo * 1.6) * sin(vida * PI);
+    float brilho = smoothstep(0.0, 0.16, vida) * (1.0 - smoothstep(0.6, 1.0, vida));
+    float comprimento = 0.06 + 0.42 * smoothstep(0.0, 0.3, vida);
+    float ao = clamp(atras / comprimento, 0.0, 1.0);
+    float largura = mix(0.002, 0.0006, ao);
+    float fio = smoothstep(largura, 0.0, fora);
+    float bruma = exp(-fora * fora / (largura * largura * 9.0)) * 0.16 * smoothstep(0.0, 0.02, atras);
+    float cauda = step(0.0, atras) * pow(1.0 - ao, 1.25) * (fio + bruma);
+    float nucleo = smoothstep(0.0032, 0.0, length(d)) + exp(-dot(d, d) / 0.000018) * 0.35;
+    vec3 corDaCauda = mix(vec3(0.94, 1.0, 0.98), vec3(0.2, 0.8, 0.78), ao);
+    cor += (corDaCauda * cauda + vec3(1.0, 1.0, 0.98) * nucleo * 1.2) * brilho;
   }
   gl_FragColor = vec4(revela(cor), 1.0);
 }
