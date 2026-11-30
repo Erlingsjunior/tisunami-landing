@@ -16,6 +16,9 @@ uniform sampler2D uArraia;
 uniform sampler2D uGlifos;
 // Pulso elétrico disparado no clique: -1 parado, 0 a 1 enquanto varre o mar.
 uniform float uPulso;
+// Ângulo, em radianos, que um pixel da tela ocupa: mantém a letra do código
+// do mesmo tamanho em qualquer resolução.
+uniform float uGrao;
 #define LUZ uLuz
 
 const float PI = 3.14159265;
@@ -181,8 +184,8 @@ float codigo(vec2 p, vec2 gx, vec2 gy) {
   float coluna = celula.x - bloco * 54.0;
   float semente = hash(vec2(celula.y, bloco * 7.3));
   float recuo = floor(ruido(vec2(celula.y * 0.35, bloco * 3.1)) * 5.0) * 2.0;
-  float comprimento = 22.0 + floor(semente * 30.0);
-  float temTexto = step(0.07, hash(vec2(celula.y, bloco + 11.0)));
+  float comprimento = 30.0 + floor(semente * 22.0);
+  float temTexto = step(0.05, hash(vec2(celula.y, bloco + 11.0)));
   float c = coluna - recuo;
   float naLinha = step(0.0, c) * step(c, comprimento) * temTexto;
   float palavra = step(0.2, ruido(vec2(c * 0.6 + semente * 50.0, celula.y * 3.7)));
@@ -291,15 +294,17 @@ void main() {
   // onde a lua acende a água, em manchas que vão e vêm. Células compridas em
   // profundidade compensam a vista rasante.
   float calmo = 1.0 - smoothstep(0.05, 0.3, relativa);
-  float visivel = smoothstep(8.0, 13.0, dist) * (1.0 - smoothstep(130.0, 240.0, dist)) * calmo;
+  float visivel = smoothstep(6.0, 10.0, dist) * (1.0 - smoothstep(130.0, 240.0, dist)) * calmo;
   // Malha de alta densidade: a célula dobra de largura (e quadruplica em
   // profundidade, por causa da vista rasante) cada vez que a distância dobra,
   // então a letra tem sempre o mesmo tamanho miúdo na tela, de perto ao longe.
   vec2 gxBase = dFdx(vBase);
   vec2 gyBase = dFdy(vBase);
-  float nivelMar = log2(max(dist, 9.0) / 13.0);
-  float escalaMar = exp2(floor(nivelMar));
-  vec2 celulaMar = vec2(0.14 * escalaMar, -0.4 * escalaMar * escalaMar);
+  // Letra de 3 a 6,5 px de largura na tela, seja qual for a resolução.
+  float anguloDaLetra = uGrao * 6.5;
+  float nivelMar = log2(max(dist, 6.0) * anguloDaLetra / 0.02);
+  float larguraMar = 0.02 * exp2(floor(nivelMar));
+  vec2 celulaMar = vec2(larguraMar, -1.5 * larguraMar * larguraMar / (anguloDaLetra * 7.0));
   float texto = codigo(vBase / celulaMar, gxBase / celulaMar, gyBase / celulaMar);
   // Na troca de tamanho a malha some por um instante de distância, em vez de
   // sobrepor dois textos: fica um respiro fino entre uma faixa e outra.
@@ -335,8 +340,8 @@ void main() {
   vec2 pontoParede = vec2(vBase.x, altura);
   vec2 gxParede = dFdx(pontoParede);
   vec2 gyParede = dFdy(pontoParede);
-  float nivelParede = log2(max(dist, 10.0) / 22.0);
-  float tamanho = 0.26 * exp2(floor(nivelParede));
+  float nivelParede = log2(max(dist, 6.0) * uGrao * 9.0 / 0.02);
+  float tamanho = 0.02 * exp2(floor(nivelParede));
   float chuva = chuvaNoNivel(pontoParede, tamanho, gxParede, gyParede);
   float trocaNaParede = smoothstep(0.55, 1.0, fract(nivelParede));
   if (trocaNaParede > 0.0) {

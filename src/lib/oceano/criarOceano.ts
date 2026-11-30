@@ -84,6 +84,7 @@ export function criarOceano(
     // Atlas de caracteres do mar digital.
     uGlifos: { value: glifos },
     uPulso: { value: -1 },
+    uGrao: { value: 0.001 },
   }
 
   // Mar grande o bastante para a onda ser vista nascendo a centenas de metros.
@@ -143,6 +144,13 @@ export function criarOceano(
   let quadro = 0
   let ultimo = 0
 
+  // Quanto de ângulo cabe em um pixel: muda com a altura da tela e com a lente.
+  function medirGrao() {
+    const foco =
+      (canvas.clientHeight || 1) / 2 / Math.tan((camera.fov * Math.PI) / 360)
+    uniformes.uGrao.value = 1 / foco
+  }
+
   function ajustarTamanho() {
     const largura = canvas.clientWidth || 1
     const altura = canvas.clientHeight || 1
@@ -154,6 +162,7 @@ export function criarOceano(
     fovBase = emPe ? 62 : 46
     camera.fov = fovBase
     camera.updateProjectionMatrix()
+    medirGrao()
     // A lua acompanha o formato da tela: sempre rente à borda direita,
     // fora do caminho do título.
     // Em pé a tela enxerga uma faixa estreita do mar: a malha encolhe na
@@ -193,6 +202,7 @@ export function criarOceano(
     if (Math.abs(camera.fov - fov) > 0.01) {
       camera.fov = fov
       camera.updateProjectionMatrix()
+      medirGrao()
     }
   }
 
