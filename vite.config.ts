@@ -20,6 +20,8 @@ const config = defineConfig(({ command, isPreview }) => ({
         enabled: true,
         crawlLinks: true,
       },
+      // Paginas que nao tem link saindo da home entram aqui para o build gerar
+      pages: [{ path: '/cartao' }],
     }),
     viteReact(),
     // React Compiler: memoizacao automatica dos componentes

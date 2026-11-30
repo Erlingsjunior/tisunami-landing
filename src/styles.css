@@ -225,6 +225,17 @@
   }
 }
 
+/* O cartão de visita boiando: sobe, desce e balança de leve. */
+@keyframes cartao-boia {
+  0%,
+  100% {
+    transform: translateY(0) rotateZ(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateZ(0.6deg);
+  }
+}
+
 @keyframes faixa-corre {
   to {
     transform: translateX(-50%);

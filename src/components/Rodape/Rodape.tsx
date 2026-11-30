@@ -34,7 +34,19 @@ export function Rodape({
       </div>
 
       <p className={s.marca} aria-hidden="true">
-        <span className={s.sigla}>{marca.sigla}</span>
+        {marca.simbolo ? (
+          <img
+            className={s.simbolo}
+            src={marca.simbolo.src}
+            alt=""
+            width={marca.simbolo.largura}
+            height={marca.simbolo.altura}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <span className={s.sigla}>{marca.sigla}</span>
+        )}
         {marca.nome}
       </p>
 

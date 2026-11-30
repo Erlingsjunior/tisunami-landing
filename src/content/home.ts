@@ -331,7 +331,15 @@ export const homeConteudo = homeTemplateDataSchema.parse({
       { rotulo: 'IA first', href: '#ia-first' },
       { rotulo: 'Contato', href: '#contato' },
     ],
-    marca: { sigla: 'T.I.', nome: 'Sunami' },
+    marca: {
+      sigla: 'T.I.',
+      nome: 'Sunami',
+      simbolo: {
+        src: '/marca/simbolo-tisunami.webp',
+        largura: 1276,
+        altura: 660,
+      },
+    },
     direitos: '© 2026 T.I.Sunami',
     dominio: { rotulo: 'tisunami.com', href: 'https://www.tisunami.com' },
     voltar: { rotulo: 'Voltar ao começo', href: '#topo' },
