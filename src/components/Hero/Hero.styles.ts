@@ -26,9 +26,10 @@ export const heroStyles = {
   }),
   apoio: 'max-w-xl text-base leading-relaxed text-neblina sm:text-lg',
   acoes: 'flex flex-wrap items-center gap-4 pt-1',
-  acao: 'inline-flex min-h-12 items-center gap-3 rounded-full bg-onda px-7 text-base font-semibold text-abismo transition-transform duration-300 hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espuma active:scale-[0.98]',
-  seta: 'size-4',
-  dica: 'absolute inset-x-0 bottom-7 z-10 flex flex-col items-center gap-3 text-[0.6875rem] uppercase tracking-[0.3em] text-espuma/80 sm:bottom-9',
+  acao: 'inline-flex min-h-12 items-center gap-3 rounded-full group bg-onda px-7 text-base font-semibold text-abismo transition-[scale,background-color,box-shadow] duration-300 hover:scale-[1.05] hover:bg-espuma hover:shadow-[0_0_44px_rgb(47_240_222/0.6)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espuma active:scale-[0.98]',
+  seta: 'size-4 transition-transform duration-300 group-hover:translate-y-1',
+  // Decorativa: não pode ficar na frente do botão e roubar o mouse.
+  dica: 'pointer-events-none absolute inset-x-0 bottom-7 z-10 flex flex-col items-center gap-3 text-[0.6875rem] uppercase tracking-[0.3em] text-espuma/80 sm:bottom-9',
   dicaTraco: 'h-9 w-px bg-espuma/50',
   // Frase que surge no meio da rolagem, com a onda já de pé.
   manifesto:

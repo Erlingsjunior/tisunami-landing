@@ -1,0 +1,13 @@
+import { z } from 'zod'
+
+const linkSchema = z.object({ rotulo: z.string(), href: z.string() })
+
+/** Fonte única de verdade dos dados que Rodape recebe. */
+export const rodapeDataSchema = z.object({
+  chamada: z.string(),
+  rotuloNavegacao: z.string(),
+  links: z.array(linkSchema).min(1),
+  marca: z.object({ sigla: z.string(), nome: z.string() }),
+  direitos: z.string(),
+  dominio: linkSchema,
+})

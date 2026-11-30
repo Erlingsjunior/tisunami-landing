@@ -224,3 +224,9 @@
     background-position-y: 480px;
   }
 }
+
+@keyframes faixa-corre {
+  to {
+    transform: translateX(-50%);
+  }
+}

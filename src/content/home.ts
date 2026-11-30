@@ -268,6 +268,18 @@ export const homeConteudo = homeTemplateDataSchema.parse({
     acao: { rotulo: 'Ver como funciona', href: '#ia-first' },
     fechar: 'Fechar',
   },
+  faixa: {
+    rotulo: 'O que fazemos, em resumo',
+    itens: [
+      'Software web',
+      'Software mobile',
+      'Games',
+      'Chatbots',
+      'Transformação digital',
+      'Design system',
+      'IA first',
+    ],
+  },
   contato: {
     id: 'contato',
     selo: 'Contato',
@@ -309,5 +321,18 @@ export const homeConteudo = homeTemplateDataSchema.parse({
     },
     falha:
       'Não conseguimos enviar agora. Tente de novo em instantes: o que você escreveu continua aí.',
+  },
+  rodape: {
+    chamada: 'Um fluxo que não pode ser parado.',
+    rotuloNavegacao: 'Seções do site',
+    links: [
+      { rotulo: 'O que fazemos', href: '#servicos' },
+      { rotulo: 'Feito em casa', href: '#projetos' },
+      { rotulo: 'IA first', href: '#ia-first' },
+      { rotulo: 'Contato', href: '#contato' },
+    ],
+    marca: { sigla: 'T.I.', nome: 'Sunami' },
+    direitos: '© 2026 T.I.Sunami',
+    dominio: { rotulo: 'tisunami.com', href: 'https://www.tisunami.com' },
   },
 })

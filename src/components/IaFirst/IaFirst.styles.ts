@@ -58,7 +58,7 @@ export const iaFirstStyles = {
   itemMarca: 'font-mono text-sm text-onda',
   // Fecho: a metade vazada vem da esquerda, a cheia da direita, e se juntam.
   fecho:
-    'flex flex-col font-display text-[clamp(1.875rem,7.8vw,7.5rem)] font-black uppercase leading-[0.96] tracking-[-0.02em] [font-stretch:112%]',
+    'flex flex-col font-display text-[clamp(1.75rem,5.6vw,5.25rem)] font-black uppercase leading-[0.96] tracking-[-0.02em] [font-stretch:112%]',
   fechoLinha: cva('block will-change-transform', {
     variants: {
       destaque: {
