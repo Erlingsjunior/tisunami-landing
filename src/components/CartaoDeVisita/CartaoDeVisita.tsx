@@ -93,7 +93,9 @@ export function CartaoDeVisita(dados: CartaoDeVisitaProps) {
                   <div className={s.topo}>
                     <div className={s.identidade}>
                       <p className={s.cargo}>{cargo}</p>
-                      <p className={s.nome}>{nome}</p>
+                      <p className={s.nome} data-longo={cartao.nomeLongo}>
+                        {nome}
+                      </p>
                       <p className={s.empresa}>
                         <span className={s.empresaNome}>{empresa}</span> ·{' '}
                         {assinatura}
@@ -102,13 +104,15 @@ export function CartaoDeVisita(dados: CartaoDeVisitaProps) {
 
                     <div className={s.codigo}>
                       <div className={s.codigoMoldura}>
-                        <img
+                        <svg
                           className={s.codigoImagem}
-                          src={codigo.src}
-                          alt={codigo.alt}
-                          width="29"
-                          height="29"
-                        />
+                          role="img"
+                          aria-label={codigo.alt}
+                          viewBox={`0 0 ${cartao.qr.lado} ${cartao.qr.lado}`}
+                          shapeRendering="crispEdges"
+                        >
+                          <path d={cartao.qr.caminho} fill="currentColor" />
+                        </svg>
                       </div>
                       <p className={s.codigoLegenda}>{codigo.legenda}</p>
                     </div>

@@ -75,7 +75,7 @@ export const cartaoDeVisitaStyles = {
     'flex min-w-0 flex-col items-center gap-[1.1cqh] [grid-area:id] sm:items-start sm:gap-[1.8cqh]',
   cargo:
     'text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-onda sm:text-[clamp(0.5625rem,1.65cqw,0.75rem)]',
-  nome: 'text-balance font-display text-[clamp(1.5rem,12cqw,2.75rem)] font-black uppercase leading-[0.9] text-espuma [font-stretch:112%] sm:text-[clamp(1.25rem,6.6cqw,3.25rem)]',
+  nome: 'text-balance font-display text-[clamp(1.5rem,12cqw,2.75rem)] font-black uppercase leading-[0.9] text-espuma [font-stretch:112%] data-[longo=true]:text-[clamp(1.1rem,8.2cqw,2rem)] sm:text-[clamp(1.25rem,6.6cqw,3.25rem)] sm:data-[longo=true]:text-[clamp(1rem,4.6cqw,2.25rem)]',
   empresa:
     'text-[0.75rem] leading-snug text-neblina sm:text-[clamp(0.625rem,1.9cqw,0.875rem)]',
   empresaNome: 'font-semibold text-espuma',
@@ -85,8 +85,8 @@ export const cartaoDeVisitaStyles = {
   codigo:
     "flex flex-col items-center gap-[1.5cqh] [grid-area:qr] sm:relative sm:gap-[2.4cqh] sm:self-center sm:before:pointer-events-none sm:before:absolute sm:before:-inset-y-[3cqh] sm:before:-left-[2.75cqw] sm:before:w-px sm:before:bg-[linear-gradient(180deg,transparent,rgb(234_246_247/0.18)_18%,rgb(47_240_222/0.45)_50%,rgb(234_246_247/0.18)_82%,transparent)] sm:before:content-['']",
   codigoMoldura:
-    'w-[min(50cqw,27cqh)] shrink-0 rounded-2xl bg-espuma p-[2.6cqw] shadow-[0_0_0_1px_rgb(47_240_222/0.35),0_0_54px_-6px_rgb(47_240_222/0.6)] sm:w-[min(31cqw,56cqh)] sm:p-[1.7cqw]',
-  codigoImagem: 'block size-full',
+    'w-[min(50cqw,27cqh)] shrink-0 rounded-2xl bg-espuma p-[1.4cqw] shadow-[0_0_0_1px_rgb(47_240_222/0.35),0_0_54px_-6px_rgb(47_240_222/0.6)] sm:w-[min(31cqw,56cqh)] sm:p-[0.9cqw]',
+  codigoImagem: 'block size-full text-abismo',
   codigoLegenda:
     'max-w-[78cqw] text-balance text-center text-[0.5625rem] font-medium uppercase leading-relaxed tracking-[0.2em] text-neblina sm:max-w-[31cqw] sm:text-[clamp(0.5rem,1.35cqw,0.625rem)]',
 

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { cartaoConteudo } from '@/content/cartao'
+import { cartaoCeoConteudo } from '@/content/cartao'
 import { CartaoTemplate } from './CartaoTemplate'
 
 const meta = {
   title: 'Templates/Cartao',
   component: CartaoTemplate,
-  args: cartaoConteudo,
+  args: cartaoCeoConteudo,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof CartaoTemplate>
 

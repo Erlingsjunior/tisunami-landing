@@ -1,17 +1,3 @@
-export const cartaoTemplateStyles = {
-  pagina: 'relative isolate flex min-h-dvh flex-col overflow-hidden bg-abismo',
-  // O mesmo mar do site, em WebGL e calmo: aqui a onda não vem, só o mar
-  // aberto, o céu e o código correndo na água. Sem WebGL, fica o horizonte em CSS.
-  mar: 'pointer-events-none absolute inset-0 -z-20',
-  // Escurece o alto e o pé para o cabeçalho e o cartão lerem bem sobre a água.
-  veu: 'pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(2_8_18/0.6)_0%,rgb(2_8_18/0)_24%,rgb(2_8_18/0)_66%,rgb(2_8_18/0.7)_100%)]',
-  topo: 'mx-auto flex w-full max-w-[90rem] items-center justify-between px-5 py-5 sm:px-10 sm:py-7',
-  marca:
-    'rounded-sm font-display text-xl font-extrabold tracking-tight text-espuma [font-stretch:110%] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda sm:text-2xl',
-  sigla: 'text-onda',
-  atalho:
-    'rounded-full border border-espuma/20 bg-abismo/40 px-4 py-2 text-xs font-medium text-espuma backdrop-blur-md transition-colors duration-300 hover:border-onda hover:text-onda focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda sm:text-sm',
-  conteudo:
-    'flex flex-1 flex-col items-center justify-center px-5 pt-2 pb-8 sm:pb-16',
-  titulo: 'sr-only',
-}
+// Esta tela não tem estilo próprio: o palco inteiro (mar, cabeçalho e o lugar
+// do cartão) mora em CenaDoCartao, que ela divide com o gerador.
+export const cartaoTemplateStyles = {}

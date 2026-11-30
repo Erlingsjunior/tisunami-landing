@@ -3,6 +3,7 @@ import { type MouseEvent, useEffect, useRef, useState } from 'react'
 import type { CartaoDeVisitaProps } from '@/components/CartaoDeVisita/CartaoDeVisita.types'
 import { gsap } from '@/lib/gsap'
 import { prefereMenosMovimento } from '@/utils/movimento'
+import { desenharQr } from '@/utils/qr'
 import { montarVcard, nomeDeArquivo } from '@/utils/vcard'
 
 // Quanto o cartão inclina, em graus, quando o ponteiro chega na borda da tela.
@@ -19,9 +20,12 @@ export function useCartaoDeVisita({
   cargo,
   empresa,
   vcard,
+  codigo,
   destino,
   aoVirar,
 }: CartaoDeVisitaProps) {
+  // O QR code é desenhado aqui, a partir do endereço do cartão.
+  const qr = desenharQr(codigo.conteudo)
   const palcoRef = useRef<HTMLDivElement>(null)
   const [virado, setVirado] = useState(false)
   const [saindo, setSaindo] = useState(false)
@@ -129,6 +133,9 @@ export function useCartaoDeVisita({
     palcoRef,
     virado,
     saindo,
+    qr,
+    // Nome comprido ganha letra menor para caber no cartão.
+    nomeLongo: nome.length > 22,
     aoClicarNoCartao,
     salvarContato,
     entrarNoSite,

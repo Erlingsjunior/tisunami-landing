@@ -1,38 +1,21 @@
 import { CartaoDeVisita } from '@/components/CartaoDeVisita/CartaoDeVisita'
-import { OceanoCanvas } from '@/components/OceanoCanvas/OceanoCanvas'
+import { CenaDoCartao } from '@/components/CenaDoCartao/CenaDoCartao'
 import { useCartao } from '@/hooks/useCartao'
-import { cartaoTemplateStyles as s } from './CartaoTemplate.styles'
 import type { CartaoTemplateProps } from './CartaoTemplate.types'
 
 // Recebe os dados, monta a página e exporta para a rota. Só JSX.
+// Serve ao cartão do diretor e ao cartão de cada pessoa do time.
 export function CartaoTemplate(dados: CartaoTemplateProps) {
   const tela = useCartao(dados)
 
   return (
-    <div className={s.pagina}>
-      <div className={s.mar}>
-        <OceanoCanvas aoCriar={tela.registrarOceano} />
-      </div>
-      <div className={s.veu} aria-hidden="true" />
-
-      <header className={s.topo}>
-        <a
-          className={s.marca}
-          href={tela.marca.href}
-          aria-label={tela.marca.rotulo}
-        >
-          <span className={s.sigla}>{tela.marca.sigla}</span>
-          {tela.marca.nome}
-        </a>
-        <a className={s.atalho} href={tela.atalho.href}>
-          {tela.atalho.rotulo}
-        </a>
-      </header>
-
-      <main className={s.conteudo}>
-        <h1 className={s.titulo}>{tela.titulo}</h1>
-        <CartaoDeVisita {...tela.cartao} aoVirar={tela.pulsarOMar} />
-      </main>
-    </div>
+    <CenaDoCartao
+      titulo={tela.titulo}
+      marca={tela.marca}
+      atalho={tela.atalho}
+      aoCriarMar={tela.registrarOceano}
+    >
+      <CartaoDeVisita {...tela.cartao} aoVirar={tela.pulsarOMar} />
+    </CenaDoCartao>
   )
 }

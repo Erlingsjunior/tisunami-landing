@@ -10,18 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CartaoRouteImport } from './routes/cartao'
+import { Route as CartaoceoRouteImport } from './routes/cartaoceo'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as EsRouteImport } from './routes/es'
+import { Route as CartaoIndexRouteImport } from './routes/cartao/index'
+import { Route as CartaoCodigoRouteImport } from './routes/cartao/$codigo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CartaoRoute = CartaoRouteImport.update({
-  id: '/cartao',
-  path: '/cartao',
+const CartaoceoRoute = CartaoceoRouteImport.update({
+  id: '/cartaoceo',
+  path: '/cartaoceo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnRoute = EnRouteImport.update({
@@ -34,39 +36,64 @@ const EsRoute = EsRouteImport.update({
   path: '/es',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CartaoIndexRoute = CartaoIndexRouteImport.update({
+  id: '/cartao/',
+  path: '/cartao/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartaoCodigoRoute = CartaoCodigoRouteImport.update({
+  id: '/cartao/$codigo',
+  path: '/cartao/$codigo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/cartao': typeof CartaoRoute
+  '/cartaoceo': typeof CartaoceoRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/cartao/$codigo': typeof CartaoCodigoRoute
+  '/cartao/': typeof CartaoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/cartao': typeof CartaoRoute
+  '/cartaoceo': typeof CartaoceoRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/cartao/$codigo': typeof CartaoCodigoRoute
+  '/cartao': typeof CartaoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/cartao': typeof CartaoRoute
+  '/cartaoceo': typeof CartaoceoRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/cartao/$codigo': typeof CartaoCodigoRoute
+  '/cartao/': typeof CartaoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cartao' | '/en' | '/es'
+  fullPaths: '/' | '/cartaoceo' | '/en' | '/es' | '/cartao/$codigo' | '/cartao/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cartao' | '/en' | '/es'
-  id: '__root__' | '/' | '/cartao' | '/en' | '/es'
+  to: '/' | '/cartaoceo' | '/en' | '/es' | '/cartao/$codigo' | '/cartao'
+  id:
+    | '__root__'
+    | '/'
+    | '/cartaoceo'
+    | '/en'
+    | '/es'
+    | '/cartao/$codigo'
+    | '/cartao/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CartaoRoute: typeof CartaoRoute
+  CartaoceoRoute: typeof CartaoceoRoute
   EnRoute: typeof EnRoute
   EsRoute: typeof EsRoute
+  CartaoCodigoRoute: typeof CartaoCodigoRoute
+  CartaoIndexRoute: typeof CartaoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -78,11 +105,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cartao': {
-      id: '/cartao'
-      path: '/cartao'
-      fullPath: '/cartao'
-      preLoaderRoute: typeof CartaoRouteImport
+    '/cartaoceo': {
+      id: '/cartaoceo'
+      path: '/cartaoceo'
+      fullPath: '/cartaoceo'
+      preLoaderRoute: typeof CartaoceoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en': {
@@ -99,14 +126,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cartao/': {
+      id: '/cartao/'
+      path: '/cartao'
+      fullPath: '/cartao/'
+      preLoaderRoute: typeof CartaoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cartao/$codigo': {
+      id: '/cartao/$codigo'
+      path: '/cartao/$codigo'
+      fullPath: '/cartao/$codigo'
+      preLoaderRoute: typeof CartaoCodigoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CartaoRoute: CartaoRoute,
+  CartaoceoRoute: CartaoceoRoute,
   EnRoute: EnRoute,
   EsRoute: EsRoute,
+  CartaoCodigoRoute: CartaoCodigoRoute,
+  CartaoIndexRoute: CartaoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -43,8 +43,12 @@ export const cartaoDeVisitaDataSchema = z.object({
   empresa: z.string(),
   assinatura: z.string(),
   contatos: z.array(contatoDoCartaoSchema).min(1),
-  /** QR code que abre este mesmo cartão no aparelho de quem aponta a câmera. */
-  codigo: z.object({ src: z.string(), alt: z.string(), legenda: z.string() }),
+  /** QR code do cartão: `conteudo` é o endereço que ele abre no aparelho de quem aponta a câmera. */
+  codigo: z.object({
+    conteudo: z.string(),
+    alt: z.string(),
+    legenda: z.string(),
+  }),
   vcard: vcardSchema,
   /** Para onde o botão "entrar no site" leva. */
   destino: z.string(),
