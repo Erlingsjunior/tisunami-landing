@@ -213,7 +213,23 @@ export const homeConteudo = homeTemplateDataSchema.parse({
     titulo: 'Também construímos para nós',
     descricao:
       'Antes de levar a onda para a sua empresa, a gente testa nos nossos próprios produtos.',
+    rotulos: {
+      roda: 'Produtos da T.I.Sunami',
+      dica: 'Passe o mouse sobre uma fatia',
+      dicaToque: 'Toque em uma fatia',
+    },
     itens: [
+      {
+        id: 'botai',
+        tema: 'onda',
+        tipo: 'Produto próprio · IA que cria IAs',
+        nome: 'BotAí',
+        frase: 'Bota aí seu assistente virtual. Ele agenda, você atende.',
+        descricao:
+          'Converse com o Dave e, em poucos minutos, seu negócio ganha um assistente de WhatsApp que atende, tira dúvidas, informa preços e agenda. O chat deste site é feito com ele.',
+        etiquetas: ['Chatbot', 'WhatsApp', '7 dias grátis'],
+        link: { rotulo: 'Conhecer o BotAí', href: '/botai', externo: false },
+      },
       {
         id: 'karmika',
         tema: 'arte',
@@ -241,17 +257,9 @@ export const homeConteudo = homeTemplateDataSchema.parse({
         descricao: 'Sua voz, nossa força, muda tudo.',
         etiquetas: ['App mobile', 'IA', 'Cidadania'],
         link: { rotulo: 'Conhecer a Tagged', href: 'https://apptagged.com' },
-        leque: {
-          telas: [
-            '/projetos/tagged-tela-1.jpg',
-            '/projetos/tagged-tela-2.jpg',
-            '/projetos/tagged-tela-3.jpg',
-            '/projetos/tagged-tela-4.jpg',
-          ],
-          video: {
-            src: '/projetos/tagged-video.webm',
-            capa: '/projetos/tagged-video-capa.jpg',
-          },
+        imagem: {
+          src: '/projetos/tagged-video-capa.jpg',
+          alt: 'Tela do aplicativo Tagged.',
         },
       },
     ],

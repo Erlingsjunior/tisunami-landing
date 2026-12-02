@@ -12,5 +12,5 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Em tela larga, passe o mouse: a metade cresce e empurra a outra. */
+/** Passe o mouse sobre as fatias: a ativa salta, a borda ondula e ondas saem do centro. */
 export const Padrao: Story = {}
