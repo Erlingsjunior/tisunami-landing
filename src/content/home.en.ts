@@ -3,7 +3,7 @@ import { homeConteudo as pt } from './home'
 import { seletorDeIdioma } from './idiomas'
 
 // Imagens, vídeo e símbolo são os mesmos da versão em português.
-const [karmika, tagged] = pt.projetos.itens
+const [botai, karmika, tagged] = pt.projetos.itens
 
 /** Home in English. Same contract as the Portuguese one; only the words change. */
 export const homeConteudoEn = homeTemplateDataSchema.parse({
@@ -232,7 +232,21 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
     titulo: 'We also build for ourselves',
     descricao:
       'Before taking the wave to your company, we test it on our own products.',
+    rotulos: {
+      roda: 'T.I.Sunami products',
+      dica: 'Hover over a slice',
+      dicaToque: 'Tap a slice',
+    },
     itens: [
+      {
+        ...botai,
+        tipo: 'Own product · AI that builds AIs',
+        frase: 'Put your virtual assistant to work. It books, you serve.',
+        descricao:
+          'Talk to Dave and, in a few minutes, your business gets a WhatsApp assistant that answers, clears up questions, gives prices and books appointments. The chat on this site is built with it.',
+        etiquetas: ['Chatbot', 'WhatsApp', '7 days free'],
+        link: { rotulo: 'Discover BotAí', href: '/botai', externo: false },
+      },
       {
         ...karmika,
         tipo: 'Own game · MMORPG in the browser',

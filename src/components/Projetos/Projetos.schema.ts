@@ -6,30 +6,32 @@ export const projetosDataSchema = z.object({
   selo: z.string(),
   titulo: z.string(),
   descricao: z.string(),
-  /** As duas metades da tela dividida. */
+  /** Textos de apoio da roda (acessibilidade e dica de uso). */
+  rotulos: z.object({
+    roda: z.string(),
+    dica: z.string(),
+    dicaToque: z.string(),
+  }),
+  /** As três fatias da roda de produtos. */
   itens: z
     .array(
       z.object({
         id: z.string(),
-        /** Mundo visual da metade: arte de fundo ou a cor da marca do produto. */
-        tema: z.enum(['arte', 'laranja']),
+        /** Mundo visual da fatia: arte de fundo, a cor da marca do produto ou a água da T.I.Sunami. */
+        tema: z.enum(['arte', 'laranja', 'onda']),
         tipo: z.string(),
         nome: z.string(),
         frase: z.string(),
         descricao: z.string(),
         etiquetas: z.array(z.string()).default([]),
-        link: z.object({ rotulo: z.string(), href: z.string() }),
-        /** Leque de celulares no canto da metade: telas do app e, no do meio, o vídeo. */
-        leque: z
-          .object({
-            telas: z.array(z.string()).length(4),
-            video: z.object({ src: z.string(), capa: z.string() }),
-          })
-          .optional(),
+        /** externo: abre o site do produto em outra aba. Interno: página dentro da T.I.Sunami. */
+        link: z.object({
+          rotulo: z.string(),
+          href: z.string(),
+          externo: z.boolean().default(true),
+        }),
         imagem: z.object({ src: z.string(), alt: z.string() }).optional(),
       }),
     )
-    .length(2),
-  /** Produto citado em uma linha, abaixo da divisão. */
-  extra: z.object({ nome: z.string(), texto: z.string() }).optional(),
+    .length(3),
 })

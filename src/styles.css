@@ -221,6 +221,33 @@
   }
 
   /*
+   * Roda de produtos: os anéis de água giram em torno do centro do SVG
+   * (o viewBox é centrado em 0,0) e os fios das divisas correm do miolo à borda.
+   */
+  .roda-gira,
+  .roda-gira-reversa {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+
+  .fio-dagua {
+    stroke-dasharray: 18 12;
+    stroke-linecap: round;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .roda-gira {
+      animation: roda-gira 48s linear infinite;
+    }
+    .roda-gira-reversa {
+      animation: roda-gira 72s linear infinite reverse;
+    }
+    .fio-dagua {
+      animation: fio-corre 2.4s linear infinite;
+    }
+  }
+
+  /*
    * Conteúdo que entra animado: fica invisível até o GSAP assumir (e tirar
    * esta classe). Se o JS não rodar, a animação CSS revela sozinha em 4 s.
    */
@@ -250,6 +277,18 @@
   }
   to {
     scale: 1 1.12;
+  }
+}
+
+@keyframes roda-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fio-corre {
+  to {
+    stroke-dashoffset: -60;
   }
 }
 

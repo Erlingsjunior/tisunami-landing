@@ -1,6 +1,8 @@
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
+import { ChatFlutuante } from '@/components/ChatFlutuante/ChatFlutuante'
+import { chatConteudo } from '@/content/chat'
 import { useIdiomaDaPagina } from '@/hooks/useIdiomaDaPagina'
 import { Provedores } from '@/lib/provedores'
 import { dadosDaEmpresa } from '@/lib/seo'
@@ -47,10 +49,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <Provedores>{children}</Provedores>
+        <Provedores>
+          {children}
+          <ChatFlutuante {...chatConteudo} />
+        </Provedores>
         <TanStackDevtools
           config={{
-            position: 'bottom-right',
+            // o canto direito é do chat de atendimento
+            position: 'bottom-left',
           }}
           plugins={[
             {
