@@ -6,19 +6,13 @@ export const projetosDataSchema = z.object({
   selo: z.string(),
   titulo: z.string(),
   descricao: z.string(),
-  /** Textos de apoio da roda (acessibilidade e dica de uso). */
-  rotulos: z.object({
-    roda: z.string(),
-    dica: z.string(),
-    dicaToque: z.string(),
-  }),
-  /** As três fatias da roda de produtos. */
+  /** Os três painéis da tela dividida. */
   itens: z
     .array(
       z.object({
         id: z.string(),
-        /** Mundo visual da fatia: arte de fundo, a cor da marca do produto ou a água da T.I.Sunami. */
-        tema: z.enum(['arte', 'laranja', 'onda']),
+        /** Mundo visual do painel: a água da T.I.Sunami, arte de fundo ou a cor da marca do produto. */
+        tema: z.enum(['onda', 'arte', 'laranja']),
         tipo: z.string(),
         nome: z.string(),
         frase: z.string(),
@@ -30,7 +24,25 @@ export const projetosDataSchema = z.object({
           href: z.string(),
           externo: z.boolean().default(true),
         }),
+        /** Arte que cobre o painel inteiro. */
         imagem: z.object({ src: z.string(), alt: z.string() }).optional(),
+        /** Conversa de exemplo, em balões, no alto do painel. */
+        conversa: z
+          .array(
+            z.object({
+              de: z.enum(['cliente', 'assistente']),
+              texto: z.string(),
+            }),
+          )
+          .max(4)
+          .optional(),
+        /** Leque de celulares no alto do painel: telas do app e, no do meio, o vídeo. */
+        leque: z
+          .object({
+            telas: z.array(z.string()).length(4),
+            video: z.object({ src: z.string(), capa: z.string() }),
+          })
+          .optional(),
       }),
     )
     .length(3),

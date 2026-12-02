@@ -232,20 +232,21 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
     titulo: 'We also build for ourselves',
     descricao:
       'Before taking the wave to your company, we test it on our own products.',
-    rotulos: {
-      roda: 'T.I.Sunami products',
-      dica: 'Hover over a slice',
-      dicaToque: 'Tap a slice',
-    },
     itens: [
       {
         ...botai,
         tipo: 'Own product · AI that builds AIs',
-        frase: 'Put your virtual assistant to work. It books, you serve.',
+        frase: 'Your virtual assistant. It books, you serve.',
         descricao:
-          'Talk to Dave and, in a few minutes, your business gets a WhatsApp assistant that answers, clears up questions, gives prices and books appointments. The chat on this site is built with it.',
+          'Tell it what your company needs and it builds the perfect chatbot for you. The chat on this site is built with it.',
         etiquetas: ['Chatbot', 'WhatsApp', '7 days free'],
         link: { rotulo: 'Discover BotAí', href: '/botai', externo: false },
+        conversa: [
+          { de: 'cliente', texto: 'Hi! Any slots for tomorrow?' },
+          { de: 'assistente', texto: 'Sure: 10am or 3:30pm. Which one?' },
+          { de: 'cliente', texto: '3:30pm, please.' },
+          { de: 'assistente', texto: 'Booked. See you tomorrow at 3:30pm.' },
+        ],
       },
       {
         ...karmika,

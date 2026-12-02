@@ -227,20 +227,24 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
     titulo: 'También construimos para nosotros',
     descricao:
       'Antes de llevar la ola a tu empresa, la probamos en nuestros propios productos.',
-    rotulos: {
-      roda: 'Productos de T.I.Sunami',
-      dica: 'Pasa el mouse sobre una porción',
-      dicaToque: 'Toca una porción',
-    },
     itens: [
       {
         ...botai,
         tipo: 'Producto propio · IA que crea IAs',
-        frase: 'Pon a trabajar tu asistente virtual. Él agenda, tú atiendes.',
+        frase: 'Tu asistente virtual. Él agenda, tú atiendes.',
         descricao:
-          'Conversa con Dave y, en pocos minutos, tu negocio tiene un asistente de WhatsApp que atiende, resuelve dudas, informa precios y agenda. El chat de este sitio está hecho con él.',
+          'Dile lo que tu empresa necesita y él crea el chatbot perfecto para ti. El chat de este sitio está hecho con él.',
         etiquetas: ['Chatbot', 'WhatsApp', '7 días gratis'],
         link: { rotulo: 'Conocer BotAí', href: '/botai', externo: false },
+        conversa: [
+          { de: 'cliente', texto: '¡Hola! ¿Hay hora para mañana?' },
+          { de: 'assistente', texto: 'Sí: 10:00 o 15:30. ¿Cuál prefieres?' },
+          { de: 'cliente', texto: 'A las 15:30, por favor.' },
+          {
+            de: 'assistente',
+            texto: 'Agendado. Te espero mañana a las 15:30.',
+          },
+        ],
       },
       {
         ...karmika,

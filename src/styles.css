@@ -221,29 +221,13 @@
   }
 
   /*
-   * Roda de produtos: os anéis de água giram em torno do centro do SVG
-   * (o viewBox é centrado em 0,0) e os fios das divisas correm do miolo à borda.
+   * Balões da conversa de exemplo: entram um depois do outro (--ordem),
+   * ficam, somem e a conversa recomeça.
    */
-  .roda-gira,
-  .roda-gira-reversa {
-    transform-box: view-box;
-    transform-origin: 0 0;
-  }
-
-  .fio-dagua {
-    stroke-dasharray: 18 12;
-    stroke-linecap: round;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    .roda-gira {
-      animation: roda-gira 48s linear infinite;
-    }
-    .roda-gira-reversa {
-      animation: roda-gira 72s linear infinite reverse;
-    }
-    .fio-dagua {
-      animation: fio-corre 2.4s linear infinite;
+    .balao-conversa {
+      animation: balao-surge 11s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
+      animation-delay: calc(var(--ordem, 0) * 1.3s + 0.4s);
     }
   }
 
@@ -280,15 +264,23 @@
   }
 }
 
-@keyframes roda-gira {
-  to {
-    transform: rotate(360deg);
+@keyframes balao-surge {
+  0% {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.94;
   }
-}
-
-@keyframes fio-corre {
-  to {
-    stroke-dashoffset: -60;
+  5%,
+  84% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 1;
   }
 }
 

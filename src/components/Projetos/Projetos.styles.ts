@@ -1,130 +1,189 @@
 import { cva } from 'class-variance-authority'
 
+const tema = { onda: '', arte: '', laranja: '' }
+
 export const projetosStyles = {
-  raiz: 'relative overflow-hidden bg-abismo pt-24 pb-24 sm:pt-36 sm:pb-36',
-  luz: 'luz-submersa pointer-events-none absolute inset-0',
+  raiz: 'relative bg-abismo pt-24 sm:pt-36',
   cabecalho:
-    'relative mx-auto flex w-full max-w-[90rem] flex-col gap-4 px-5 pb-10 sm:px-10 sm:pb-14',
+    'mx-auto flex w-full max-w-[90rem] flex-col gap-4 px-5 pb-12 sm:px-10 sm:pb-16',
   selo: 'text-[0.6875rem] font-medium uppercase tracking-[0.28em] text-onda sm:text-sm',
   titulo:
     'font-display text-[clamp(2rem,6vw,4.5rem)] font-black uppercase leading-[0.92] tracking-[-0.02em] text-espuma [font-stretch:110%] text-balance',
   descricao: 'max-w-xl text-base leading-relaxed text-neblina sm:text-lg',
-  // Roda à esquerda, painel do produto à direita (empilhados no celular).
-  palco:
-    'relative mx-auto grid w-full max-w-[90rem] items-center gap-10 px-5 sm:px-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16',
-  roda: 'relative mx-auto w-full max-w-[min(40rem,92vw)]',
-  svg: 'block size-full overflow-visible select-none',
-  // Anéis de água: giram devagar, em sentidos opostos (classes em styles.css).
-  anelFrente: 'roda-gira fill-none stroke-onda/60 [stroke-width:1.6]',
-  anelFundo: 'roda-gira-reversa fill-none stroke-espuma/25 [stroke-width:1]',
-  fatia:
-    'cursor-pointer outline-none [&:focus-visible_[data-fatia-corpo]]:[filter:drop-shadow(0_0_14px_rgb(47_240_222/0.9))]',
-  fundoFatia: cva('', {
-    variants: {
-      tema: {
-        arte: 'fill-profundo',
-        laranja: 'fill-[#f4501c]',
-        onda: 'fill-corrente',
-      },
-    },
-  }),
-  imagemFatia: cva('', {
-    variants: {
-      tema: {
-        arte: 'opacity-90',
-        laranja: 'opacity-[0.16] mix-blend-multiply',
-        onda: 'opacity-60',
-      },
-    },
-  }),
-  contornoFatia: cva('fill-none transition-[stroke] duration-500', {
-    variants: {
-      ativa: {
-        true: 'stroke-espuma/70 [stroke-width:2]',
-        false: 'stroke-espuma/15 [stroke-width:1]',
-      },
-    },
-  }),
-  tipoFatia: cva(
-    'pointer-events-none font-sans text-[13px] font-medium uppercase tracking-[0.24em]',
-    {
-      variants: {
-        tema: {
-          arte: 'fill-onda',
-          laranja: 'fill-abismo/80',
-          onda: 'fill-abismo/75',
-        },
-      },
-    },
-  ),
-  nomeFatia: cva(
-    'pointer-events-none font-display text-[38px] font-black uppercase tracking-[-0.02em] [font-stretch:118%]',
-    {
-      variants: {
-        tema: {
-          arte: 'fill-espuma',
-          laranja: 'fill-white',
-          onda: 'fill-abismo',
-        },
-      },
-    },
-  ),
-  // Balões de conversa que flutuam na fatia do BotAí.
-  balao: cva('', {
-    variants: {
-      lado: {
-        dono: 'fill-espuma/90',
-        bot: 'fill-abismo/80',
-      },
-    },
-  }),
-  pontoBalao: cva('', {
-    variants: {
-      lado: {
-        dono: 'fill-corrente',
-        bot: 'fill-onda',
-      },
-    },
-  }),
-  divisa:
-    'fio-dagua pointer-events-none fill-none stroke-onda [stroke-width:2.2]',
-  ondaCircular:
-    'pointer-events-none fill-none stroke-onda opacity-0 [stroke-width:1.5]',
-  miolo: 'fill-abismo stroke-onda/40 [stroke-width:1.5]',
-  mioloSigla:
-    'pointer-events-none fill-onda font-display text-[20px] font-extrabold [font-stretch:110%]',
-  mioloNome:
-    'pointer-events-none fill-espuma font-display text-[20px] font-extrabold [font-stretch:110%]',
-  dica: 'pt-4 text-center text-xs font-medium uppercase tracking-[0.22em] text-neblina/70',
-  dicaMouse: 'hidden [@media(hover:hover)]:inline',
-  dicaToque: 'inline [@media(hover:hover)]:hidden',
-  // Painel do produto em destaque: a cor acompanha a fatia.
+  // Tela dividida em três: lado a lado no desktop, um painel sobre o outro no celular.
+  divisao:
+    'relative flex flex-col lg:h-[max(44rem,min(88dvh,56rem))] lg:flex-row',
+  // O painel aberto cresce e empurra os vizinhos, como água mudando de leito.
   painel: cva(
-    'relative overflow-hidden rounded-[2rem] border p-7 transition-colors duration-700 sm:p-12',
+    'group relative flex min-h-[max(74dvh,40rem)] flex-1 basis-0 flex-col justify-end overflow-hidden p-7 [container-type:inline-size] transition-[flex-grow] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-12 lg:min-h-0 lg:min-w-0 lg:p-10 lg:[container-type:size] lg:data-[aberto=true]:grow-[2.3] xl:p-12',
     {
       variants: {
         tema: {
-          arte: 'border-espuma/15 bg-profundo/80',
-          laranja: 'border-[#f4501c]/50 bg-[#f4501c]/12',
-          onda: 'border-onda/40 bg-corrente/15',
+          onda: 'bg-abismo text-espuma',
+          arte: 'bg-profundo text-espuma',
+          laranja: 'bg-[#f4501c] text-abismo',
         },
       },
     },
   ),
-  painelConteudo: 'relative flex flex-col gap-5',
-  tipo: 'text-[0.6875rem] font-medium uppercase tracking-[0.26em] text-onda sm:text-xs',
-  nome: 'font-display text-[clamp(2.25rem,4.6vw,4.25rem)] font-black uppercase leading-[0.9] tracking-[-0.03em] text-espuma [font-stretch:112%] break-words',
-  frase: 'font-display text-xl font-bold leading-tight text-espuma sm:text-2xl',
-  projetoDescricao: 'text-base leading-relaxed text-neblina sm:text-lg',
+  // Fundo de cada mundo.
+  mar: 'fundo-mar absolute inset-0',
+  corrente:
+    'pointer-events-none absolute inset-x-0 bottom-0 h-[46%] opacity-60',
+  fio: cva('linhas-de-corrente absolute inset-x-0 h-full', {
+    variants: {
+      camada: {
+        frente: 'top-[18%] opacity-50 [--passo:640px] [--tempo:12s]',
+        fundo: '-top-[14%] opacity-20 [--passo:1100px] [--tempo:23s]',
+      },
+    },
+  }),
+  imagem:
+    'absolute inset-0 size-full object-cover transition-[scale] duration-[1200ms] ease-out lg:scale-[1.08] lg:group-data-[aberto=true]:scale-100',
+  veu: cva('absolute inset-0', {
+    variants: {
+      tema: {
+        onda: 'bg-[linear-gradient(0deg,rgb(2_8_18/0.92)_0%,rgb(2_8_18/0.35)_55%,transparent_100%)]',
+        arte: 'bg-[linear-gradient(0deg,rgb(2_8_18/0.95)_0%,rgb(2_8_18/0.55)_42%,rgb(2_8_18/0.1)_100%)]',
+        laranja:
+          'bg-[radial-gradient(80%_55%_at_80%_0%,rgb(255_236_220/0.38),transparent_70%),linear-gradient(0deg,rgb(214_58_12/0.9)_0%,transparent_52%)]',
+      },
+    },
+  }),
+  // Painel fechado fica na penumbra; o aberto recebe a luz.
+  penumbra:
+    'pointer-events-none absolute inset-0 bg-abismo/45 opacity-0 transition-opacity duration-700 lg:opacity-100 lg:group-data-[aberto=true]:opacity-0',
+  // Cenário no alto do painel (balões ou celulares).
+  cenario: 'pointer-events-none absolute inset-0 overflow-hidden',
+  // No celular a conversa entra no fluxo, acima do nome; no desktop flutua no alto do painel.
+  cenarioConversa:
+    'pointer-events-none relative mt-20 mb-10 lg:absolute lg:inset-0 lg:m-0 lg:overflow-hidden',
+  conversa:
+    'flex flex-col gap-2.5 lg:absolute lg:inset-x-10 lg:top-[4.5rem] xl:inset-x-12 xl:top-20',
+  balao: cva(
+    'balao-conversa max-w-[min(85%,21rem)] lg:[@media(max-height:880px)]:last:hidden rounded-[1.4rem] px-4 py-2.5 text-[0.9375rem] leading-snug shadow-[0_14px_34px_rgb(2_8_18/0.35)] sm:text-base',
+    {
+      variants: {
+        de: {
+          cliente:
+            'self-end rounded-br-md border border-espuma/20 bg-espuma/10 text-espuma backdrop-blur-sm',
+          assistente:
+            'self-start rounded-bl-md bg-onda font-medium text-abismo',
+        },
+      },
+    },
+  ),
+  reticula:
+    'absolute -left-[10%] top-[6%] aspect-square w-[70%] rounded-full bg-[radial-gradient(rgb(2_8_18/0.2)_1.5px,transparent_1.9px)] [background-size:11px_11px] [mask-image:radial-gradient(closest-side,black,transparent)]',
+  // O tamanho do leque segue o painel (unidades de contêiner): encolhe quando ele aperta.
+  leque:
+    'absolute left-1/2 top-[4.5rem] aspect-[1.2/1] h-[62cqw] -translate-x-1/2 sm:top-20 lg:top-[11%] lg:h-[min(38cqh,74cqw)]',
+  // O eixo fica abaixo do aparelho: girar cada um abre o leque em arco.
+  celular: cva(
+    'absolute bottom-0 left-1/2 aspect-[610/1356] h-[82%] origin-[50%_135%] -translate-x-1/2 overflow-hidden rounded-[clamp(0.7rem,4cqw,1.4rem)] border-[3px] border-abismo bg-abismo shadow-[0_24px_50px_rgb(2_8_18/0.45)] transition-[rotate] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
+    {
+      variants: {
+        lugar: {
+          0: 'z-10 -rotate-[24deg] lg:-rotate-[10deg] lg:group-data-[aberto=true]:-rotate-[26deg]',
+          1: 'z-20 -rotate-[12deg] lg:-rotate-[5deg] lg:group-data-[aberto=true]:-rotate-[13deg]',
+          2: 'z-30 rotate-0',
+          3: 'z-20 rotate-[12deg] lg:rotate-[5deg] lg:group-data-[aberto=true]:rotate-[13deg]',
+          4: 'z-10 rotate-[24deg] lg:rotate-[10deg] lg:group-data-[aberto=true]:rotate-[26deg]',
+        },
+      },
+    },
+  ),
+  celularMidia: 'block size-full object-cover',
+  // Número do painel e o tipo do produto, no alto.
+  topo: 'absolute inset-x-7 top-7 flex items-baseline gap-4 sm:inset-x-12 sm:top-12 lg:inset-x-10 lg:top-10 xl:inset-x-12 xl:top-12',
+  numero: cva(
+    'font-display text-sm font-black tracking-[0.08em] [font-stretch:112%]',
+    {
+      variants: {
+        tema: { onda: 'text-onda', arte: 'text-onda', laranja: 'text-abismo' },
+      },
+    },
+  ),
+  tipo: cva(
+    'text-[0.6875rem] font-medium uppercase tracking-[0.24em] transition-opacity duration-500 sm:text-xs lg:whitespace-nowrap lg:opacity-0 lg:group-data-[aberto=true]:opacity-100 lg:group-data-[aberto=true]:delay-200',
+    {
+      variants: {
+        tema: {
+          onda: 'text-espuma/75',
+          arte: 'text-espuma/80',
+          laranja: 'text-abismo/80',
+        },
+      },
+    },
+  ),
+  conteudo: 'relative flex flex-col',
+  // O nome acompanha a largura do painel: pequeno quando fechado, cheio quando aberto.
+  nome: cva(
+    'font-display text-[clamp(2.75rem,15cqw,4.75rem)] font-black uppercase leading-[0.86] tracking-[-0.03em] [font-stretch:118%] lg:text-[clamp(1.75rem,13.5cqw,5.25rem)]',
+    { variants: { tema: { onda: '', arte: '', laranja: 'text-white' } } },
+  ),
+  // No desktop, o resto só aparece no painel aberto. Largura fixa: o texto não requebra enquanto o painel muda.
+  detalhes:
+    'grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-rows-[0fr] lg:opacity-0 lg:group-data-[aberto=true]:grid-rows-[1fr] lg:group-data-[aberto=true]:opacity-100',
+  detalhesMiolo:
+    '-m-2 flex min-h-0 flex-col gap-4 overflow-hidden p-2 lg:w-[min(27rem,calc(54vw-6rem))]',
+  frase: 'pt-5 font-display text-xl font-bold leading-tight sm:text-2xl',
+  projetoDescricao: cva('text-base leading-relaxed sm:text-lg', {
+    variants: {
+      tema: {
+        onda: 'text-neblina',
+        arte: 'text-neblina',
+        laranja: 'text-abismo/85',
+      },
+    },
+  }),
   etiquetas: 'flex list-none flex-wrap gap-2 p-0',
-  etiqueta:
-    'rounded-full border border-espuma/25 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-espuma/90',
-  link: 'mt-2 inline-flex min-h-12 items-center gap-3 self-start rounded-full bg-onda px-7 text-base font-semibold text-abismo transition-transform duration-300 hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espuma active:scale-[0.98]',
-  seta: 'size-4',
+  etiqueta: cva(
+    'rounded-full border px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em]',
+    {
+      variants: {
+        tema: {
+          onda: 'border-espuma/25 text-espuma/90',
+          arte: 'border-espuma/25 text-espuma/90',
+          laranja: 'border-abismo/40 text-abismo',
+        },
+      },
+    },
+  ),
+  link: cva(
+    'mt-2 inline-flex min-h-12 items-center gap-3 self-start rounded-full px-7 text-base font-semibold transition-transform duration-300 hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-[0.98]',
+    {
+      variants: {
+        tema: {
+          onda: 'bg-onda text-abismo focus-visible:outline-espuma',
+          arte: 'bg-onda text-abismo focus-visible:outline-espuma',
+          laranja: 'bg-abismo text-espuma focus-visible:outline-abismo',
+        },
+      },
+    },
+  ),
+  seta: cva('size-4', {
+    variants: { externo: { true: '', false: 'rotate-45' } },
+  }),
+  // Sinal de "abrir" no canto do painel fechado; some quando ele abre.
+  sinal: cva(
+    'pointer-events-none absolute right-7 bottom-7 hidden size-11 place-items-center rounded-full border text-xl font-light transition-[opacity,rotate] duration-500 xl:grid lg:group-data-[aberto=true]:rotate-90 lg:group-data-[aberto=true]:opacity-0 xl:right-12 xl:bottom-12',
+    {
+      variants: {
+        tema: {
+          onda: 'border-espuma/30 text-espuma',
+          arte: 'border-espuma/30 text-espuma',
+          laranja: 'border-abismo/40 text-abismo',
+        },
+      },
+    },
+  ),
+  // A divisa é uma queda d'água: acompanha a fronteira quando um painel cresce.
+  divisa: 'relative z-10 hidden w-0 shrink-0 lg:block',
+  queda: 'queda-de-agua absolute inset-y-0 -left-9 w-[72px]',
 }
 
-/** Balões de conversa desenhados na fatia do BotAí (ângulo relativo ao meio da fatia). */
-export const BALOES = [
-  { id: 'b1', lado: 'dono', desvio: -30, distancia: 0.86, largura: 58 },
-  { id: 'b2', lado: 'bot', desvio: 28, distancia: 0.84, largura: 70 },
-] as const
+export type TemaDoProjeto = keyof typeof tema
+
+/** Posição no leque de cada tela; a do meio (2) fica para o vídeo. */
+export const LUGARES_DAS_TELAS = [0, 1, 3, 4] as const

@@ -12,5 +12,5 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Passe o mouse sobre as fatias: a ativa salta, a borda ondula e ondas saem do centro. */
+/** Passe o mouse sobre um painel: ele abre, os vizinhos cedem espaço e a queda d'água acompanha a divisa. */
 export const Padrao: Story = {}
