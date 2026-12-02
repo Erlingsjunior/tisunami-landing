@@ -1,0 +1,280 @@
+import { Fragment, useEffect, useRef } from 'react'
+import {
+  type Mensagem,
+  useCriadorDeAssistente,
+} from '@/hooks/useCriadorDeAssistente'
+import { criadorDeAssistenteStyles as s } from './CriadorDeAssistente.styles'
+import type { CriadorDeAssistenteProps } from './CriadorDeAssistente.types'
+
+// Só JSX. Estado e chamadas ao motor ficam em useCriadorDeAssistente.
+export function CriadorDeAssistente(t: CriadorDeAssistenteProps) {
+  const c = useCriadorDeAssistente()
+  const etapa = c.sessao?.stage
+  const mostrarTestDrive = etapa === 'test-drive' || etapa === 'ativo'
+
+  return (
+    <section id={t.id} className={s.raiz} aria-label={t.selo}>
+      <div className={s.luz} aria-hidden="true" />
+      <div className={s.miolo}>
+        <header className={s.cabecalho}>
+          <p className={s.selo}>{t.selo}</p>
+          <h2 className={s.titulo}>{t.titulo}</h2>
+          <p className={s.descricao}>{t.descricao}</p>
+        </header>
+
+        {c.fase === 'fora-do-ar' ? (
+          <div className={s.cartao}>
+            <p className={s.cartaoTitulo}>{t.foraDoAr.titulo}</p>
+            <p className={s.cartaoTexto}>{t.foraDoAr.descricao}</p>
+            <a className={s.acaoSecundaria} href={t.foraDoAr.acao.href}>
+              {t.foraDoAr.acao.rotulo}
+            </a>
+          </div>
+        ) : null}
+
+        {c.fase === 'formulario' ? (
+          <form className={s.formulario} onSubmit={c.iniciar} noValidate>
+            <div className={s.dupla}>
+              <label className={s.campo}>
+                <span className={s.rotulo}>{t.campos.empresa.rotulo}</span>
+                <span className={s.linhaDagua}>
+                  <input
+                    className={s.entrada}
+                    name="empresa"
+                    placeholder={t.campos.empresa.dica}
+                    autoComplete="organization"
+                    required
+                  />
+                </span>
+              </label>
+              <label className={s.campo}>
+                <span className={s.rotulo}>{t.campos.whatsapp.rotulo}</span>
+                <span className={s.linhaDagua}>
+                  <input
+                    className={s.entrada}
+                    name="whatsapp"
+                    placeholder={t.campos.whatsapp.dica}
+                    inputMode="tel"
+                    autoComplete="tel"
+                    required
+                  />
+                </span>
+              </label>
+            </div>
+            <label className={s.campo}>
+              <span className={s.rotulo}>{t.campos.dificuldades.rotulo}</span>
+              <span className={s.linhaDagua}>
+                <textarea
+                  className={`${s.entrada} ${s.areaTexto}`}
+                  name="dificuldades"
+                  placeholder={t.campos.dificuldades.dica}
+                />
+              </span>
+            </label>
+            {c.erro ? <p className={s.erro}>{c.erro}</p> : null}
+            <button className={s.acao} type="submit" disabled={c.ocupado}>
+              {c.ocupado ? t.conversa.pensando : t.acaoIniciar}
+            </button>
+          </form>
+        ) : null}
+
+        {c.fase === 'conversa' && c.sessao ? (
+          <div className={s.area}>
+            <div className={s.janela}>
+              <div className={s.janelaTopo}>
+                <p className={s.janelaTitulo}>{t.conversa.titulo}</p>
+                <p className={s.janelaDica}>
+                  {t.conversa.progresso} {c.sessao.progress.pct}%
+                </p>
+              </div>
+              <div className={s.progresso} aria-hidden="true">
+                <div
+                  className={s.progressoBarra}
+                  style={{ width: `${c.sessao.progress.pct}%` }}
+                />
+              </div>
+              <ListaDeMensagens
+                mensagens={c.conversa}
+                pensando={c.ocupado ? t.conversa.pensando : null}
+              />
+              {etapa === 'coletando' ||
+              etapa === 'resumo' ||
+              etapa === 'test-drive' ? (
+                <form className={s.entradaConversa} onSubmit={c.aoEnviarAoDave}>
+                  <input
+                    className={s.entradaTexto}
+                    name="mensagem"
+                    placeholder={t.conversa.dica}
+                    autoComplete="off"
+                  />
+                  <button
+                    className={s.enviar}
+                    type="submit"
+                    disabled={c.ocupado}
+                  >
+                    {t.conversa.enviar}
+                  </button>
+                </form>
+              ) : null}
+            </div>
+
+            <div className="flex flex-col gap-6">
+              {etapa === 'coletando' && c.sessao.catalogs.length > 0 ? (
+                <div className={s.cartao}>
+                  <p className={s.cartaoTitulo}>{t.planilha.titulo}</p>
+                  <p className={s.cartaoTexto}>{t.planilha.descricao}</p>
+                  <div className={s.linhaAcoes}>
+                    {c.sessao.catalogs.length > 1 ? (
+                      <select
+                        className={s.seletor}
+                        onChange={c.aoEscolherCatalogo}
+                        aria-label={t.planilha.titulo}
+                      >
+                        {c.sessao.catalogs.map((cat) => (
+                          <option key={cat.key} value={cat.key}>
+                            {cat.titulo}
+                          </option>
+                        ))}
+                      </select>
+                    ) : null}
+                    {c.sessao.catalogs.map((cat) => (
+                      <a
+                        key={cat.key}
+                        className={s.acaoSecundaria}
+                        href={c.modelo(cat.key)}
+                        download
+                      >
+                        {t.planilha.baixar}: {cat.titulo}
+                      </a>
+                    ))}
+                    <label className={s.acaoSecundaria}>
+                      {t.planilha.enviar}
+                      <input
+                        className={s.arquivo}
+                        type="file"
+                        accept=".csv,text/csv"
+                        onChange={c.aoEnviarPlanilha}
+                      />
+                    </label>
+                  </div>
+                </div>
+              ) : null}
+
+              {mostrarTestDrive ? (
+                <div className={s.janela}>
+                  <div className={s.janelaTopo}>
+                    <p className={s.janelaTitulo}>{t.testDrive.titulo}</p>
+                    {etapa === 'test-drive' ? (
+                      <button
+                        className={s.enviar}
+                        type="button"
+                        onClick={c.aprovar}
+                        disabled={c.ocupado}
+                      >
+                        {t.testDrive.aprovar}
+                      </button>
+                    ) : null}
+                  </div>
+                  <p className="px-6 pt-4 text-sm text-neblina">
+                    {t.testDrive.descricao}
+                  </p>
+                  <ListaDeMensagens mensagens={c.testDrive} pensando={null} />
+                  <form className={s.entradaConversa} onSubmit={c.aoTestar}>
+                    <input
+                      className={s.entradaTexto}
+                      name="teste"
+                      placeholder={t.testDrive.dica}
+                      autoComplete="off"
+                    />
+                    <button
+                      className={s.enviar}
+                      type="submit"
+                      disabled={c.ocupado}
+                    >
+                      {t.conversa.enviar}
+                    </button>
+                  </form>
+                </div>
+              ) : null}
+
+              {etapa === 'ativo' && c.sessao.payment ? (
+                <div className={s.cartao}>
+                  <p className={s.cartaoTitulo}>{t.ativo.titulo}</p>
+                  <p className={s.aviso}>{t.ativo.avisoTeste}</p>
+                  {c.pagamento ? (
+                    <p className={s.cartaoTexto}>{c.pagamento}</p>
+                  ) : (
+                    <button
+                      className={s.acao}
+                      type="button"
+                      onClick={c.pagar}
+                      disabled={c.ocupado}
+                    >
+                      {t.ativo.pagar} · R${' '}
+                      {c.sessao.payment.firstPayment
+                        .toFixed(2)
+                        .replace('.', ',')}
+                    </button>
+                  )}
+                </div>
+              ) : null}
+
+              {c.erro ? <p className={s.erro}>{c.erro}</p> : null}
+              <button
+                className={s.acaoSecundaria}
+                type="button"
+                onClick={c.recomecar}
+              >
+                {t.recomecar}
+              </button>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  )
+}
+
+function ListaDeMensagens({
+  mensagens,
+  pensando,
+}: {
+  mensagens: Mensagem[]
+  pensando: string | null
+}) {
+  const fimRef = useRef<HTMLDivElement>(null)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: rolar para o fim a cada mensagem nova
+  useEffect(() => {
+    fimRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [mensagens.length, pensando])
+
+  return (
+    <div className={s.mensagens} aria-live="polite">
+      {mensagens.map((m) => (
+        <p key={m.id} className={s.mensagem({ autor: m.autor })}>
+          <TextoComNegrito texto={m.texto} />
+        </p>
+      ))}
+      {pensando ? <p className={s.pensando}>{pensando}</p> : null}
+      <div ref={fimRef} />
+    </div>
+  )
+}
+
+/** O Dave escreve *assim* para negrito (padrão do WhatsApp). */
+function TextoComNegrito({ texto }: { texto: string }) {
+  const partes = texto.split(/(\*[^*\n]+\*)/g)
+  return (
+    <>
+      {partes.map((parte, i) =>
+        parte.startsWith('*') && parte.endsWith('*') && parte.length > 2 ? (
+          // biome-ignore lint/suspicious/noArrayIndexKey: partes de um texto fixo
+          <strong key={i}>{parte.slice(1, -1)}</strong>
+        ) : (
+          // biome-ignore lint/suspicious/noArrayIndexKey: partes de um texto fixo
+          <Fragment key={i}>{parte}</Fragment>
+        ),
+      )}
+    </>
+  )
+}

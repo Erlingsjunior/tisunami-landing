@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BotaiRouteImport } from './routes/botai'
 import { Route as CartaoceoRouteImport } from './routes/cartaoceo'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as EsRouteImport } from './routes/es'
@@ -20,6 +21,11 @@ import { Route as CartaoCodigoRouteImport } from './routes/cartao/$codigo'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BotaiRoute = BotaiRouteImport.update({
+  id: '/botai',
+  path: '/botai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartaoceoRoute = CartaoceoRouteImport.update({
@@ -55,6 +61,7 @@ const CartaoCodigoRoute = CartaoCodigoRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/botai': typeof BotaiRoute
   '/cartaoceo': typeof CartaoceoRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/botai': typeof BotaiRoute
   '/cartaoceo': typeof CartaoceoRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/botai': typeof BotaiRoute
   '/cartaoceo': typeof CartaoceoRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/botai'
     | '/cartaoceo'
     | '/en'
     | '/es'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/botai'
     | '/cartaoceo'
     | '/en'
     | '/es'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/botai'
     | '/cartaoceo'
     | '/en'
     | '/es'
@@ -113,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BotaiRoute: typeof BotaiRoute
   CartaoceoRoute: typeof CartaoceoRoute
   EnRoute: typeof EnRoute
   EsRoute: typeof EsRoute
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/botai': {
+      id: '/botai'
+      path: '/botai'
+      fullPath: '/botai'
+      preLoaderRoute: typeof BotaiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cartaoceo': {
@@ -177,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BotaiRoute: BotaiRoute,
   CartaoceoRoute: CartaoceoRoute,
   EnRoute: EnRoute,
   EsRoute: EsRoute,
