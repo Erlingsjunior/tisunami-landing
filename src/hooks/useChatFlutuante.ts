@@ -8,6 +8,8 @@ export type MensagemChat = {
   texto: string
 }
 
+/** De quanto em quanto tempo a frase de espera muda. */
+const TROCA_MS = 2400
 const CHAVE_SESSAO = 'tisunami-chat-sessao'
 let proximoId = 1
 
@@ -28,6 +30,7 @@ function sessaoDoVisitante() {
  */
 export function useChatFlutuante(textos: {
   clientId: string
+  digitando: string[]
   saudacao: string
   humano: string
   foraDoAr: string
@@ -37,6 +40,15 @@ export function useChatFlutuante(textos: {
     { id: proximoId++, autor: 'bot', texto: textos.saudacao },
   ])
   const [digitando, setDigitando] = useState(false)
+  const [jaAbriu, setJaAbriu] = useState(false)
+  const [vez, setVez] = useState(0)
+
+  // Enquanto a resposta não chega, as frases de espera se revezam.
+  useEffect(() => {
+    if (!digitando) return
+    const relogio = window.setInterval(() => setVez((v) => v + 1), TROCA_MS)
+    return () => window.clearInterval(relogio)
+  }, [digitando])
   const fimRef = useRef<HTMLDivElement>(null)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: rolar para o fim a cada mensagem nova
@@ -56,6 +68,7 @@ export function useChatFlutuante(textos: {
     campo.value = ''
     if (!texto || digitando) return
     adicionar('voce', texto)
+    setVez(Math.floor(Math.random() * textos.digitando.length))
     setDigitando(true)
     try {
       const r = await botai.conversarNoSite(
@@ -77,10 +90,16 @@ export function useChatFlutuante(textos: {
 
   return {
     aberto,
-    alternar: () => setAberto((a) => !a),
+    // O botão só vibra chamando para a conversa até a primeira abertura.
+    chamando: !jaAbriu,
+    alternar: () => {
+      setJaAbriu(true)
+      setAberto((a) => !a)
+    },
     fechar: () => setAberto(false),
     mensagens,
     digitando,
+    pensamento: textos.digitando[vez % textos.digitando.length],
     aoEnviar,
     fimRef,
   }

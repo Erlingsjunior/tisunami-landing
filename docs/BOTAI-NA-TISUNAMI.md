@@ -51,14 +51,14 @@ O **criador ao vivo** conversa com o motor real do BotAí:
 Ligação: `src/services/botai.ts` lê `VITE_BOTAI_API_URL`. Se o motor não responder, a página mostra **"A demonstração ao vivo está desligada agora"** e leva ao contato, sem quebrar.
 
 ### Commit 3 — `feat(atendimento): chat flutuante da T.I.Sunami feito com o BotAí`
-Balão no canto direito, em **todas as páginas** (montado em `src/routes/__root.tsx`). Abre o chat da **"Maré"**, atendente da T.I.Sunami:
+Balão no canto direito, em **todas as páginas** (montado em `src/routes/__root.tsx`). Abre o chat da **"Marina"**, atendente da T.I.Sunami:
 - explica serviços, **não inventa preço** (oferece conversa de diagnóstico gratuita), leva quem quer chatbot ao `/botai`;
 - saudação local (não gasta IA); sessão anônima por navegador (`localStorage`);
 - motor fora do ar → aviso educado apontando para o formulário de contato;
 - assinatura "Atendimento feito com o BotAí · conheça" → `/botai`.
 - As devtools do TanStack (só em desenvolvimento) foram para o **canto esquerdo**.
 
-Validação feita: `pnpm build` (pré-renderiza `/` e `/botai`), `pnpm typecheck` e `biome check` limpos. Testado no navegador: roda com hover, Dave respondendo ao vivo, chat da Maré respondendo "O valor depende do escopo do projeto. O primeiro passo é uma conversa de diagnóstico gratuita...".
+Validação feita: `pnpm build` (pré-renderiza `/` e `/botai`), `pnpm typecheck` e `biome check` limpos. Testado no navegador: roda com hover, Dave respondendo ao vivo, chat da Marina respondendo "O valor depende do escopo do projeto. O primeiro passo é uma conversa de diagnóstico gratuita...".
 
 **Fora dos commits de propósito:** havia uma alteração pendente do Erling em `src/components/Hero/Hero.styles.ts`. Ela continua não commitada, do jeito que estava.
 
@@ -71,7 +71,7 @@ tisunami.com (este repo, Vercel)                 Motor do BotAí (repo Bot.AI, P
 ───────────────────────────────                  ──────────────────────────────────────────
 /            roda "Feito em casa"                 Node 22 + Fastify, porta 3001
 /botai       página do produto + Dave ao vivo ──► /api/onboarding/*  (Dave)
-todas        chat flutuante da Maré ──────────► /api/web-chat      (atendimento web)
+todas        chat flutuante da Marina ──────────► /api/web-chat      (atendimento web)
                                                    /api/modelos/*     (planilhas CSV)
                                                    LLM local: LM Studio + Gemma 4 26B-A4B
                                                    WhatsApp: Evolution API (etapa futura)
@@ -79,7 +79,7 @@ todas        chat flutuante da Maré ──────────► /api/web-
 
 - O site é **só a tela**. Prompts, regras, chaves e dados ficam no motor (regra de **código fechado**).
 - Repositório do motor: https://github.com/Erlingsjunior/Bot.AI (regras completas em `BOTAI_REGRAS_DO_PROJETO.md`).
-- Config da atendente do site: `src/config/clients/tisunami.json` no motor (nome "Maré", FAQ, serviços, planos do BotAí). Para mudar o que a Maré sabe, edita-se esse arquivo, não o site.
+- Config da atendente do site: `src/config/clients/tisunami.json` no motor (nome "Marina", FAQ, serviços, planos do BotAí). Para mudar o que a Marina sabe, edita-se esse arquivo, não o site.
 
 ---
 
@@ -90,7 +90,7 @@ todas        chat flutuante da Maré ──────────► /api/web-
 | 1. Fundação (banco, agenda, testes) | ✅ |
 | 2. Core genérico + anti-alucinação + anti-abuso | ✅ benchmark 17/17 com a IA real |
 | 3. Dave inteligente (ficha, perfis de ramo, planilha, resumo, teste interno, test-drive, cards de atendimento humano, lead Premium) | ✅ simulação com 3 donos fictícios: todos chegaram ao test-drive |
-| Site: roda, `/botai`, chat da Maré | ✅ na branch `botai` |
+| Site: roda, `/botai`, chat da Marina | ✅ na branch `botai` |
 | 4. WhatsApp real (Evolution, número por negócio, código de pareamento) | ⏳ próxima |
 | 5. Cobrança (PIX; hoje simulado) | ⏳ |
 | 6. No ar 24/7 (motor acessível de fora: túnel grátis) | ⏳ |
@@ -144,7 +144,7 @@ Números: **93 testes** no motor; LLM local escolhido por benchmark (Gemma 4 26B
 > ### Mudanças
 > 1. **Feito em casa → roda de 3 fatias** (BotAí, KARMIKA, Tagged) com animação de água: a fatia salta, a borda ondula com respingo, ondas saem do centro; anéis e fios d'água sempre em movimento. Teclado, toque e `prefers-reduced-motion` tratados. KARMIKA/Tagged abrem o site próprio; BotAí navega para `/botai`.
 > 2. **Página `/botai`**: abertura, como funciona, **criador ao vivo** (formulário → Dave → planilha → test-drive → aprovar → PIX simulado), recursos, planos e dúvidas.
-> 3. **Chat flutuante da Maré** em todas as páginas, ligado ao motor do BotAí (`/api/web-chat`), com fallback educado quando o motor está fora do ar.
+> 3. **Chat flutuante da Marina** em todas as páginas, ligado ao motor do BotAí (`/api/web-chat`), com fallback educado quando o motor está fora do ar.
 >
 > ### Como testar
 > - `pnpm dev` + motor do BotAí em `localhost:3001` + LM Studio com Gemma.

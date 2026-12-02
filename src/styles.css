@@ -231,6 +231,18 @@
     }
   }
 
+  /* Botão do chat: de tempos em tempos dá uma tremida, chamando para conversar. */
+  @media (prefers-reduced-motion: no-preference) {
+    .chama-vibra[data-chamando='true'] {
+      animation: chama-vibra 6.5s ease-in-out 3s infinite;
+    }
+
+    /* Convite principal do topo: um halo que respira em volta do botão. */
+    .halo-respira {
+      animation: halo-respira 2.8s ease-in-out infinite;
+    }
+  }
+
   /*
    * Conteúdo que entra animado: fica invisível até o GSAP assumir (e tirar
    * esta classe). Se o JS não rodar, a animação CSS revela sozinha em 4 s.
@@ -343,5 +355,50 @@
 @keyframes faixa-corre {
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes chama-vibra {
+  0%,
+  86%,
+  100% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+  88% {
+    rotate: -14deg;
+    translate: -2px -3px;
+  }
+  90% {
+    rotate: 12deg;
+    translate: 2px -4px;
+  }
+  92% {
+    rotate: -10deg;
+    translate: -2px -2px;
+  }
+  94% {
+    rotate: 8deg;
+    translate: 1px -1px;
+  }
+  96% {
+    rotate: -4deg;
+  }
+  98% {
+    rotate: 2deg;
+  }
+}
+
+@keyframes halo-respira {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgb(47 240 222 / 45%),
+      0 0 34px rgb(47 240 222 / 35%);
+  }
+  50% {
+    box-shadow:
+      0 0 0 16px rgb(47 240 222 / 0%),
+      0 0 60px rgb(47 240 222 / 60%);
   }
 }

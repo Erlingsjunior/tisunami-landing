@@ -49,7 +49,16 @@ export function ChatFlutuante(t: ChatFlutuanteProps) {
               {m.texto}
             </p>
           ))}
-          {c.digitando ? <p className={s.digitando}>{t.digitando}</p> : null}
+          {c.digitando ? (
+            <p className={s.digitando}>
+              <span className={s.pontos} aria-hidden="true">
+                <span className={s.ponto} />
+                <span className={`${s.ponto} [animation-delay:0.15s]`} />
+                <span className={`${s.ponto} [animation-delay:0.3s]`} />
+              </span>
+              {c.pensamento}
+            </p>
+          ) : null}
           <div ref={c.fimRef} />
         </div>
 
@@ -75,6 +84,7 @@ export function ChatFlutuante(t: ChatFlutuanteProps) {
         type="button"
         onClick={c.alternar}
         aria-expanded={c.aberto}
+        data-chamando={c.chamando}
         aria-label={c.aberto ? t.fechar : t.abrir}
       >
         {c.aberto ? null : <span className={s.pulso} aria-hidden="true" />}

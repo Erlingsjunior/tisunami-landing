@@ -11,7 +11,8 @@ export const chatFlutuanteDataSchema = z.object({
   fechar: z.string(),
   dica: z.string(),
   enviar: z.string(),
-  digitando: z.string(),
+  /** Frases que se revezam enquanto a resposta não chega. */
+  digitando: z.array(z.string()).min(1),
   humano: z.string(),
   foraDoAr: z.string(),
   assinatura: z.object({ texto: z.string(), href: z.string() }),
