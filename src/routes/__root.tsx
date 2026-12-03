@@ -1,8 +1,10 @@
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-import { ChatFlutuante } from '@/components/ChatFlutuante/ChatFlutuante'
-import { chatConteudo } from '@/content/chat'
+// Chat antigo, com janela própria do site: guardado, trocado pelo chat do motor.
+// import { ChatFlutuante } from '@/components/ChatFlutuante/ChatFlutuante'
+// import { chatConteudo } from '@/content/chat'
+import { ChatDoMotor } from '@/components/ChatDoMotor/ChatDoMotor'
 import { useIdiomaDaPagina } from '@/hooks/useIdiomaDaPagina'
 import { Provedores } from '@/lib/provedores'
 import { dadosDaEmpresa } from '@/lib/seo'
@@ -51,7 +53,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <Provedores>
           {children}
-          <ChatFlutuante {...chatConteudo} />
+          {/* <ChatFlutuante {...chatConteudo} /> */}
+          <ChatDoMotor />
         </Provedores>
         <TanStackDevtools
           config={{
