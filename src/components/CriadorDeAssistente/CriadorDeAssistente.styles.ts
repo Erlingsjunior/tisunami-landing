@@ -52,6 +52,17 @@ export const criadorDeAssistenteStyles = {
     },
   ),
   pensando: 'self-start animate-pulse px-2 text-sm text-neblina',
+  // Reação (like) do Dave/bot na mensagem da pessoa, como no WhatsApp.
+  comReacao: 'relative mb-3',
+  reacao:
+    'absolute -bottom-3.5 left-2 select-none rounded-full border border-espuma/20 bg-profundo px-1.5 text-sm leading-6 shadow-[0_2px_8px_rgb(0_0_0/0.35)] motion-safe:animate-[reacao-entra_.35s_ease-out]',
+  // Respostas prontas: tocar envia como se a pessoa tivesse digitado.
+  atalhos: 'flex flex-wrap gap-2 px-5 pb-4',
+  atalho:
+    'rounded-full border border-onda/40 bg-onda/10 px-4 py-2 text-sm text-espuma transition-colors duration-200 hover:bg-onda hover:text-abismo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-onda disabled:opacity-50',
+  // Opção dentro da frase ([[marcar um horário]]): um trecho tocável.
+  opcao:
+    'cursor-pointer rounded font-semibold text-onda underline decoration-onda/60 decoration-2 underline-offset-4 transition-colors hover:text-espuma disabled:cursor-default disabled:no-underline',
   entradaConversa: 'flex gap-3 border-t border-espuma/10 p-4',
   entradaTexto:
     'min-w-0 flex-1 rounded-full border border-espuma/20 bg-abismo/60 px-5 py-3 text-base text-espuma outline-none placeholder:text-neblina/50 focus:border-onda',

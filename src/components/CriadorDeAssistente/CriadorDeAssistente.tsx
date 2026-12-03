@@ -96,6 +96,13 @@ export function CriadorDeAssistente(t: CriadorDeAssistenteProps) {
               <ListaDeMensagens
                 mensagens={c.conversa}
                 pensando={c.ocupado ? t.conversa.pensando : null}
+                aoTocar={c.responderAoDave}
+                ocupado={c.ocupado}
+              />
+              <Atalhos
+                itens={c.sugestoesDave}
+                aoTocar={c.responderAoDave}
+                ocupado={c.ocupado}
               />
               {etapa === 'coletando' ||
               etapa === 'resumo' ||
@@ -178,7 +185,17 @@ export function CriadorDeAssistente(t: CriadorDeAssistenteProps) {
                   <p className="px-6 pt-4 text-sm text-neblina">
                     {t.testDrive.descricao}
                   </p>
-                  <ListaDeMensagens mensagens={c.testDrive} pensando={null} />
+                  <ListaDeMensagens
+                    mensagens={c.testDrive}
+                    pensando={null}
+                    aoTocar={c.testar}
+                    ocupado={c.ocupado}
+                  />
+                  <Atalhos
+                    itens={c.sugestoesTeste}
+                    aoTocar={c.testar}
+                    ocupado={c.ocupado}
+                  />
                   <form className={s.entradaConversa} onSubmit={c.aoTestar}>
                     <input
                       className={s.entradaTexto}
@@ -238,9 +255,13 @@ export function CriadorDeAssistente(t: CriadorDeAssistenteProps) {
 function ListaDeMensagens({
   mensagens,
   pensando,
+  aoTocar,
+  ocupado,
 }: {
   mensagens: Mensagem[]
   pensando: string | null
+  aoTocar: (texto: string) => void
+  ocupado: boolean
 }) {
   const fimRef = useRef<HTMLDivElement>(null)
   // biome-ignore lint/correctness/useExhaustiveDependencies: rolar para o fim a cada mensagem nova
@@ -250,14 +271,98 @@ function ListaDeMensagens({
 
   return (
     <div className={s.mensagens} aria-live="polite">
-      {mensagens.map((m) => (
-        <p key={m.id} className={s.mensagem({ autor: m.autor })}>
-          <TextoComNegrito texto={m.texto} />
+      {mensagens.map((m, i) => (
+        <p
+          key={m.id}
+          className={`${s.mensagem({ autor: m.autor })}${m.reacao ? ` ${s.comReacao}` : ''}`}
+        >
+          {m.autor === 'voce' ? (
+            <TextoComNegrito texto={m.texto} />
+          ) : (
+            <TextoComOpcoes
+              texto={m.texto}
+              aoTocar={aoTocar}
+              // só a última fala vale: opções antigas viram texto comum
+              ativo={i === mensagens.length - 1 && !ocupado}
+            />
+          )}
+          {m.reacao ? (
+            <span className={s.reacao} role="img" aria-label="reação">
+              {m.reacao}
+            </span>
+          ) : null}
         </p>
       ))}
       {pensando ? <p className={s.pensando}>{pensando}</p> : null}
       <div ref={fimRef} />
     </div>
+  )
+}
+
+/** Respostas prontas embaixo da conversa: tocar envia. */
+function Atalhos({
+  itens,
+  aoTocar,
+  ocupado,
+}: {
+  itens: string[]
+  aoTocar: (texto: string) => void
+  ocupado: boolean
+}) {
+  if (!itens.length || ocupado) return null
+  return (
+    <div className={s.atalhos}>
+      {itens.map((texto) => (
+        <button
+          key={texto}
+          className={s.atalho}
+          type="button"
+          onClick={() => aoTocar(texto)}
+        >
+          {texto}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/**
+ * Opções dentro da frase: o motor marca [[assim]] o trecho que a pessoa pode
+ * tocar (ex.: "prefere [[sexta às 14h]] ou [[sábado de manhã]]?").
+ */
+function TextoComOpcoes({
+  texto,
+  aoTocar,
+  ativo,
+}: {
+  texto: string
+  aoTocar: (texto: string) => void
+  ativo: boolean
+}) {
+  const partes = texto.split(/(\[\[[^[\]\n]{1,80}\]\])/g)
+  return (
+    <>
+      {partes.map((parte, i) => {
+        const opcao = /^\[\[(.+)\]\]$/.exec(parte)?.[1]?.trim()
+        if (!opcao)
+          // biome-ignore lint/suspicious/noArrayIndexKey: partes de um texto fixo
+          return <TextoComNegrito key={i} texto={parte} />
+        return ativo ? (
+          <button
+            // biome-ignore lint/suspicious/noArrayIndexKey: partes de um texto fixo
+            key={i}
+            className={s.opcao}
+            type="button"
+            onClick={() => aoTocar(opcao)}
+          >
+            {opcao}
+          </button>
+        ) : (
+          // biome-ignore lint/suspicious/noArrayIndexKey: partes de um texto fixo
+          <Fragment key={i}>{opcao}</Fragment>
+        )
+      })}
+    </>
   )
 }
 

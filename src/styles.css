@@ -402,3 +402,46 @@
       0 0 60px rgb(47 240 222 / 60%);
   }
 }
+
+/*
+ * Barra de rolagem no tema (campos de texto, conversa com o Dave e qualquer
+ * área que role dentro da página): trilho de vidro quase invisível, alça
+ * ciano da onda, sem as setinhas do Windows. A rolagem da página fica a do
+ * navegador.
+ */
+body *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+body *::-webkit-scrollbar-track {
+  background: rgb(234 246 247 / 6%);
+  border-radius: 8px;
+}
+body *::-webkit-scrollbar-thumb {
+  background: var(--onda);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 0 0 8px rgb(47 240 222 / 45%);
+}
+body *::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--onda) 80%, #fff);
+}
+body *::-webkit-scrollbar-button,
+body *::-webkit-scrollbar-corner {
+  display: none;
+  background: transparent;
+}
+@supports (-moz-appearance: none) {
+  body * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--onda) rgb(234 246 247 / 6%);
+  }
+}
+
+/* Reação (like) do Dave/bot na mensagem da pessoa: entra com um pulinho. */
+@keyframes reacao-entra {
+  0% { transform: scale(0.3); opacity: 0; }
+  70% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}

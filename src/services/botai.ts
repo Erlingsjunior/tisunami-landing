@@ -33,6 +33,17 @@ export type SessaoOnboarding = {
     status: string
   } | null
   qa: { passed: number; total: number } | null
+  /** respostas prontas para o dono tocar (motor novo; o antigo não manda) */
+  sugestoes?: string[]
+  /** reação (like) do Dave na última mensagem do dono */
+  reacao?: string | null
+}
+
+/** Resposta do bot no test-drive: texto com [[opções]] tocáveis, atalhos e reação */
+export type RespostaTeste = {
+  reply: string
+  sugestoes?: string[]
+  reacao?: string | null
 }
 
 type RespostaDave = { session: SessaoOnboarding; reply: string }
@@ -70,7 +81,10 @@ export const botai = {
       { catalogo, csv },
     ),
   testDrive: (id: string, text: string) =>
-    chamar<{ reply: string }>(`/api/onboarding/${id}/testdrive`, { text }),
+    chamar<RespostaTeste>(`/api/onboarding/${id}/testdrive`, {
+      text,
+      formato: 'rico',
+    }),
   pagar: (id: string) =>
     chamar<{ status: string; simulated?: boolean; message: string }>(
       `/api/onboarding/${id}/pay`,
