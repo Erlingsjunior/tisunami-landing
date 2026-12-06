@@ -49,7 +49,7 @@ export const vitrineDeNegociosStyles = {
 
   // ── Negócios: abas na ampola, com a água viva que corre até a escolhida ──
   abasTrilho:
-    '-mx-5 overflow-x-auto px-5 py-3 [scrollbar-width:none] sm:-mx-10 sm:px-10',
+    '-mx-5 overflow-x-auto px-5 py-3 [scrollbar-width:none] [mask-image:linear-gradient(90deg,transparent,#000_5rem,#000_calc(100%-5rem),transparent)] sm:-mx-10 sm:px-10',
   abas: `group/abas relative isolate mx-auto flex w-max gap-1 rounded-full p-1.5 ${ampola}`,
   abasBrilho:
     'pointer-events-none absolute inset-x-5 top-px h-1/2 rounded-t-full bg-[linear-gradient(180deg,rgb(234_246_247/0.12),transparent)]',

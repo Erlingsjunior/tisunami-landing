@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority'
 
-const tema = { onda: '', arte: '', laranja: '' }
+const tema = { onda: '', arte: '', laranja: '', borai: '' }
 
 export const projetosStyles = {
   raiz: 'relative bg-abismo pt-24 sm:pt-36',
@@ -10,18 +10,21 @@ export const projetosStyles = {
   titulo:
     'font-display text-[clamp(2rem,6vw,4.5rem)] font-black uppercase leading-[0.92] tracking-[-0.02em] text-espuma [font-stretch:110%] text-balance',
   descricao: 'max-w-xl text-base leading-relaxed text-neblina sm:text-lg',
-  // Tela dividida em três: lado a lado no desktop, um painel sobre o outro no celular.
+  // Tela dividida (3 ou 4): lado a lado no desktop, um painel sobre o outro no celular.
   divisao:
     'relative flex flex-col lg:h-[max(44rem,min(88dvh,56rem))] lg:flex-row',
   // O painel aberto cresce e empurra os vizinhos, como água mudando de leito.
   painel: cva(
-    'group relative flex min-h-[max(74dvh,40rem)] flex-1 basis-0 flex-col justify-end overflow-hidden p-7 [container-type:inline-size] transition-[flex-grow] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-12 lg:min-h-0 lg:min-w-0 lg:p-10 lg:[container-type:size] lg:data-[aberto=true]:grow-[2.3] xl:p-12',
+    'group relative flex min-h-[max(74dvh,40rem)] flex-1 basis-0 flex-col justify-end overflow-hidden p-7 [container-type:inline-size] transition-[flex-grow] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-12 lg:min-h-0 lg:min-w-0 lg:p-10 lg:[container-type:size] lg:data-[aberto=true]:grow-[2.8] xl:p-12',
     {
       variants: {
         tema: {
           onda: 'bg-abismo text-espuma',
           arte: 'bg-profundo text-espuma',
           laranja: 'bg-[#f4501c] text-abismo',
+          // Boraí: o claro areia do app, com o Azul Maré de acento.
+          // Texto mais longo: no celular o painel ganha altura para o leque não cobrir o nome.
+          borai: 'bg-[#EFEDE6] text-[#16191C] max-lg:min-h-[max(74dvh,44rem)]',
         },
       },
     },
@@ -47,6 +50,8 @@ export const projetosStyles = {
         arte: 'bg-[linear-gradient(0deg,rgb(2_8_18/0.95)_0%,rgb(2_8_18/0.55)_42%,rgb(2_8_18/0.1)_100%)]',
         laranja:
           'bg-[radial-gradient(80%_55%_at_80%_0%,rgb(255_236_220/0.38),transparent_70%),linear-gradient(0deg,rgb(214_58_12/0.9)_0%,transparent_52%)]',
+        borai:
+          'bg-[radial-gradient(70%_50%_at_75%_5%,rgb(10_110_140/0.18),transparent_70%),linear-gradient(0deg,rgb(239_237_230)_0%,rgb(239_237_230/0.85)_40%,transparent_62%)]',
       },
     },
   }),
@@ -77,7 +82,7 @@ export const projetosStyles = {
     'absolute -left-[10%] top-[6%] aspect-square w-[70%] rounded-full bg-[radial-gradient(rgb(2_8_18/0.2)_1.5px,transparent_1.9px)] [background-size:11px_11px] [mask-image:radial-gradient(closest-side,black,transparent)]',
   // O tamanho do leque segue o painel (unidades de contêiner): encolhe quando ele aperta.
   leque:
-    'absolute left-1/2 top-[4.5rem] aspect-[1.2/1] h-[62cqw] -translate-x-1/2 sm:top-20 lg:top-[11%] lg:h-[min(38cqh,74cqw)]',
+    'absolute left-1/2 top-[4.5rem] aspect-[1.2/1] h-[62cqw] -translate-x-1/2 sm:top-20 lg:top-[8%] lg:h-[min(35cqh,74cqw)]',
   // O eixo fica abaixo do aparelho: girar cada um abre o leque em arco.
   celular: cva(
     'absolute bottom-0 left-1/2 aspect-[610/1356] h-[82%] origin-[50%_135%] -translate-x-1/2 overflow-hidden rounded-[clamp(0.7rem,4cqw,1.4rem)] border-[3px] border-abismo bg-abismo shadow-[0_24px_50px_rgb(2_8_18/0.45)] transition-[rotate] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
@@ -100,7 +105,12 @@ export const projetosStyles = {
     'font-display text-sm font-black tracking-[0.08em] [font-stretch:112%]',
     {
       variants: {
-        tema: { onda: 'text-onda', arte: 'text-onda', laranja: 'text-abismo' },
+        tema: {
+          onda: 'text-onda',
+          arte: 'text-onda',
+          laranja: 'text-abismo',
+          borai: 'text-[#0A6E8C]',
+        },
       },
     },
   ),
@@ -112,6 +122,7 @@ export const projetosStyles = {
           onda: 'text-espuma/75',
           arte: 'text-espuma/80',
           laranja: 'text-abismo/80',
+          borai: 'text-[#4F555B]',
         },
       },
     },
@@ -120,13 +131,32 @@ export const projetosStyles = {
   // O nome acompanha a largura do painel: pequeno quando fechado, cheio quando aberto.
   nome: cva(
     'font-display text-[clamp(2.75rem,15cqw,4.75rem)] font-black uppercase leading-[0.86] tracking-[-0.03em] [font-stretch:118%] lg:text-[clamp(1.75rem,13.5cqw,5.25rem)]',
-    { variants: { tema: { onda: '', arte: '', laranja: 'text-white' } } },
+    {
+      variants: {
+        tema: {
+          onda: '',
+          arte: '',
+          laranja: 'text-white',
+          borai: '!normal-case',
+        },
+      },
+    },
   ),
+  // Marca em duas cores: "Bor" no Azul Maré e "aí" no dourado com contorno fino
+  // (o dourado puro some no fundo areia: 1,9:1; com o contorno, 3,5:1).
+  nomeParte: cva('', {
+    variants: {
+      tom: {
+        mare: 'text-[#0A6E8C]',
+        sol: 'bg-[linear-gradient(180deg,#F6BC52,#E9A23B_55%,#D18A16)] bg-clip-text text-transparent [-webkit-text-stroke:1.5px_#AE6F0C]',
+      },
+    },
+  }),
   // No desktop, o resto só aparece no painel aberto. Largura fixa: o texto não requebra enquanto o painel muda.
   detalhes:
     'grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-rows-[0fr] lg:opacity-0 lg:group-data-[aberto=true]:grid-rows-[1fr] lg:group-data-[aberto=true]:opacity-100',
   detalhesMiolo:
-    '-m-2 flex min-h-0 flex-col gap-4 overflow-hidden p-2 lg:w-[min(27rem,calc(54vw-6rem))]',
+    '-m-2 flex min-h-0 flex-col gap-4 overflow-hidden p-2 lg:w-[min(27rem,calc(40vw-4rem))]',
   frase: 'pt-5 font-display text-xl font-bold leading-tight sm:text-2xl',
   projetoDescricao: cva('text-base leading-relaxed sm:text-lg', {
     variants: {
@@ -134,6 +164,7 @@ export const projetosStyles = {
         onda: 'text-neblina',
         arte: 'text-neblina',
         laranja: 'text-abismo/85',
+        borai: 'text-[#4F555B]',
       },
     },
   }),
@@ -146,6 +177,7 @@ export const projetosStyles = {
           onda: 'border-espuma/25 text-espuma/90',
           arte: 'border-espuma/25 text-espuma/90',
           laranja: 'border-abismo/40 text-abismo',
+          borai: 'border-[#0A6E8C]/35 text-[#08566E]',
         },
       },
     },
@@ -158,6 +190,7 @@ export const projetosStyles = {
           onda: 'bg-onda text-abismo focus-visible:outline-espuma',
           arte: 'bg-onda text-abismo focus-visible:outline-espuma',
           laranja: 'bg-abismo text-espuma focus-visible:outline-abismo',
+          borai: 'bg-[#0A6E8C] text-white focus-visible:outline-[#0A6E8C]',
         },
       },
     },
@@ -174,6 +207,7 @@ export const projetosStyles = {
           onda: 'border-espuma/30 text-espuma',
           arte: 'border-espuma/30 text-espuma',
           laranja: 'border-abismo/40 text-abismo',
+          borai: 'border-[#0A6E8C]/35 text-[#0A6E8C]',
         },
       },
     },
@@ -187,3 +221,6 @@ export type TemaDoProjeto = keyof typeof tema
 
 /** Posição no leque de cada tela; a do meio (2) fica para o vídeo. */
 export const LUGARES_DAS_TELAS = [0, 1, 3, 4] as const
+
+/** Sem vídeo, cinco telas: a terceira da lista fica no meio, por cima. */
+export const LUGARES_SEM_VIDEO = [0, 1, 2, 3, 4] as const

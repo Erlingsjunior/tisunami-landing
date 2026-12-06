@@ -3,7 +3,7 @@ import { homeConteudo as pt } from './home'
 import { seletorDeIdioma } from './idiomas'
 
 // Imagens, vídeo e símbolo são os mesmos da versão em português.
-const [botai, karmika, tagged] = pt.projetos.itens
+const [botai, karmika, tagged, borai] = pt.projetos.itens
 
 /** Home in English. Same contract as the Portuguese one; only the words change. */
 export const homeConteudoEn = homeTemplateDataSchema.parse({
@@ -95,11 +95,11 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
       },
       {
         id: 'produtos',
-        valor: 3,
+        valor: 4,
         unidade: 'products',
         rotulo: 'of our own, from idea to code',
         contexto:
-          'Tagged, a civic platform with AI; KARMIKA, a real-time MMORPG in the browser; and PRUMO, construction management straight from the site.',
+          'Tagged, a civic platform with AI; Boraí, a travel social network with a concierge; KARMIKA, a real-time MMORPG in the browser; and PRUMO, construction management straight from the site.',
         origem: 'Own product',
       },
     ],
@@ -238,8 +238,8 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
         tipo: 'Own product · AI that builds AIs',
         frase: 'Your virtual assistant. It books, you serve.',
         descricao:
-          'Tell it what your company needs and it builds the perfect chatbot for you. The chat on this site is built with it.',
-        etiquetas: ['Chatbot', 'WhatsApp', '7 days free'],
+          'Tell it what your company needs and it builds a tailor-made chatbot; the chat on this site is built with it. New: try for free our Microsoft 365 and Copilot Specialist, made with Acronsoft (in Portuguese).',
+        etiquetas: ['Chatbot', 'WhatsApp', 'Microsoft 365', '7 days free'],
         link: { rotulo: 'Discover BotAí', href: '/botai', externo: false },
         conversa: [
           { de: 'cliente', texto: 'Hi! Any slots for tomorrow?' },
@@ -268,6 +268,24 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
         descricao: 'Your voice, our strength, changes everything.',
         etiquetas: ['Mobile app', 'AI', 'Citizenship'],
         link: { rotulo: 'Discover Tagged', href: 'https://apptagged.com' },
+      },
+      {
+        ...borai,
+        tipo: 'Own product · Travel social network',
+        frase: 'Your personal travel concierge, in your pocket.',
+        descricao:
+          'A mobile-only travel social network with a concierge that chats with you and books at places that use BotAí. It forms a trio with Tagged and Blimey.',
+        etiquetas: ['Mobile app', 'AI concierge', 'Launching'],
+        link: { rotulo: 'Discover Boraí', href: 'https://appborai.com' },
+        leque: {
+          telas: [
+            '/borai/en-1-surfe.webp',
+            '/borai/en-3-restaurante.webp',
+            '/borai/en-2-pousada.webp',
+            '/borai/en-4-barbearia.webp',
+            '/borai/en-5-ioga.webp',
+          ],
+        },
       },
     ],
   },
@@ -343,7 +361,7 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
       {
         pergunta: 'Do you have products of your own?',
         resposta:
-          'Yes, three: Tagged, a civic platform with AI; KARMIKA, a real-time MMORPG in the browser; and PRUMO, construction management straight from the site.',
+          'Yes, four: Tagged, a civic platform with AI; Boraí, a travel social network with a concierge; KARMIKA, a real-time MMORPG in the browser; and PRUMO, construction management straight from the site.',
       },
       {
         pergunta: 'How does a project start?',

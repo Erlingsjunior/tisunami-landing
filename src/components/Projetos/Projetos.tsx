@@ -2,7 +2,11 @@ import { Link } from '@tanstack/react-router'
 import type { CSSProperties } from 'react'
 import { Fragment } from 'react'
 import { useProjetos } from '@/hooks/useProjetos'
-import { LUGARES_DAS_TELAS, projetosStyles as s } from './Projetos.styles'
+import {
+  LUGARES_DAS_TELAS,
+  LUGARES_SEM_VIDEO,
+  projetosStyles as s,
+} from './Projetos.styles'
 import type { ProjetosProps } from './Projetos.types'
 
 const SETA = (
@@ -96,7 +100,9 @@ export function Projetos({
                         <span
                           key={tela}
                           className={s.celular({
-                            lugar: LUGARES_DAS_TELAS[lugar],
+                            lugar: item.leque?.video
+                              ? LUGARES_DAS_TELAS[lugar]
+                              : LUGARES_SEM_VIDEO[lugar],
                           })}
                         >
                           <img
@@ -108,18 +114,20 @@ export function Projetos({
                           />
                         </span>
                       ))}
-                      <span className={s.celular({ lugar: 2 })}>
-                        <video
-                          className={s.celularMidia}
-                          src={item.leque.video.src}
-                          poster={item.leque.video.capa}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          preload="metadata"
-                        />
-                      </span>
+                      {item.leque.video ? (
+                        <span className={s.celular({ lugar: 2 })}>
+                          <video
+                            className={s.celularMidia}
+                            src={item.leque.video.src}
+                            poster={item.leque.video.capa}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            preload="metadata"
+                          />
+                        </span>
+                      ) : null}
                     </div>
                   </div>
                 ) : null}
@@ -136,7 +144,18 @@ export function Projetos({
                 </p>
 
                 <div className={s.conteudo}>
-                  <h3 className={s.nome({ tema: item.tema })}>{item.nome}</h3>
+                  <h3 className={s.nome({ tema: item.tema })}>
+                    {item.nomeMarca
+                      ? item.nomeMarca.map((parte) => (
+                          <span
+                            key={parte.texto}
+                            className={s.nomeParte({ tom: parte.tom })}
+                          >
+                            {parte.texto}
+                          </span>
+                        ))
+                      : item.nome}
+                  </h3>
                   <div className={s.detalhes}>
                     <div className={s.detalhesMiolo}>
                       <p className={s.frase}>{item.frase}</p>

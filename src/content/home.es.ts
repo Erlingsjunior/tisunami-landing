@@ -3,7 +3,7 @@ import { homeConteudo as pt } from './home'
 import { seletorDeIdioma } from './idiomas'
 
 // Imagens, vídeo e símbolo são os mesmos da versão em português.
-const [botai, karmika, tagged] = pt.projetos.itens
+const [botai, karmika, tagged, borai] = pt.projetos.itens
 
 /** Home en español. El mismo contrato de la versión en portugués; solo cambian las palabras. */
 export const homeConteudoEs = homeTemplateDataSchema.parse({
@@ -96,11 +96,11 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
       },
       {
         id: 'produtos',
-        valor: 3,
+        valor: 4,
         unidade: 'productos',
         rotulo: 'propios, de la idea al código',
         contexto:
-          'Tagged, plataforma cívica con IA; KARMIKA, MMORPG en tiempo real en el navegador; y PRUMO, gestión de obras desde la propia obra.',
+          'Tagged, plataforma cívica con IA; Boraí, red social de viajes con conserje; KARMIKA, MMORPG en tiempo real en el navegador; y PRUMO, gestión de obras desde la propia obra.',
         origem: 'Producto propio',
       },
     ],
@@ -233,8 +233,8 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
         tipo: 'Producto propio · IA que crea IAs',
         frase: 'Tu asistente virtual. Él agenda, tú atiendes.',
         descricao:
-          'Dile lo que tu empresa necesita y él crea el chatbot perfecto para ti. El chat de este sitio está hecho con él.',
-        etiquetas: ['Chatbot', 'WhatsApp', '7 días gratis'],
+          'Dile lo que tu empresa necesita y él crea el chatbot a medida; el chat de este sitio está hecho con él. Nuevo: prueba gratis el Especialista en Microsoft 365 y Copilot, hecho con Acronsoft (en portugués).',
+        etiquetas: ['Chatbot', 'WhatsApp', 'Microsoft 365', '7 días gratis'],
         link: { rotulo: 'Conocer BotAí', href: '/botai', externo: false },
         conversa: [
           { de: 'cliente', texto: '¡Hola! ¿Hay hora para mañana?' },
@@ -266,6 +266,24 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
         descricao: 'Tu voz, nuestra fuerza, lo cambia todo.',
         etiquetas: ['App móvil', 'IA', 'Ciudadanía'],
         link: { rotulo: 'Conocer Tagged', href: 'https://apptagged.com' },
+      },
+      {
+        ...borai,
+        tipo: 'Producto propio · Red social de viajes',
+        frase: 'Tu conserje personal de viaje, en el bolsillo.',
+        descricao:
+          'La red social de viajes solo para celular, con un conserje que conversa contigo y reserva en los lugares que usan BotAí. Forma un trío con Tagged y Blimey.',
+        etiquetas: ['App móvil', 'Conserje con IA', 'En lanzamiento'],
+        link: { rotulo: 'Conocer Boraí', href: 'https://appborai.com' },
+        leque: {
+          telas: [
+            '/borai/es-1-surfe.webp',
+            '/borai/es-3-restaurante.webp',
+            '/borai/es-2-pousada.webp',
+            '/borai/es-4-barbearia.webp',
+            '/borai/es-5-ioga.webp',
+          ],
+        },
       },
     ],
   },
@@ -341,7 +359,7 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
       {
         pergunta: '¿Tienen productos propios?',
         resposta:
-          'Sí, tres: Tagged, plataforma cívica con IA; KARMIKA, MMORPG en tiempo real en el navegador; y PRUMO, gestión de obras desde la propia obra.',
+          'Sí, cuatro: Tagged, plataforma cívica con IA; Boraí, red social de viajes con conserje; KARMIKA, MMORPG en tiempo real en el navegador; y PRUMO, gestión de obras desde la propia obra.',
       },
       {
         pergunta: '¿Cómo empieza un proyecto?',

@@ -15,11 +15,17 @@ const TEMPO_ATE_AVISAR_DEMORA = 5000
  * Lógica do formulário de contato: valida no navegador com o mesmo schema do
  * servidor, envia e guarda em que pé está (parado, enviando, enviado, falhou).
  */
-export function useContato(mensagens: Record<string, string>) {
+/** aoEnviado: chamado quando a mensagem sai (a janela usa para recomeçar limpa). */
+export function useContato(
+  mensagens: Record<string, string>,
+  aoEnviado?: () => void,
+) {
   const [estado, setEstado] = useState<Estado>('parado')
   const [erros, setErros] = useState<Partial<Record<ContatoCampo, string>>>({})
   const [demorando, setDemorando] = useState(false)
   const aquecido = useRef(false)
+  /** Título do sucesso: recebe o foco quando a mensagem sai (o formulário some). */
+  const sucessoRef = useRef<HTMLHeadingElement>(null)
   const enviando = estado === 'enviando'
 
   // Enquanto a mensagem sai: se passar de alguns segundos, avisa que está
@@ -39,6 +45,11 @@ export function useContato(mensagens: Record<string, string>) {
       setDemorando(false)
     }
   }, [enviando])
+
+  // Enviou: o foco vai para o recado de sucesso, que entra no lugar do formulário.
+  useEffect(() => {
+    if (estado === 'enviado') sucessoRef.current?.focus()
+  }, [estado])
 
   // Começou a preencher: o servidor já vai acordando.
   const aoFocar = () => {
@@ -72,7 +83,10 @@ export function useContato(mensagens: Record<string, string>) {
     setEstado('enviando')
     try {
       const enviado = await enviarContato(validacao.data)
-      if (enviado) formulario.reset()
+      if (enviado) {
+        formulario.reset()
+        aoEnviado?.()
+      }
       setEstado(enviado ? 'enviado' : 'falhou')
     } catch {
       setEstado('falhou')
@@ -93,6 +107,7 @@ export function useContato(mensagens: Record<string, string>) {
     aoMudar,
     aoFocar,
     escreverOutra,
+    sucessoRef,
     enviando,
     demorando,
     enviado: estado === 'enviado',

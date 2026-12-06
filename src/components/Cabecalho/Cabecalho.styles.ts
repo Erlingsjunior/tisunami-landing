@@ -13,6 +13,11 @@ export const cabecalhoStyles = {
     'rounded-full px-1.5 py-1.5 text-[0.6875rem] font-semibold tracking-[0.14em] sm:px-2 text-neblina transition-colors duration-300 hover:text-espuma focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-onda aria-[current=page]:text-onda sm:text-xs',
   seloBotao:
     'pointer-events-auto cursor-pointer transition-colors duration-300 hover:border-onda hover:text-onda focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda',
+  // Falar com uma pessoa: discreto, contorno fino; no celular vira só o ícone.
+  pessoa:
+    'pointer-events-auto inline-flex items-center gap-2 rounded-full border border-espuma/20 bg-abismo/40 p-2 text-xs font-semibold text-espuma backdrop-blur-md transition-colors duration-300 hover:border-onda hover:text-onda focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda sm:px-4 sm:text-sm',
+  pessoaIcone: 'size-4 shrink-0 text-onda',
+  pessoaRotulo: 'max-sm:sr-only',
   acao: 'pointer-events-auto rounded-full bg-onda px-5 py-2 text-xs font-semibold text-abismo transition-transform duration-300 hover:scale-[1.05] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espuma sm:text-sm',
   selo: 'max-sm:hidden rounded-full border border-espuma/20 bg-abismo/40 px-4 py-2 text-[0.6875rem] font-medium uppercase tracking-[0.22em] text-espuma backdrop-blur-md sm:text-xs',
 }

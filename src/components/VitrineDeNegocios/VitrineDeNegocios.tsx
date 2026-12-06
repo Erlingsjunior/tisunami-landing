@@ -53,7 +53,7 @@ export function VitrineDeNegocios(props: VitrineDeNegociosProps) {
           </ul>
         </div>
 
-        <div className={s.abasTrilho}>
+        <div ref={v.trilhoRef} className={s.abasTrilho}>
           <div
             ref={v.abasRef}
             role="tablist"

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { atalhoDePessoaSchema } from '@/components/FalarComPessoa/FalarComPessoa.schema'
 
 /** Fonte única de verdade dos dados que Cabecalho recebe. */
 export const cabecalhoDataSchema = z.object({
@@ -14,6 +15,8 @@ export const cabecalhoDataSchema = z.object({
   selo: z.string(),
   /** Atalho que fica sempre à mão, como o do contato. */
   acao: z.object({ rotulo: z.string(), href: z.string() }).optional(),
+  /** Atalho discreto para falar com uma pessoa (no celular, só o ícone). */
+  pessoa: atalhoDePessoaSchema.optional(),
   /** Seletor de idioma: as versões do site, com a atual marcada. */
   idiomas: z
     .object({

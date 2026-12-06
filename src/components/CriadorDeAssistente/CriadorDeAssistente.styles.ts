@@ -9,8 +9,41 @@ export const criadorDeAssistenteStyles = {
   titulo:
     'font-display text-[clamp(2rem,6vw,4.5rem)] font-black uppercase leading-[0.92] tracking-[-0.02em] text-espuma [font-stretch:110%] text-balance',
   descricao: 'text-base leading-relaxed text-neblina sm:text-lg',
+  // Ficha à esquerda, painel de confiança à direita (embaixo no celular).
+  fichaComPainel:
+    'grid items-stretch gap-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-14',
+  // Coluna da ficha: título, texto, campos e botão; o painel estica ao lado
+  // (o topo dele alinha com o selo, a base com o botão).
+  colunaFicha: 'flex flex-col gap-12',
   // Formulário inicial: as mesmas linhas d'água do contato.
-  formulario: 'grid max-w-4xl gap-10',
+  formulario: 'grid gap-10',
+  enviarFicha: 'flex',
+  // Retorno de cada campo: o lugar já tem altura, para nada pular.
+  retornoLugar: 'mt-2 block min-h-6',
+  retorno: cva(
+    'inline-flex items-center gap-1.5 text-sm motion-safe:animate-[retorno-surge_0.35s_cubic-bezier(0.34,1.56,0.64,1)_both]',
+    {
+      variants: {
+        estado: {
+          ok: 'text-onda [text-shadow:0_0_12px_rgb(47_240_222/0.45)]',
+          confira: 'text-[#ffd59e]',
+        },
+      },
+    },
+  ),
+  retornoIcone: 'size-4',
+  // Prévia do assistente no alto do painel: o nome entra conforme a pessoa digita.
+  previa:
+    'flex flex-col gap-3 rounded-2xl border border-espuma/10 bg-abismo/60 p-4',
+  previaTopo: 'flex items-center gap-3',
+  previaAvatar:
+    'grid size-9 shrink-0 place-items-center rounded-full bg-onda/15 text-onda shadow-[0_0_16px_rgb(47_240_222/0.35)]',
+  previaIcone: 'size-4',
+  previaNome: 'min-w-0 truncate text-sm font-semibold text-espuma',
+  previaTroca:
+    'inline-block text-onda motion-safe:animate-[retorno-surge_0.35s_ease-out_both]',
+  previaBalao:
+    'self-start rounded-2xl rounded-tl-md bg-onda/10 px-4 py-2.5 text-sm leading-relaxed text-espuma',
   dupla: 'grid gap-10 sm:grid-cols-2',
   campo: 'flex min-w-0 flex-col',
   rotulo: 'text-xs font-medium uppercase tracking-[0.22em] text-neblina',

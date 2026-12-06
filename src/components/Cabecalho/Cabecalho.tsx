@@ -1,3 +1,4 @@
+import { Headset } from 'lucide-react'
 import { cabecalhoStyles as s } from './Cabecalho.styles'
 import type { CabecalhoProps } from './Cabecalho.types'
 
@@ -7,6 +8,7 @@ export function Cabecalho({
   inicio,
   selo,
   acao,
+  pessoa,
   idiomas,
   aoAbrirSelo,
 }: CabecalhoProps) {
@@ -50,6 +52,12 @@ export function Cabecalho({
                 </a>
               ))}
             </nav>
+          ) : null}
+          {pessoa ? (
+            <a className={s.pessoa} href={pessoa.href} title={pessoa.rotulo}>
+              <Headset className={s.pessoaIcone} aria-hidden="true" />
+              <span className={s.pessoaRotulo}>{pessoa.rotulo}</span>
+            </a>
           ) : null}
           {acao ? (
             <a className={s.acao} href={acao.href}>

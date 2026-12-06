@@ -17,6 +17,8 @@ export const contatoMensagemSchema = z.object({
     .trim()
     .min(10, 'mensagemCurta')
     .max(4000, 'mensagemLonga'),
+  /** De onde veio a mensagem (ex.: "BotAí", "Especialista M365"). Vazio = site. */
+  origem: z.string().trim().max(60).default(''),
   /** Armadilha para robôs: fica escondido, gente não preenche. */
   site: z.string().max(200).default(''),
 })

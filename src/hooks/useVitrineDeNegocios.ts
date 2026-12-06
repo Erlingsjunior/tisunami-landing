@@ -13,6 +13,7 @@ import {
 import { vitrineDeNegociosDataSchema } from '@/components/VitrineDeNegocios/VitrineDeNegocios.schema'
 import type { VitrineDeNegociosProps } from '@/components/VitrineDeNegocios/VitrineDeNegocios.types'
 import { useAguaDaVitrine } from '@/hooks/useAguaDaVitrine'
+import { useTrilhoQueDesliza } from '@/hooks/useTrilhoQueDesliza'
 import { prefereMenosMovimento } from '@/utils/movimento'
 import {
   type FaseDoFluxo,
@@ -58,6 +59,7 @@ export function useVitrineDeNegocios(props: VitrineDeNegociosProps) {
   const { cenas } = dados
   const raizRef = useRef<HTMLElement>(null)
   const abasRef = useRef<HTMLDivElement>(null)
+  const trilhoRef = useTrilhoQueDesliza<HTMLDivElement>()
   const pontosRef = useRef<HTMLDivElement>(null)
   const conversaRef = useRef<HTMLOListElement>(null)
   const palcoRef = useRef<HTMLDivElement>(null)
@@ -392,6 +394,7 @@ export function useVitrineDeNegocios(props: VitrineDeNegociosProps) {
     dados,
     raizRef,
     abasRef,
+    trilhoRef,
     pontosRef,
     conversaRef,
     palcoRef,

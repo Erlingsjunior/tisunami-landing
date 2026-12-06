@@ -1,26 +1,41 @@
+import { Check, Sparkles } from 'lucide-react'
 import { Fragment, useEffect, useRef } from 'react'
+import { BotaoDeAgua } from '@/components/BotaoDeAgua/BotaoDeAgua'
+import { PainelDeConfianca } from '@/components/PainelDeConfianca/PainelDeConfianca'
 import {
   type Mensagem,
   useCriadorDeAssistente,
 } from '@/hooks/useCriadorDeAssistente'
+import {
+  type EstadoDoCampo,
+  useFichaDoCriador,
+} from '@/hooks/useFichaDoCriador'
 import { criadorDeAssistenteStyles as s } from './CriadorDeAssistente.styles'
 import type { CriadorDeAssistenteProps } from './CriadorDeAssistente.types'
 
-// Só JSX. Estado e chamadas ao motor ficam em useCriadorDeAssistente.
+// Só JSX. Estado e chamadas ao motor ficam em useCriadorDeAssistente; o
+// retorno de cada campo e a prévia com o nome, em useFichaDoCriador.
 export function CriadorDeAssistente(t: CriadorDeAssistenteProps) {
   const c = useCriadorDeAssistente()
+  const ficha = useFichaDoCriador()
+  const nomeDaPrevia = ficha.empresa || t.previa.semNome
   const etapa = c.sessao?.stage
   const mostrarTestDrive = etapa === 'test-drive' || etapa === 'ativo'
+
+  const cabecalho = (
+    <header className={s.cabecalho}>
+      <p className={s.selo}>{t.selo}</p>
+      <h2 className={s.titulo}>{t.titulo}</h2>
+      <p className={s.descricao}>{t.descricao}</p>
+    </header>
+  )
 
   return (
     <section id={t.id} className={s.raiz} aria-label={t.selo}>
       <div className={s.luz} aria-hidden="true" />
       <div className={s.miolo}>
-        <header className={s.cabecalho}>
-          <p className={s.selo}>{t.selo}</p>
-          <h2 className={s.titulo}>{t.titulo}</h2>
-          <p className={s.descricao}>{t.descricao}</p>
-        </header>
+        {/* Com a ficha, o título vai para a coluna dela (o painel alinha ao lado). */}
+        {c.fase === 'formulario' ? null : cabecalho}
 
         {c.fase === 'fora-do-ar' ? (
           <div className={s.cartao}>
@@ -33,49 +48,97 @@ export function CriadorDeAssistente(t: CriadorDeAssistenteProps) {
         ) : null}
 
         {c.fase === 'formulario' ? (
-          <form className={s.formulario} onSubmit={c.iniciar} noValidate>
-            <div className={s.dupla}>
-              <label className={s.campo}>
-                <span className={s.rotulo}>{t.campos.empresa.rotulo}</span>
-                <span className={s.linhaDagua}>
-                  <input
-                    className={s.entrada}
-                    name="empresa"
-                    placeholder={t.campos.empresa.dica}
-                    autoComplete="organization"
-                    required
+          <div className={s.fichaComPainel}>
+            <div className={s.colunaFicha}>
+              {cabecalho}
+              <form className={s.formulario} onSubmit={c.iniciar} noValidate>
+                <div className={s.dupla}>
+                  <label className={s.campo}>
+                    <span className={s.rotulo}>{t.campos.empresa.rotulo}</span>
+                    <span className={s.linhaDagua}>
+                      <input
+                        className={s.entrada}
+                        name="empresa"
+                        placeholder={t.campos.empresa.dica}
+                        autoComplete="organization"
+                        required
+                        onChange={ficha.aoMudar('empresa')}
+                        onBlur={ficha.aoSair('empresa')}
+                      />
+                    </span>
+                    <Retorno
+                      estado={ficha.estado('empresa')}
+                      ok={t.campos.empresa.ok}
+                      confira={t.campos.empresa.confira}
+                    />
+                  </label>
+                  <label className={s.campo}>
+                    <span className={s.rotulo}>{t.campos.whatsapp.rotulo}</span>
+                    <span className={s.linhaDagua}>
+                      <input
+                        className={s.entrada}
+                        name="whatsapp"
+                        placeholder={t.campos.whatsapp.dica}
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        onChange={ficha.aoMudar('whatsapp')}
+                        onBlur={ficha.aoSair('whatsapp')}
+                      />
+                    </span>
+                    <Retorno
+                      estado={ficha.estado('whatsapp')}
+                      ok={t.campos.whatsapp.ok}
+                      confira={t.campos.whatsapp.confira}
+                    />
+                  </label>
+                </div>
+                <label className={s.campo}>
+                  <span className={s.rotulo}>
+                    {t.campos.dificuldades.rotulo}
+                  </span>
+                  <span className={s.linhaDagua}>
+                    <textarea
+                      className={`${s.entrada} ${s.areaTexto}`}
+                      name="dificuldades"
+                      placeholder={t.campos.dificuldades.dica}
+                      onChange={ficha.aoMudar('dificuldades')}
+                    />
+                  </span>
+                  <Retorno
+                    estado={ficha.estado('dificuldades')}
+                    ok={t.campos.dificuldades.ok}
                   />
-                </span>
-              </label>
-              <label className={s.campo}>
-                <span className={s.rotulo}>{t.campos.whatsapp.rotulo}</span>
-                <span className={s.linhaDagua}>
-                  <input
-                    className={s.entrada}
-                    name="whatsapp"
-                    placeholder={t.campos.whatsapp.dica}
-                    inputMode="tel"
-                    autoComplete="tel"
-                    required
+                </label>
+                {c.erro ? <p className={s.erro}>{c.erro}</p> : null}
+                <div className={s.enviarFicha}>
+                  <BotaoDeAgua
+                    rotulo={c.ocupado ? t.conversa.pensando : t.acaoIniciar}
+                    tipo="submit"
+                    desativado={c.ocupado}
                   />
-                </span>
-              </label>
+                </div>
+              </form>
             </div>
-            <label className={s.campo}>
-              <span className={s.rotulo}>{t.campos.dificuldades.rotulo}</span>
-              <span className={s.linhaDagua}>
-                <textarea
-                  className={`${s.entrada} ${s.areaTexto}`}
-                  name="dificuldades"
-                  placeholder={t.campos.dificuldades.dica}
-                />
-              </span>
-            </label>
-            {c.erro ? <p className={s.erro}>{c.erro}</p> : null}
-            <button className={s.acao} type="submit" disabled={c.ocupado}>
-              {c.ocupado ? t.conversa.pensando : t.acaoIniciar}
-            </button>
-          </form>
+            <PainelDeConfianca {...t.confianca}>
+              <div className={s.previa} aria-live="polite">
+                <div className={s.previaTopo}>
+                  <span className={s.previaAvatar} aria-hidden="true">
+                    <Sparkles className={s.previaIcone} />
+                  </span>
+                  <p className={s.previaNome}>
+                    {t.previa.rotulo} ·{' '}
+                    <span key={nomeDaPrevia} className={s.previaTroca}>
+                      {nomeDaPrevia}
+                    </span>
+                  </p>
+                </div>
+                <p className={s.previaBalao}>
+                  {t.previa.saudacao.replace('{empresa}', nomeDaPrevia)}
+                </p>
+              </div>
+            </PainelDeConfianca>
+          </div>
         ) : null}
 
         {c.fase === 'conversa' && c.sessao ? (
@@ -296,6 +359,37 @@ function ListaDeMensagens({
       {pensando ? <p className={s.pensando}>{pensando}</p> : null}
       <div ref={fimRef} />
     </div>
+  )
+}
+
+/** Embaixo de cada campo: um elogio com ✓ quando está certo, ou uma dica gentil. */
+function Retorno({
+  estado,
+  ok,
+  confira,
+}: {
+  estado: EstadoDoCampo
+  ok: string
+  confira?: string
+}) {
+  return (
+    <span className={s.retornoLugar} aria-live="polite">
+      {estado === 'ok' ? (
+        <span key="ok" className={s.retorno({ estado: 'ok' })}>
+          <Check
+            className={s.retornoIcone}
+            strokeWidth={3}
+            aria-hidden="true"
+          />
+          {ok}
+        </span>
+      ) : null}
+      {estado === 'confira' && confira ? (
+        <span key="confira" className={s.retorno({ estado: 'confira' })}>
+          {confira}
+        </span>
+      ) : null}
+    </span>
   )
 }
 

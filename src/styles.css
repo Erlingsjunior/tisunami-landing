@@ -445,3 +445,352 @@ body *::-webkit-scrollbar-corner {
   70% { transform: scale(1.15); opacity: 1; }
   100% { transform: scale(1); }
 }
+
+/* Páginas com chat próprio (ex.: /botai): a Marina flutuante some (useChatDoMotor). */
+[data-sem-chat-do-site] .botai-box,
+[data-sem-chat-do-site] .botai-btn {
+  display: none !important;
+}
+
+/*
+ * FALAS QUE SURGEM (useEntraAoVer): numa conversa de exemplo, cada fala entra
+ * depois da anterior (--ordem) quando o bloco aparece na tela. Uma vez só.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-visivel='nao'] .fala-surge {
+    opacity: 0;
+  }
+  [data-visivel='sim'] .fala-surge {
+    animation: fala-surge 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--ordem, 0) * 0.85s + 0.2s);
+  }
+}
+/* Garantia: passado o tempo da animação, a conversa fica à vista mesmo se o
+   navegador não tocou a animação (página em segundo plano). */
+[data-visivel='fim'] .fala-surge {
+  opacity: 1;
+}
+@keyframes fala-surge {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/*
+ * CARTÃO VIVO (useVidaDaPagina): o mesmo cartão do site, com uma luz que segue
+ * o ponteiro (--bx/--by) e a borda acendendo. A inclinação 3D vem do hook.
+ */
+.cartao-vivo {
+  position: relative;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.cartao-vivo::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(
+      420px circle at var(--bx, 50%) var(--by, 0%),
+      rgb(47 240 222 / 0.16),
+      transparent 60%
+    );
+  transition: opacity 0.5s ease;
+}
+.cartao-vivo:hover::after {
+  opacity: 1;
+}
+.cartao-vivo:hover {
+  box-shadow:
+    0 30px 80px -40px rgb(47 240 222 / 0.45),
+    inset 0 1px 0 rgb(234 246 247 / 0.08);
+}
+
+/*
+ * CHIP VIVO: chips e botões sobem um pouco e acendem no hover, e afundam no
+ * clique. A entrada em cascata vem de useVidaDaPagina.
+ */
+.chip-vivo {
+  transition:
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.2s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    background-color 0.35s ease;
+}
+@media (hover: hover) {
+  /* Os botões em pílula (contorno-vivo) têm o próprio brilho, mais forte. */
+  .chip-vivo:not(.contorno-vivo):hover {
+    translate: 0 -2px;
+    box-shadow: 0 10px 30px -12px rgb(47 240 222 / 0.55);
+  }
+}
+.chip-vivo:active {
+  scale: 0.97;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip-vivo,
+  .chip-vivo:hover,
+  .chip-vivo:active {
+    translate: none;
+    scale: none;
+  }
+}
+
+/* Contorno vivo: no hover/foco, uma luz corre pela borda dos botões em pílula. */
+@property --giro {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes contorno-gira {
+  to {
+    --giro: 360deg;
+  }
+}
+.contorno-vivo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--giro),
+    transparent 0 62%,
+    rgb(47 240 222 / 0.95) 80%,
+    rgb(255 255 255 / 0.95) 86%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.contorno-vivo:hover::before,
+.contorno-vivo:focus-visible::before {
+  opacity: 1;
+  animation: contorno-gira 2.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contorno-vivo:hover::before,
+  .contorno-vivo:focus-visible::before {
+    animation: none;
+    background: rgb(47 240 222 / 0.7);
+  }
+}
+
+/* Retorno dos campos da ficha: surge com um leve salto. */
+@keyframes retorno-surge {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+}
+
+/* Chamada final: título palavra por palavra, palavra que gira, anel que pulsa
+   no botão e provas boiando. Com "reduzir movimento", tudo parado e à vista. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-visivel='nao'] .palavra-surge {
+    translate: 0 110%;
+  }
+  [data-visivel='sim'] .palavra-surge {
+    animation: palavra-sobe 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 0.07s);
+  }
+}
+[data-visivel='fim'] .palavra-surge {
+  translate: 0 0;
+}
+@keyframes palavra-sobe {
+  from {
+    translate: 0 110%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes palavra-gira {
+  from {
+    opacity: 0;
+    translate: 0 70%;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+@keyframes palavra-suave {
+  from {
+    opacity: 0;
+    translate: 0 0.12em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes chama-pulsa {
+  0% {
+    opacity: 0.75;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.12 1.45;
+  }
+}
+@keyframes prova-boia {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+/*
+ * OBJETO QUE FLUTUA (ProdutoAbertura + useObjetoFlutuante): a tela do chat
+ * boia devagar, a poça de luz respira e um reflexo corre pelo vidro.
+ */
+@keyframes objeto-boia {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+@keyframes poca-respira {
+  0%,
+  100% {
+    opacity: 0.85;
+    scale: 1;
+  }
+  50% {
+    opacity: 1;
+    scale: 0.92;
+  }
+}
+@keyframes vidro-reflete {
+  0%,
+  55% {
+    translate: 0 0;
+  }
+  100% {
+    translate: 420% 0;
+  }
+}
+@keyframes icone-pulsa {
+  0%,
+  100% {
+    scale: 1.1;
+    filter: drop-shadow(0 0 0 rgb(47 240 222 / 0));
+  }
+  50% {
+    scale: 1.25;
+    filter: drop-shadow(0 0 10px rgb(47 240 222 / 0.9));
+  }
+}
+
+/*
+ * FLUXO VIVO (FluxoAoVivo, TelaDeApp): cada peça surge no seu --atraso depois
+ * que o bloco entra na tela (useEntraAoVer). As setas são SetaViva (curvas,
+ * acendem por useAcendeNaHora). Com "reduzir movimento", tudo já aparece
+ * pronto (estado final).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-visivel='nao'] .vivo-surge {
+    opacity: 0;
+  }
+  [data-visivel='nao'] .barra-cresce {
+    width: 0;
+  }
+  [data-visivel='sim'] .vivo-surge {
+    animation: fala-surge 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--atraso, 0s);
+  }
+  [data-visivel='sim'] .barra-cresce {
+    animation: barra-cresce 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--atraso, 0s);
+  }
+}
+.barra-cresce {
+  width: var(--valor, 50%);
+}
+@keyframes barra-cresce {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--valor, 50%);
+  }
+}
+/* Ponto ativo dos planos (celular): a água corre dentro dele. */
+@keyframes faixa-agua {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/*
+ * CENA NOVA (ProdutoAbertura + useTelaDaVez): quando a palavra do título
+ * troca, a tela de conversa troca junto. O que é novo surge num esmaecer
+ * suave e as falas entram de novo, uma a uma, como se fossem digitadas.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .cena-nova {
+    animation: cena-entra 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .cena-nova .fala-surge {
+    animation: fala-mola 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(var(--ordem, 0) * 0.2s + 0.05s);
+  }
+}
+/* As falas da troca entram com mola: passam um pouco do lugar e voltam. */
+@keyframes fala-mola {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.9;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes cena-entra {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}

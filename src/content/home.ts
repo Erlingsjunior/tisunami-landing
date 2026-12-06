@@ -92,11 +92,11 @@ export const homeConteudo = homeTemplateDataSchema.parse({
       },
       {
         id: 'produtos',
-        valor: 3,
+        valor: 4,
         unidade: 'produtos',
         rotulo: 'próprios, da ideia ao código',
         contexto:
-          'Tagged, plataforma cívica com IA; KARMIKA, MMORPG em tempo real no navegador; e PRUMO, gestão de obras direto do canteiro.',
+          'Tagged, plataforma cívica com IA; Boraí, rede social de viagens com concierge; KARMIKA, MMORPG em tempo real no navegador; e PRUMO, gestão de obras direto do canteiro.',
         origem: 'Produto próprio',
       },
     ],
@@ -231,8 +231,8 @@ export const homeConteudo = homeTemplateDataSchema.parse({
         nome: 'BotAí',
         frase: 'Seu assistente virtual. Ele agenda, você atende.',
         descricao:
-          'Bota aí o que você precisa para a sua empresa: ele cria um chatbot perfeito para você. O chat deste site é feito com ele.',
-        etiquetas: ['Chatbot', 'WhatsApp', '7 dias grátis'],
+          'Bota aí o que a sua empresa precisa: ele cria o chatbot sob medida, e o chat deste site é feito com ele. Novo: teste grátis o Especialista em Microsoft 365 e Copilot, feito com a Acronsoft.',
+        etiquetas: ['Chatbot', 'WhatsApp', 'Microsoft 365', '7 dias grátis'],
         link: { rotulo: 'Conhecer o BotAí', href: '/botai', externo: false },
         conversa: [
           { de: 'cliente', texto: 'Oi! Tem horário pra amanhã?' },
@@ -279,6 +279,31 @@ export const homeConteudo = homeTemplateDataSchema.parse({
             src: '/projetos/tagged-video.webm',
             capa: '/projetos/tagged-video-capa.jpg',
           },
+        },
+      },
+      {
+        // Boraí está em lançamento: nunca prometer data nem dizer que já está pronto.
+        id: 'borai',
+        tema: 'borai',
+        tipo: 'Produto próprio · Rede social de viagens',
+        nome: 'Boraí',
+        nomeMarca: [
+          { texto: 'Bor', tom: 'mare' },
+          { texto: 'aí', tom: 'sol' },
+        ],
+        frase: 'Seu concierge pessoal de viagem, no bolso.',
+        descricao:
+          'A rede social de viagens só para celular, com um concierge que conversa com você e reserva nos lugares que usam o BotAí. Faz trio com a Tagged e a Blimey.',
+        etiquetas: ['App mobile', 'Concierge com IA', 'Em lançamento'],
+        link: { rotulo: 'Conhecer o Boraí', href: 'https://appborai.com' },
+        leque: {
+          telas: [
+            '/borai/pt-1-surfe.webp',
+            '/borai/pt-3-restaurante.webp',
+            '/borai/pt-2-pousada.webp',
+            '/borai/pt-4-barbearia.webp',
+            '/borai/pt-5-ioga.webp',
+          ],
         },
       },
     ],
@@ -355,7 +380,7 @@ export const homeConteudo = homeTemplateDataSchema.parse({
       {
         pergunta: 'Vocês têm produtos próprios?',
         resposta:
-          'Sim, três: Tagged, plataforma cívica com IA; KARMIKA, MMORPG em tempo real no navegador; e PRUMO, gestão de obras direto do canteiro.',
+          'Sim, quatro: Tagged, plataforma cívica com IA; Boraí, rede social de viagens com concierge; KARMIKA, MMORPG em tempo real no navegador; e PRUMO, gestão de obras direto do canteiro.',
       },
       {
         pergunta: 'Como começa um projeto?',

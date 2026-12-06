@@ -9,29 +9,50 @@ export const produtoPlanosStyles = {
   titulo:
     'font-display text-[clamp(2rem,6vw,4.5rem)] font-black uppercase leading-[0.92] tracking-[-0.02em] text-espuma [font-stretch:110%] text-balance',
   descricao: 'text-base leading-relaxed text-neblina sm:text-lg',
-  grade: 'grid gap-6 md:grid-cols-2 xl:grid-cols-4',
-  plano: cva('flex flex-col gap-6 rounded-[1.75rem] border p-7', {
-    variants: {
-      destaque: {
-        true: 'border-onda bg-corrente/20 shadow-[0_0_40px_rgb(47_240_222/0.15)]',
-        false: 'border-espuma/12 bg-profundo/60',
+  // Celular: fila que desliza com snap (o próximo cartão aparece na borda).
+  // Da tela média para cima: grade.
+  grade:
+    'max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-4 max-md:overflow-x-auto max-md:px-[9vw] max-md:pb-2 max-md:[scrollbar-width:none] md:grid md:grid-cols-2 md:gap-6 xl:grid-cols-4',
+  plano: cva(
+    'cartao-vivo group/plano flex flex-col gap-6 rounded-[1.75rem] border p-7 max-md:w-[82vw] max-md:shrink-0 max-md:snap-center',
+    {
+      variants: {
+        destaque: {
+          true: 'border-onda bg-corrente/20 shadow-[0_0_40px_rgb(47_240_222/0.15)]',
+          false: 'border-espuma/12 bg-profundo/60',
+        },
       },
     },
-  }),
+  ),
   nome: 'font-display text-2xl font-extrabold uppercase text-espuma [font-stretch:110%]',
   preco: 'font-display text-5xl font-black text-espuma [font-stretch:108%]',
   periodo: 'text-sm text-neblina',
   itens:
     'flex flex-1 list-none flex-col gap-3 p-0 text-sm leading-relaxed text-neblina',
   item: "relative pl-6 before:absolute before:left-0 before:top-[0.55em] before:size-2 before:rounded-full before:bg-onda before:content-['']",
-  acao: cva(
-    'inline-flex min-h-12 items-center justify-center rounded-full px-6 text-base font-semibold transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4',
+  // O destaque do plano (a memória de clientes): selo na cor da onda.
+  realce:
+    'self-start rounded-full border border-onda/40 bg-onda/10 px-3 py-1 text-xs font-semibold text-onda',
+  rodape: 'text-xs leading-relaxed text-neblina/80',
+  // Altura fixa: o cartão não pula quando o botão aparece.
+  acao: 'relative h-14',
+  // A dica no lugar do botão (some quando ele aparece).
+  dica: 'absolute inset-0 flex items-center gap-2 text-sm font-semibold text-onda/80 transition-[opacity,translate] duration-500 group-hover/plano:translate-y-2 group-hover/plano:opacity-0 group-focus-within/plano:opacity-0 max-md:group-data-[centro=true]/plano:opacity-0 md:pointer-coarse:opacity-0',
+  dicaSeta:
+    'size-4 transition-transform duration-500 group-hover/plano:translate-x-1 motion-safe:animate-pulse',
+  // O botão: escondido em repouso; aparece no hover, no foco do teclado, no
+  // cartão do centro (celular) e sempre em telas de toque largas.
+  // (O botão enche de baixo para cima: recorte que abre.)
+  botao:
+    'absolute inset-0 flex translate-y-3 items-center opacity-0 pointer-events-none [clip-path:inset(100%_0_0_0_round_999px)] transition-[opacity,translate,clip-path] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover/plano:translate-y-0 group-hover/plano:opacity-100 group-hover/plano:pointer-events-auto group-hover/plano:[clip-path:inset(0_0_0_0_round_999px)] group-focus-within/plano:translate-y-0 group-focus-within/plano:opacity-100 group-focus-within/plano:pointer-events-auto group-focus-within/plano:[clip-path:inset(0_0_0_0_round_999px)] max-md:group-data-[centro=true]/plano:translate-y-0 max-md:group-data-[centro=true]/plano:opacity-100 max-md:group-data-[centro=true]/plano:pointer-events-auto max-md:group-data-[centro=true]/plano:[clip-path:inset(0_0_0_0_round_999px)] md:pointer-coarse:translate-y-0 md:pointer-coarse:opacity-100 md:pointer-coarse:pointer-events-auto md:pointer-coarse:[clip-path:inset(0_0_0_0_round_999px)]',
+  pontos: 'flex items-center justify-center gap-2 md:hidden',
+  ponto: cva(
+    'h-2.5 rounded-full transition-[width,background-color,box-shadow] duration-500',
     {
       variants: {
-        destaque: {
-          true: 'bg-onda text-abismo focus-visible:outline-espuma',
-          false:
-            'border border-espuma/30 text-espuma hover:border-onda focus-visible:outline-onda',
+        ativo: {
+          true: 'w-9 bg-[linear-gradient(90deg,#0f6f86,#2ff0de,#0f6f86)] bg-[length:200%_100%] shadow-[0_0_12px_rgb(47_240_222/0.6)] motion-safe:animate-[faixa-agua_2.4s_linear_infinite]',
+          false: 'w-2.5 bg-espuma/25',
         },
       },
     },

@@ -491,6 +491,666 @@ export const vitrineDeNegociosConteudo = vitrineDeNegociosDataSchema.parse({
         noPasso: 3,
       },
     },
+    // FOTO (pousada-praia.webp): rede de crochê branca na varanda de madeira de uma pousada, de frente para o mar, com o sol baixo e uma ponta de mata à direita. Sem pessoas; quem escreve é um casal.
+    // Foto de Roberto Peña (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'pousada-praia',
+      foto: '/vitrine/pousada-praia.webp',
+      legenda: 'Rede de crochê na varanda de madeira, de frente para o mar.',
+      icone: '🏖️',
+      nome: 'Pousada na praia',
+      resumo:
+        'O casal reserva o quarto com vista para o mar pelo WhatsApp e já sabe do check-in, do café e se pode levar a cachorrinha; a recepção vê tudo na agenda.',
+      tela: 'celular',
+      rotuloTela: 'Pousada Maré Mansa',
+      conversa: [
+        {
+          de: 'cliente',
+          texto: 'Oi! Tem quarto com vista pro mar no feriado? Somos um casal.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Oi! 🌊 No feriado, de sexta a segunda, temos quartos com varanda de frente pro mar. Qual prefere? [[Varanda com rede]] [[Varanda térrea]]',
+        },
+        {
+          de: 'cliente',
+          texto:
+            'Varanda com rede! Que horas é o check-in? Tem café da manhã? Podemos levar nossa cachorrinha?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Reservado: varanda com rede, sexta a segunda, casal e 1 pet ✅ Check-in a partir das 14h, café da manhã das 7h às 10h e pets pequenos são bem-vindos. [[Como chegar]] [[Passeios de barco]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Agenda',
+        titulo: 'Feriado · sexta',
+        resumo: 'Feriado: 7 de 8 quartos',
+        itens: [
+          {
+            hora: '14:00',
+            texto: 'Ana e Diego · 2',
+            detalhe: 'Varanda com rede · pet',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Confirmada' }],
+          },
+          {
+            hora: '15:00',
+            texto: 'Família Matos · 4',
+            detalhe: 'Térreo · 3 noites',
+          },
+          {
+            hora: '16:30',
+            texto: 'Paula Reis · 1',
+            detalhe: 'Vista mar · 2 noites',
+          },
+          {
+            hora: '18:00',
+            texto: 'Léo e Caio · 2',
+            detalhe: 'Varanda · 3 noites',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Recepção',
+        texto:
+          'Feriado: Ana e Diego chegam sexta, 14h, no quarto com rede. Vêm com uma cachorrinha.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (hotel-pequeno.webp): quarto de casal de um hotel pequeno, chão e paredes de madeira, toalhas dobradas na cama, roupões no armário e uma vidraça para um jardim tropical. Sem pessoas; quem escreve é a hóspede.
+    // Foto de Marc Wieland (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'hotel-pequeno',
+      foto: '/vitrine/hotel-pequeno.webp',
+      legenda:
+        'Quarto de casal com toalhas dobradas na cama e vidraça para o jardim.',
+      icone: '🛏️',
+      nome: 'Hotel pequeno',
+      resumo:
+        'A hóspede reserva o quarto de casal pelo WhatsApp, pergunta da garagem e avisa que chega tarde; a recepção vê a reserva na agenda, com a hora da chegada.',
+      tela: 'celular',
+      rotuloTela: 'Hotel Jardim Secreto',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Boa tarde! Queria um quarto de casal para quinta, 1 noite. Tem estacionamento?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Boa tarde! 🌿 Quinta temos o quarto de casal com vista para o jardim, R$ 420 com café da manhã. O estacionamento é grátis, na garagem do hotel. [[Reservar]] [[Ver o quarto]]',
+        },
+        {
+          de: 'cliente',
+          texto: 'Pode reservar. Mas só chego lá pelas 23h, tem problema?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Sem problema ✅ Reservado: quinta, quarto de casal do jardim, chegada às 23h. A recepção fica aberta 24 horas e a sua vaga na garagem já fica separada.',
+        },
+      ],
+      suite: {
+        ferramenta: 'Agenda',
+        titulo: 'Reservas · quinta',
+        resumo: 'Quinta: 11 de 12 quartos',
+        itens: [
+          {
+            hora: '14:00',
+            texto: 'Sr. Hélio · 1',
+            detalhe: 'Solteiro · 2 noites',
+          },
+          {
+            hora: '15:30',
+            texto: 'Lima e Rosa · 2',
+            detalhe: 'Casal · 3 noites',
+          },
+          {
+            hora: '19:00',
+            texto: 'Família Prado · 3',
+            detalhe: 'Família · 1 noite',
+          },
+          {
+            hora: '23:00',
+            texto: 'Renata Alves · 2',
+            detalhe: 'Jardim · garagem',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Chega tarde' }],
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Recepção',
+        texto:
+          'Quinta: Renata chega às 23h no quarto de casal do jardim. Separar a vaga na garagem.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (surfe.webp): turma de surfe em silhueta na beira do mar ao entardecer, cada um com a prancha na mão. Sem rostos; quem escreve é o aluno.
+    // Foto de Nick Fewings (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'surfe',
+      foto: '/vitrine/surfe.webp',
+      legenda:
+        'Turma de surfe em silhueta na beira do mar, com as pranchas na mão.',
+      icone: '🏄',
+      nome: 'Aula de surfe',
+      resumo:
+        'O aluno marca a aula de iniciante pelo WhatsApp e já sabe da prancha, da roupa e da maré; o instrutor vê a turma de sábado na agenda.',
+      tela: 'celular',
+      rotuloTela: 'Escola de Surfe Onda Boa',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Oi! Tem aula pra iniciante sábado de manhã? Nunca subi numa prancha.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Oi! 🏄 Tem sim, e a maré de sábado está ótima para começar. Prancha e roupa de borracha estão inclusas. Qual turma? [[7h · iniciante]] [[8h30 · iniciante]]',
+        },
+        {
+          de: 'cliente',
+          texto: '8h30! Preciso levar alguma coisa? Quanto custa?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Marcado: sábado às 8h30, turma iniciante ✅ A aula sai R$ 120, com 1h30 na água. Traga só protetor solar e toalha. [[Como chegar]] [[Pacote de 4 aulas]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Agenda',
+        titulo: 'Aulas · sábado',
+        resumo: 'Sábado: 14 alunos em 4 turmas',
+        itens: [
+          {
+            hora: '07:00',
+            texto: 'Turma iniciante · 5',
+            detalhe: 'Prancha e roupa',
+          },
+          {
+            hora: '08:30',
+            texto: 'Lucas Prado · 1',
+            detalhe: 'Iniciante · 1ª aula',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmada',
+              },
+            ],
+          },
+          {
+            hora: '10:00',
+            texto: 'Bia Nunes · 1',
+            detalhe: 'Particular',
+          },
+          {
+            hora: '16:00',
+            texto: 'Turma kids · 4',
+            detalhe: 'Maré baixa',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Instrutor',
+        texto:
+          'Sábado, 8h30: Lucas entra na turma iniciante. É a primeira aula dele; separar uma prancha grande.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (yoga.webp): turma de yoga alongando num estúdio claro, com parede colorida e tapetes rosa. Quem escreve é a aluna.
+    // Foto de Vitaly Gariev (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'yoga',
+      foto: '/vitrine/yoga.webp',
+      legenda: 'Turma de yoga alongando num estúdio claro, com tapetes rosa.',
+      icone: '🧘',
+      nome: 'Aula de yoga',
+      resumo:
+        'A aluna marca a aula experimental pelo WhatsApp, escolhe a turma e tira a dúvida do tapetinho; a professora vê a turma na agenda.',
+      tela: 'celular',
+      rotuloTela: 'Espaço Yoga Raiz',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Oi! Posso fazer uma aula experimental de yoga? Sou bem iniciante.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Pode sim, a primeira aula é grátis 🧘 Para quem está começando, indico: [[Terça 7h · hatha]] [[Quarta 19h · iniciantes]]',
+        },
+        {
+          de: 'cliente',
+          texto: 'Quarta às 19h! Preciso levar tapetinho?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Marcado: quarta às 19h, turma de iniciantes ✅ Temos tapetinho para emprestar; venha com roupa confortável e chegue 10 minutos antes. [[Ver os planos]] [[Como chegar]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Agenda',
+        titulo: 'Turmas · quarta',
+        resumo: 'Quarta: 5 turmas, 52 alunos',
+        itens: [
+          {
+            hora: '07:00',
+            texto: 'Hatha · 12',
+            detalhe: 'Prof. Ana',
+          },
+          {
+            hora: '12:15',
+            texto: 'Yoga no almoço · 8',
+            detalhe: '45 minutos',
+          },
+          {
+            hora: '19:00',
+            texto: 'Helena Costa · 1',
+            detalhe: 'Experimental',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmada',
+              },
+            ],
+          },
+          {
+            hora: '20:15',
+            texto: 'Vinyasa · 14',
+            detalhe: 'Prof. Rui',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Professora',
+        texto:
+          'Quarta, 19h: Helena vem para a aula experimental na turma de iniciantes. Separar um tapetinho.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (spa.webp): banheiras de hidromassagem ao ar livre, lado a lado, entre plantas. Sem pessoas; quem escreve é o cliente.
+    // Foto de Simon Hurry (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'spa',
+      foto: '/vitrine/spa.webp',
+      legenda:
+        'Banheiras de hidromassagem ao ar livre, lado a lado, entre plantas.',
+      icone: '💆',
+      nome: 'Spa',
+      resumo:
+        'O cliente compra o dia de spa para casal como presente pelo WhatsApp e recebe o vale-presente na hora; o caixa do dia já mostra a venda.',
+      tela: 'celular',
+      rotuloTela: 'Spa Águas Claras',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Oi! Vocês têm algo para casal? É presente de aniversário pra minha esposa.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Que presente bom! 💆 Para casal temos: [[Massagem a dois · R$ 380]] [[Dia de spa · R$ 690]]',
+        },
+        {
+          de: 'cliente',
+          texto: 'O dia de spa! Dá para dar como vale-presente? Pago no Pix.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Dá sim ✅ Pix recebido e vale-presente pronto: dia de spa para casal, com hidromassagem ao ar livre, massagem de 60 min e almoço leve. O cartão está aqui no chat e vale por 6 meses. [[Ver o cartão]] [[Marcar a data]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Caixa do dia',
+        titulo: 'Vendas · hoje',
+        resumo: 'Hoje: 9 vendas · R$ 3.240',
+        itens: [
+          {
+            hora: '10:12',
+            texto: 'Massagem relaxante',
+            detalhe: 'Cartão · R$ 190',
+          },
+          {
+            hora: '11:40',
+            texto: 'Limpeza facial',
+            detalhe: 'Pix · R$ 260',
+          },
+          {
+            hora: '14:05',
+            texto: 'Vale-presente · Diego',
+            detalhe: 'Dia de spa · R$ 690',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Pago',
+              },
+            ],
+          },
+          {
+            hora: '15:30',
+            texto: 'Day use · 2',
+            detalhe: 'Dinheiro · R$ 240',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Recepção',
+        texto:
+          'Vale-presente vendido: dia de spa para casal, R$ 690 no Pix. A data fica para o casal escolher.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (pilates.webp): aluna fazendo exercício no aparelho de pilates (reformer) num estúdio claro, sem o rosto. Quem escreve é a aluna.
+    // Foto de Roxana Popovici (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'pilates',
+      foto: '/vitrine/pilates.webp',
+      legenda:
+        'Aluna fazendo exercício no aparelho de pilates, num estúdio claro.',
+      icone: '🤸',
+      nome: 'Pilates',
+      resumo:
+        'A aluna conta da dor nas costas, escolhe a turma da noite e marca a aula experimental pelo WhatsApp; a professora já chega sabendo.',
+      tela: 'celular',
+      rotuloTela: 'Estúdio Pilates Equilíbrio',
+      conversa: [
+        {
+          de: 'cliente',
+          texto: 'Boa tarde! Tem pilates à noite? Tenho dor nas costas.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Boa tarde! Temos, e as turmas da noite têm no máximo 3 alunos, com a professora ajustando cada exercício. Qual fica melhor? [[Seg e qua · 18h]] [[Ter e qui · 19h]]',
+        },
+        {
+          de: 'cliente',
+          texto:
+            'Terça e quinta às 19h. Posso fazer uma aula antes de fechar o plano?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Pode ✅ Aula experimental marcada: terça às 19h. A professora já sabe das suas costas. Venha com roupa confortável e meia antiderrapante. [[Ver os planos]] [[Como chegar]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Agenda',
+        titulo: 'Aparelhos · terça',
+        resumo: 'Terça: 18 de 21 vagas',
+        itens: [
+          {
+            hora: '07:00',
+            texto: 'Turma manhã · 3',
+            detalhe: 'Reformer · cheia',
+          },
+          {
+            hora: '12:00',
+            texto: 'Rita Alves · 1',
+            detalhe: 'Particular',
+          },
+          {
+            hora: '18:00',
+            texto: 'Turma A · 3',
+            detalhe: 'Cadillac · cheia',
+          },
+          {
+            hora: '19:00',
+            texto: 'Sônia Melo · 1',
+            detalhe: 'Experimental · coluna',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmada',
+              },
+            ],
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Professora',
+        texto:
+          'Terça, 19h: Sônia faz a aula experimental. Ela tem dor nas costas; começar com exercícios leves.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (academia.webp): halteres laranja e pretos enfileirados na prateleira, só com os números do peso. Sem pessoas; quem escreve é o aluno.
+    // Foto de Jakub Żerdzicki (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'academia',
+      foto: '/vitrine/academia.webp',
+      legenda:
+        'Halteres laranja e pretos enfileirados na prateleira da academia.',
+      icone: '🏋️',
+      nome: 'Academia',
+      resumo:
+        'O aluno pergunta dos planos, escolhe o anual e já sai com a matrícula e a avaliação marcadas; a equipe recebe a tarefa no dia.',
+      tela: 'celular',
+      rotuloTela: 'Academia Força Total',
+      conversa: [
+        {
+          de: 'cliente',
+          texto: 'Oi! Quanto custa a academia? Treino depois do trabalho.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Oi! 💪 Abrimos até as 23h. Os planos: [[Mensal · R$ 119]] [[Anual · R$ 89 por mês]]',
+        },
+        {
+          de: 'cliente',
+          texto: 'O anual. Tem avaliação física?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Tem, e está inclusa ✅ Matrícula do plano anual feita e avaliação marcada para hoje às 19h, com o professor Caio. Traga roupa de treino e uma garrafinha. [[Ver os horários]] [[Montar meu treino]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Tarefas do dia',
+        titulo: 'Tarefas · hoje',
+        resumo: 'Hoje: 8 tarefas, 5 feitas',
+        itens: [
+          {
+            hora: '07:00',
+            texto: 'Conferir esteiras',
+            detalhe: 'Manutenção',
+          },
+          {
+            hora: '12:00',
+            texto: 'Repor toalhas',
+            detalhe: 'Vestiário',
+          },
+          {
+            hora: '18:00',
+            texto: 'Aula de spinning',
+            detalhe: 'Sala 2 · 20 vagas',
+          },
+          {
+            hora: '19:00',
+            texto: 'Avaliação · Rodrigo',
+            detalhe: 'Plano anual · Caio',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Marcada',
+              },
+            ],
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Professor',
+        texto:
+          'Hoje, 19h: avaliação física do Rodrigo, aluno novo do plano anual. Ele treina à noite.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (pet-shop.webp): poodle branco sendo tosado na tesoura em cima da mesa de tosa. Quem escreve é a tutora.
+    // Foto de Buddy AN (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'pet-shop',
+      foto: '/vitrine/pet-shop.webp',
+      legenda:
+        'Poodle branco sendo tosado na tesoura, em cima da mesa de tosa.',
+      icone: '🐩',
+      nome: 'Pet shop',
+      resumo:
+        'A tutora marca banho e tosa com busca em casa pelo WhatsApp; a equipe vê o horário e o endereço na agenda e manda foto quando ele fica pronto.',
+      tela: 'celular',
+      rotuloTela: 'Pet Shop Patinhas',
+      conversa: [
+        {
+          de: 'cliente',
+          texto: 'Oi! Tem banho e tosa na sexta? É um poodle pequeno.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Oi! 🐩 Tem sim! Para poodle pequeno, banho e tosa na tesoura sai R$ 95. Sexta estão livres: [[9h]] [[11h]]',
+        },
+        {
+          de: 'cliente',
+          texto: '9h! Vocês buscam em casa? Moro no Centro.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Buscamos, sim ✅ Marcado: sexta às 9h, banho e tosa com busca e entrega no Centro, por R$ 15 a mais. Mandamos foto quando ele ficar pronto! [[Ver os pacotes]] [[Mudar o horário]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Agenda',
+        titulo: 'Banho e tosa · sexta',
+        resumo: 'Sexta: 11 pets, 3 com busca',
+        itens: [
+          {
+            hora: '09:00',
+            texto: 'Floquinho · poodle',
+            detalhe: 'Tosa · busca',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmado',
+              },
+            ],
+          },
+          {
+            hora: '10:00',
+            texto: 'Thor · golden',
+            detalhe: 'Banho e hidratação',
+          },
+          {
+            hora: '11:00',
+            texto: 'Mel · shih-tzu',
+            detalhe: 'Tosa higiênica',
+          },
+          {
+            hora: '14:00',
+            texto: 'Bob · vira-lata',
+            detalhe: 'Banho · busca',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Motorista',
+        texto:
+          'Sexta, 8h30: buscar o Floquinho no Centro para o banho e tosa das 9h.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (passeio-de-barco.webp): convés de um veleiro navegando ao pôr do sol, com a vela aberta. Sem pessoas; quem escreve é a cliente.
+    // Foto de Marc Wieland (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'passeio-de-barco',
+      foto: '/vitrine/passeio-de-barco.webp',
+      legenda: 'Convés de um veleiro navegando ao pôr do sol.',
+      icone: '⛵',
+      nome: 'Passeio de barco',
+      resumo:
+        'A família reserva o passeio de veleiro do pôr do sol pelo WhatsApp e pergunta do colete para criança; o capitão vê quem embarca.',
+      tela: 'celular',
+      rotuloTela: 'Veleiros Mar Azul',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Oi! Tem passeio de barco amanhã para 4 pessoas? Somos 2 adultos e 2 crianças.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Oi! ⛵ Tem sim! Amanhã o veleiro sai em dois horários: [[9h · ilhas e mergulho]] [[17h · pôr do sol]]',
+        },
+        {
+          de: 'cliente',
+          texto: 'O do pôr do sol! Tem colete para criança?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Tem, de todos os tamanhos ✅ Reservado: amanhã às 17h, 2 adultos e 2 crianças, com coletes infantis. Embarque no píer central, 20 minutos antes. [[Como chegar]] [[O que levar]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Reservas',
+        titulo: 'Embarques · amanhã',
+        resumo: 'Amanhã: 26 de 30 lugares',
+        itens: [
+          {
+            hora: '09:00',
+            texto: 'Ilhas e mergulho · 12',
+            detalhe: 'Píer central',
+          },
+          {
+            hora: '13:00',
+            texto: 'Praias desertas · 8',
+            detalhe: 'Com almoço',
+          },
+          {
+            hora: '17:00',
+            texto: 'Júlia e família · 4',
+            detalhe: '2 crianças · coletes',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmada',
+              },
+            ],
+          },
+          {
+            hora: '17:00',
+            texto: 'Grupo Souza · 6',
+            detalhe: 'Pôr do sol',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Capitão',
+        texto:
+          'Amanhã, 17h: Júlia embarca com a família no pôr do sol. São 2 crianças; separar coletes infantis.',
+        noPasso: 3,
+      },
+    },
   ],
 })
 
@@ -957,6 +1617,665 @@ export const vitrineDeNegociosConteudoEn = vitrineDeNegociosDataSchema.parse({
         noPasso: 3,
       },
     },
+    // FOTO (pousada-praia.webp): rede de crochê branca na varanda de madeira de uma pousada, de frente para o mar, com o sol baixo e uma ponta de mata à direita. Sem pessoas; quem escreve é um casal.
+    // Foto de Roberto Peña (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'pousada-praia',
+      foto: '/vitrine/pousada-praia.webp',
+      legenda: 'Crochet hammock on a wooden veranda facing the sea.',
+      icone: '🏖️',
+      nome: 'Beach inn',
+      resumo:
+        'The couple books a sea-view room on WhatsApp and already knows about check-in, breakfast and bringing their little dog; the front desk sees it all on the calendar.',
+      tela: 'celular',
+      rotuloTela: 'Calm Tide Inn',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Hi! Do you have a sea-view room over the holiday? We’re a couple.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Hi! 🌊 Over the holiday, Friday to Monday, we have rooms with a veranda facing the sea. Which one? [[Veranda with hammock]] [[Ground-floor veranda]]',
+        },
+        {
+          de: 'cliente',
+          texto:
+            'Veranda with hammock! What time is check-in? Is breakfast included? Can we bring our little dog?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Booked: veranda with hammock, Friday to Monday, couple and 1 pet ✅ Check-in from 2 pm, breakfast 7 to 10 am, and small pets are welcome. [[Directions]] [[Boat trips]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Calendar',
+        titulo: 'Holiday · Friday',
+        resumo: 'Holiday: 7 of 8 rooms',
+        itens: [
+          {
+            hora: '14:00',
+            texto: 'Ana and Diego · 2',
+            detalhe: 'Hammock veranda · pet',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Confirmed' }],
+          },
+          {
+            hora: '15:00',
+            texto: 'Matos family · 4',
+            detalhe: 'Ground floor · 3 nights',
+          },
+          {
+            hora: '16:30',
+            texto: 'Paula Reis · 1',
+            detalhe: 'Sea view · 2 nights',
+          },
+          {
+            hora: '18:00',
+            texto: 'Léo and Caio · 2',
+            detalhe: 'Veranda · 3 nights',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Front desk',
+        texto:
+          'Holiday: Ana and Diego arrive Friday, 2 pm, in the hammock room. Bringing a little dog.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (hotel-pequeno.webp): quarto de casal de um hotel pequeno, chão e paredes de madeira, toalhas dobradas na cama, roupões no armário e uma vidraça para um jardim tropical. Sem pessoas; quem escreve é a hóspede.
+    // Foto de Marc Wieland (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'hotel-pequeno',
+      foto: '/vitrine/hotel-pequeno.webp',
+      legenda:
+        'Double room with folded towels on the bed and a glass wall onto the garden.',
+      icone: '🛏️',
+      nome: 'Small hotel',
+      resumo:
+        'The guest books a double room on WhatsApp, asks about parking and says she’ll arrive late; the front desk sees the booking on the calendar, with her arrival time.',
+      tela: 'celular',
+      rotuloTela: 'Secret Garden Hotel',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Good afternoon! I’d like a double room for Thursday, 1 night. Do you have parking?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Good afternoon! 🌿 On Thursday we have the garden-view double room, R$ 420 with breakfast. Parking is free in the hotel garage. [[Book it]] [[See the room]]',
+        },
+        {
+          de: 'cliente',
+          texto:
+            'Please book it. But I’ll only get there around 11 pm, is that OK?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'No problem ✅ Booked: Thursday, garden double room, arriving at 11 pm. The front desk is open 24 hours and your garage spot will be kept for you.',
+        },
+      ],
+      suite: {
+        ferramenta: 'Calendar',
+        titulo: 'Bookings · Thursday',
+        resumo: 'Thursday: 11 of 12 rooms',
+        itens: [
+          {
+            hora: '14:00',
+            texto: 'Mr. Hélio · 1',
+            detalhe: 'Single · 2 nights',
+          },
+          {
+            hora: '15:30',
+            texto: 'Lima and Rosa · 2',
+            detalhe: 'Double · 3 nights',
+          },
+          {
+            hora: '19:00',
+            texto: 'Prado family · 3',
+            detalhe: 'Family · 1 night',
+          },
+          {
+            hora: '23:00',
+            texto: 'Renata Alves · 2',
+            detalhe: 'Garden · garage',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Late arrival' }],
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Front desk',
+        texto:
+          'Thursday: Renata arrives at 11 pm, garden double room. Keep her garage spot.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (surfe.webp): turma de surfe em silhueta na beira do mar ao entardecer, cada um com a prancha na mão. Sem rostos; quem escreve é o aluno.
+    // Foto de Nick Fewings (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'surfe',
+      foto: '/vitrine/surfe.webp',
+      legenda: 'Surf class in silhouette at the water’s edge, boards in hand.',
+      icone: '🏄',
+      nome: 'Surf school',
+      resumo:
+        'The student books a beginner lesson on WhatsApp and already knows about the board, the wetsuit and the tide; the instructor sees Saturday’s class on the calendar.',
+      tela: 'celular',
+      rotuloTela: 'Good Wave Surf School',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Hi! Do you have a beginner lesson Saturday morning? I’ve never been on a board.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Hi! 🏄 Yes, and Saturday’s tide is great for starting out. Board and wetsuit are included. Which class? [[7 am · beginners]] [[8:30 am · beginners]]',
+        },
+        {
+          de: 'cliente',
+          texto: '8:30! Do I need to bring anything? How much is it?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Booked: Saturday at 8:30 am, beginners class ✅ The lesson is $30, with 1.5 hours in the water. Just bring sunscreen and a towel. [[Directions]] [[4-lesson pack]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Calendar',
+        titulo: 'Lessons · Saturday',
+        resumo: 'Saturday: 14 students, 4 classes',
+        itens: [
+          {
+            hora: '07:00',
+            texto: 'Beginners · 5',
+            detalhe: 'Board and wetsuit',
+          },
+          {
+            hora: '08:30',
+            texto: 'Lucas Prado · 1',
+            detalhe: 'Beginner · 1st lesson',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmed',
+              },
+            ],
+          },
+          {
+            hora: '10:00',
+            texto: 'Bia Nunes · 1',
+            detalhe: 'Private',
+          },
+          {
+            hora: '16:00',
+            texto: 'Kids class · 4',
+            detalhe: 'Low tide',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Instructor',
+        texto:
+          'Saturday, 8:30 am: Lucas joins the beginners class. It’s his first lesson; set aside a big board.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (yoga.webp): turma de yoga alongando num estúdio claro, com parede colorida e tapetes rosa. Quem escreve é a aluna.
+    // Foto de Vitaly Gariev (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'yoga',
+      foto: '/vitrine/yoga.webp',
+      legenda: 'Yoga class stretching in a bright studio with pink mats.',
+      icone: '🧘',
+      nome: 'Yoga class',
+      resumo:
+        'The student books a trial class on WhatsApp, picks the group and asks about the mat; the teacher sees the class on the calendar.',
+      tela: 'celular',
+      rotuloTela: 'Roots Yoga Space',
+      conversa: [
+        {
+          de: 'cliente',
+          texto: 'Hi! Can I take a trial yoga class? I’m a total beginner.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Of course, the first class is free 🧘 For beginners I’d suggest: [[Tue 7 am · hatha]] [[Wed 7 pm · beginners]]',
+        },
+        {
+          de: 'cliente',
+          texto: 'Wednesday at 7 pm! Do I need to bring a mat?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Booked: Wednesday at 7 pm, beginners class ✅ We have mats to lend; wear comfortable clothes and arrive 10 minutes early. [[See the plans]] [[Directions]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Calendar',
+        titulo: 'Classes · Wednesday',
+        resumo: 'Wednesday: 5 classes, 52 students',
+        itens: [
+          {
+            hora: '07:00',
+            texto: 'Hatha · 12',
+            detalhe: 'With Ana',
+          },
+          {
+            hora: '12:15',
+            texto: 'Lunch yoga · 8',
+            detalhe: '45 minutes',
+          },
+          {
+            hora: '19:00',
+            texto: 'Helena Costa · 1',
+            detalhe: 'Trial class',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmed',
+              },
+            ],
+          },
+          {
+            hora: '20:15',
+            texto: 'Vinyasa · 14',
+            detalhe: 'With Rui',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Teacher',
+        texto:
+          'Wednesday, 7 pm: Helena comes for a trial in the beginners class. Set aside a mat.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (spa.webp): banheiras de hidromassagem ao ar livre, lado a lado, entre plantas. Sem pessoas; quem escreve é o cliente.
+    // Foto de Simon Hurry (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'spa',
+      foto: '/vitrine/spa.webp',
+      legenda: 'Outdoor hot tubs side by side among the plants.',
+      icone: '💆',
+      nome: 'Spa',
+      resumo:
+        'The client buys a couples spa day as a gift on WhatsApp and gets the gift card right away; today’s sales already show it.',
+      tela: 'celular',
+      rotuloTela: 'Clear Waters Spa',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Hi! Do you have anything for couples? It’s a birthday gift for my wife.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'What a lovely gift! 💆 For couples we have: [[Couples massage · $95]] [[Spa day · $170]]',
+        },
+        {
+          de: 'cliente',
+          texto: 'The spa day! Can I give it as a gift card? I’ll pay now.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Sure ✅ Payment received and gift card ready: couples spa day, with outdoor hot tub, 60-min massage and a light lunch. The card is right here in the chat and it’s valid for 6 months. [[See the card]] [[Pick a date]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Daily sales',
+        titulo: 'Sales · today',
+        resumo: 'Today: 9 sales · $810',
+        itens: [
+          {
+            hora: '10:12',
+            texto: 'Relaxing massage',
+            detalhe: 'Card · $48',
+          },
+          {
+            hora: '11:40',
+            texto: 'Facial',
+            detalhe: 'Card · $65',
+          },
+          {
+            hora: '14:05',
+            texto: 'Gift card · Diego',
+            detalhe: 'Spa day · $170',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Paid',
+              },
+            ],
+          },
+          {
+            hora: '15:30',
+            texto: 'Day pass · 2',
+            detalhe: 'Cash · $60',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Front desk',
+        texto:
+          'Gift card sold: couples spa day, $170 paid. The couple will pick the date.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (pilates.webp): aluna fazendo exercício no aparelho de pilates (reformer) num estúdio claro, sem o rosto. Quem escreve é a aluna.
+    // Foto de Roxana Popovici (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'pilates',
+      foto: '/vitrine/pilates.webp',
+      legenda: 'Student exercising on a Pilates machine in a bright studio.',
+      icone: '🤸',
+      nome: 'Pilates',
+      resumo:
+        'The student mentions her back pain, picks an evening class and books a trial on WhatsApp; the teacher already knows when she arrives.',
+      tela: 'celular',
+      rotuloTela: 'Balance Pilates Studio',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Good afternoon! Do you have evening Pilates? I have back pain.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Good afternoon! We do, and evening classes have at most 3 students, with the teacher adjusting every exercise. Which works best? [[Mon & Wed · 6 pm]] [[Tue & Thu · 7 pm]]',
+        },
+        {
+          de: 'cliente',
+          texto:
+            'Tuesday and Thursday at 7 pm. Can I try a class before signing up?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Sure ✅ Trial class booked: Tuesday at 7 pm. The teacher already knows about your back. Wear comfortable clothes and grip socks. [[See the plans]] [[Directions]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Calendar',
+        titulo: 'Machines · Tuesday',
+        resumo: 'Tuesday: 18 of 21 spots',
+        itens: [
+          {
+            hora: '07:00',
+            texto: 'Morning class · 3',
+            detalhe: 'Reformer · full',
+          },
+          {
+            hora: '12:00',
+            texto: 'Rita Alves · 1',
+            detalhe: 'Private',
+          },
+          {
+            hora: '18:00',
+            texto: 'Class A · 3',
+            detalhe: 'Cadillac · full',
+          },
+          {
+            hora: '19:00',
+            texto: 'Sônia Melo · 1',
+            detalhe: 'Trial · back',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmed',
+              },
+            ],
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Teacher',
+        texto:
+          'Tuesday, 7 pm: Sônia takes a trial class. She has back pain; start with gentle exercises.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (academia.webp): halteres laranja e pretos enfileirados na prateleira, só com os números do peso. Sem pessoas; quem escreve é o aluno.
+    // Foto de Jakub Żerdzicki (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'academia',
+      foto: '/vitrine/academia.webp',
+      legenda: 'Orange and black dumbbells lined up on the gym rack.',
+      icone: '🏋️',
+      nome: 'Gym',
+      resumo:
+        'The member asks about plans, picks the yearly one and leaves with sign-up and fitness check booked; the team gets the task for the day.',
+      tela: 'celular',
+      rotuloTela: 'Full Strength Gym',
+      conversa: [
+        {
+          de: 'cliente',
+          texto: 'Hi! How much is the gym? I work out after work.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Hi! 💪 We’re open until 11 pm. Our plans: [[Monthly · $35]] [[Yearly · $26 a month]]',
+        },
+        {
+          de: 'cliente',
+          texto: 'The yearly one. Is there a fitness check?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Yes, and it’s included ✅ Yearly plan signed up and fitness check booked for today at 7 pm with coach Caio. Bring workout clothes and a water bottle. [[See opening hours]] [[Build my workout]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Today’s tasks',
+        titulo: 'Tasks · today',
+        resumo: 'Today: 8 tasks, 5 done',
+        itens: [
+          {
+            hora: '07:00',
+            texto: 'Check treadmills',
+            detalhe: 'Maintenance',
+          },
+          {
+            hora: '12:00',
+            texto: 'Restock towels',
+            detalhe: 'Locker room',
+          },
+          {
+            hora: '18:00',
+            texto: 'Spin class',
+            detalhe: 'Room 2 · 20 spots',
+          },
+          {
+            hora: '19:00',
+            texto: 'Check-up · Rodrigo',
+            detalhe: 'Yearly · Caio',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Booked',
+              },
+            ],
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Coach',
+        texto:
+          'Today, 7 pm: fitness check for Rodrigo, new yearly member. He trains in the evening.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (pet-shop.webp): poodle branco sendo tosado na tesoura em cima da mesa de tosa. Quem escreve é a tutora.
+    // Foto de Buddy AN (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'pet-shop',
+      foto: '/vitrine/pet-shop.webp',
+      legenda:
+        'White poodle being trimmed with scissors on the grooming table.',
+      icone: '🐩',
+      nome: 'Pet grooming',
+      resumo:
+        'The owner books a bath and trim with home pickup on WhatsApp; the team sees the time and address on the calendar and sends a photo when he’s ready.',
+      tela: 'celular',
+      rotuloTela: 'Little Paws Pet Shop',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Hi! Do you have a bath and trim on Friday? It’s a small poodle.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Hi! 🐩 Yes! For a small poodle, bath and scissor trim is $28. Friday we have: [[9 am]] [[11 am]]',
+        },
+        {
+          de: 'cliente',
+          texto: '9 am! Do you pick up from home? I live downtown.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'We do ✅ Booked: Friday at 9 am, bath and trim with pickup and drop-off downtown, for $4 extra. We’ll send a photo when he’s ready! [[See the packages]] [[Change the time]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Calendar',
+        titulo: 'Grooming · Friday',
+        resumo: 'Friday: 11 pets, 3 pickups',
+        itens: [
+          {
+            hora: '09:00',
+            texto: 'Snowy · poodle',
+            detalhe: 'Trim · pickup',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmed',
+              },
+            ],
+          },
+          {
+            hora: '10:00',
+            texto: 'Thor · golden',
+            detalhe: 'Bath and conditioning',
+          },
+          {
+            hora: '11:00',
+            texto: 'Honey · shih tzu',
+            detalhe: 'Hygiene trim',
+          },
+          {
+            hora: '14:00',
+            texto: 'Bob · mixed breed',
+            detalhe: 'Bath · pickup',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Driver',
+        texto:
+          'Friday, 8:30 am: pick up Snowy downtown for the 9 am bath and trim.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (passeio-de-barco.webp): convés de um veleiro navegando ao pôr do sol, com a vela aberta. Sem pessoas; quem escreve é a cliente.
+    // Foto de Marc Wieland (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'passeio-de-barco',
+      foto: '/vitrine/passeio-de-barco.webp',
+      legenda: 'Deck of a sailboat cruising at sunset.',
+      icone: '⛵',
+      nome: 'Boat tours',
+      resumo:
+        'The family books the sunset sailboat tour on WhatsApp and asks about life jackets for kids; the captain sees who’s boarding.',
+      tela: 'celular',
+      rotuloTela: 'Blue Sea Sailing',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Hi! Is there a boat tour tomorrow for 4? We’re 2 adults and 2 kids.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Hi! ⛵ Yes! Tomorrow the sailboat leaves twice: [[9 am · islands and snorkeling]] [[5 pm · sunset]]',
+        },
+        {
+          de: 'cliente',
+          texto: 'The sunset one! Do you have life jackets for kids?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'We do, in every size ✅ Booked: tomorrow at 5 pm, 2 adults and 2 kids, with kids’ life jackets. Boarding at the main pier, 20 minutes early. [[Directions]] [[What to bring]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Bookings',
+        titulo: 'Boarding · tomorrow',
+        resumo: 'Tomorrow: 26 of 30 seats',
+        itens: [
+          {
+            hora: '09:00',
+            texto: 'Islands & snorkel · 12',
+            detalhe: 'Main pier',
+          },
+          {
+            hora: '13:00',
+            texto: 'Hidden beaches · 8',
+            detalhe: 'Lunch included',
+          },
+          {
+            hora: '17:00',
+            texto: 'Júlia and family · 4',
+            detalhe: '2 kids · life jackets',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmed',
+              },
+            ],
+          },
+          {
+            hora: '17:00',
+            texto: 'Souza group · 6',
+            detalhe: 'Sunset',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Captain',
+        texto:
+          'Tomorrow, 5 pm: Júlia boards the sunset tour with her family. 2 kids; set aside kids’ life jackets.',
+        noPasso: 3,
+      },
+    },
   ],
 })
 
@@ -1417,6 +2736,671 @@ export const vitrineDeNegociosConteudoEs = vitrineDeNegociosDataSchema.parse({
       aviso: {
         quem: 'Rafa',
         texto: 'Lucas agendó la 2.ª sesión del brazo: sábado, 10:00, 3 horas.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (pousada-praia.webp): rede de crochê branca na varanda de madeira de uma pousada, de frente para o mar, com o sol baixo e uma ponta de mata à direita. Sem pessoas; quem escreve é um casal.
+    // Foto de Roberto Peña (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'pousada-praia',
+      foto: '/vitrine/pousada-praia.webp',
+      legenda: 'Hamaca de crochet en la terraza de madera, frente al mar.',
+      icone: '🏖️',
+      nome: 'Posada en la playa',
+      resumo:
+        'La pareja reserva la habitación con vista al mar por WhatsApp y ya sabe del check-in, del desayuno y si puede llevar a su perrita; la recepción lo ve todo en la agenda.',
+      tela: 'celular',
+      rotuloTela: 'Posada Marea Mansa',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            '¡Hola! ¿Tienen habitación con vista al mar en el feriado? Somos una pareja.',
+        },
+        {
+          de: 'bot',
+          texto:
+            '¡Hola! 🌊 En el feriado, de viernes a lunes, tenemos habitaciones con terraza frente al mar. ¿Cuál prefieres? [[Terraza con hamaca]] [[Terraza en planta baja]]',
+        },
+        {
+          de: 'cliente',
+          texto:
+            '¡Terraza con hamaca! ¿A qué hora es el check-in? ¿Hay desayuno? ¿Podemos llevar a nuestra perrita?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Reservado: terraza con hamaca, de viernes a lunes, pareja y 1 mascota ✅ Check-in desde las 14 h, desayuno de 7 a 10 h y las mascotas pequeñas son bienvenidas. [[Cómo llegar]] [[Paseos en barco]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Agenda',
+        titulo: 'Feriado · viernes',
+        resumo: 'Feriado: 7 de 8 cuartos',
+        itens: [
+          {
+            hora: '14:00',
+            texto: 'Ana y Diego · 2',
+            detalhe: 'Terraza hamaca · mascota',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Confirmada' }],
+          },
+          {
+            hora: '15:00',
+            texto: 'Familia Matos · 4',
+            detalhe: 'Planta baja · 3 noches',
+          },
+          {
+            hora: '16:30',
+            texto: 'Paula Reis · 1',
+            detalhe: 'Vista al mar · 2 noches',
+          },
+          {
+            hora: '18:00',
+            texto: 'Léo y Caio · 2',
+            detalhe: 'Terraza · 3 noches',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Recepción',
+        texto:
+          'Feriado: Ana y Diego llegan el viernes a las 14 h, a la habitación con hamaca. Vienen con una perrita.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (hotel-pequeno.webp): quarto de casal de um hotel pequeno, chão e paredes de madeira, toalhas dobradas na cama, roupões no armário e uma vidraça para um jardim tropical. Sem pessoas; quem escreve é a hóspede.
+    // Foto de Marc Wieland (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'hotel-pequeno',
+      foto: '/vitrine/hotel-pequeno.webp',
+      legenda:
+        'Habitación doble con toallas dobladas en la cama y un ventanal al jardín.',
+      icone: '🛏️',
+      nome: 'Hotel pequeño',
+      resumo:
+        'La huésped reserva la habitación doble por WhatsApp, pregunta por el estacionamiento y avisa que llega tarde; la recepción ve la reserva en la agenda, con la hora de llegada.',
+      tela: 'celular',
+      rotuloTela: 'Hotel Jardín Secreto',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            '¡Buenas tardes! Quería una habitación doble para el jueves, 1 noche. ¿Tienen estacionamiento?',
+        },
+        {
+          de: 'bot',
+          texto:
+            '¡Buenas tardes! 🌿 El jueves tenemos la habitación doble con vista al jardín, R$ 420 con desayuno. El estacionamiento es gratis, en el garaje del hotel. [[Reservar]] [[Ver la habitación]]',
+        },
+        {
+          de: 'cliente',
+          texto: 'Resérvala. Pero llego como a las 23 h, ¿hay problema?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Ningún problema ✅ Reservado: jueves, habitación doble del jardín, llegada a las 23 h. La recepción abre las 24 horas y tu lugar en el garaje queda separado.',
+        },
+      ],
+      suite: {
+        ferramenta: 'Agenda',
+        titulo: 'Reservas · jueves',
+        resumo: 'Jueves: 11 de 12 cuartos',
+        itens: [
+          {
+            hora: '14:00',
+            texto: 'Sr. Hélio · 1',
+            detalhe: 'Individual · 2 noches',
+          },
+          {
+            hora: '15:30',
+            texto: 'Lima y Rosa · 2',
+            detalhe: 'Doble · 3 noches',
+          },
+          {
+            hora: '19:00',
+            texto: 'Familia Prado · 3',
+            detalhe: 'Familiar · 1 noche',
+          },
+          {
+            hora: '23:00',
+            texto: 'Renata Alves · 2',
+            detalhe: 'Jardín · garaje',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Llega tarde' }],
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Recepción',
+        texto:
+          'Jueves: Renata llega a las 23 h a la doble del jardín. Separar su lugar en el garaje.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (surfe.webp): turma de surfe em silhueta na beira do mar ao entardecer, cada um com a prancha na mão. Sem rostos; quem escreve é o aluno.
+    // Foto de Nick Fewings (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'surfe',
+      foto: '/vitrine/surfe.webp',
+      legenda:
+        'Grupo de surf en silueta a la orilla del mar, con las tablas en la mano.',
+      icone: '🏄',
+      nome: 'Clase de surf',
+      resumo:
+        'El alumno reserva la clase de principiante por WhatsApp y ya sabe de la tabla, el traje y la marea; el instructor ve el grupo del sábado en la agenda.',
+      tela: 'celular',
+      rotuloTela: 'Escuela de Surf Buena Ola',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            '¡Hola! ¿Hay clase para principiantes el sábado por la mañana? Nunca me subí a una tabla.',
+        },
+        {
+          de: 'bot',
+          texto:
+            '¡Hola! 🏄 Sí, y la marea del sábado está ideal para empezar. Tabla y traje de neopreno incluidos. ¿Qué grupo? [[7 h · principiantes]] [[8:30 h · principiantes]]',
+        },
+        {
+          de: 'cliente',
+          texto: '¡8:30! ¿Tengo que llevar algo? ¿Cuánto cuesta?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Reservado: sábado a las 8:30 h, grupo de principiantes ✅ La clase cuesta $30, con 1 h 30 en el agua. Trae solo protector solar y toalla. [[Cómo llegar]] [[Paquete de 4 clases]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Agenda',
+        titulo: 'Clases · sábado',
+        resumo: 'Sábado: 14 alumnos, 4 grupos',
+        itens: [
+          {
+            hora: '07:00',
+            texto: 'Principiantes · 5',
+            detalhe: 'Tabla y traje',
+          },
+          {
+            hora: '08:30',
+            texto: 'Lucas Prado · 1',
+            detalhe: 'Principiante · 1.ª clase',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmada',
+              },
+            ],
+          },
+          {
+            hora: '10:00',
+            texto: 'Bia Nunes · 1',
+            detalhe: 'Particular',
+          },
+          {
+            hora: '16:00',
+            texto: 'Grupo niños · 4',
+            detalhe: 'Marea baja',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Instructor',
+        texto:
+          'Sábado, 8:30 h: Lucas entra al grupo de principiantes. Es su primera clase; separar una tabla grande.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (yoga.webp): turma de yoga alongando num estúdio claro, com parede colorida e tapetes rosa. Quem escreve é a aluna.
+    // Foto de Vitaly Gariev (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'yoga',
+      foto: '/vitrine/yoga.webp',
+      legenda:
+        'Grupo de yoga estirando en un estudio luminoso, con esterillas rosas.',
+      icone: '🧘',
+      nome: 'Clase de yoga',
+      resumo:
+        'La alumna reserva la clase de prueba por WhatsApp, elige el grupo y pregunta por la esterilla; la profesora ve el grupo en la agenda.',
+      tela: 'celular',
+      rotuloTela: 'Espacio Yoga Raíz',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            '¡Hola! ¿Puedo hacer una clase de prueba de yoga? Soy muy principiante.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Claro, la primera clase es gratis 🧘 Para empezar te recomiendo: [[Martes 7 h · hatha]] [[Miércoles 19 h · principiantes]]',
+        },
+        {
+          de: 'cliente',
+          texto: '¡Miércoles a las 19 h! ¿Tengo que llevar esterilla?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Reservado: miércoles a las 19 h, grupo de principiantes ✅ Te prestamos la esterilla; ven con ropa cómoda y llega 10 minutos antes. [[Ver los planes]] [[Cómo llegar]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Agenda',
+        titulo: 'Grupos · miércoles',
+        resumo: 'Miércoles: 5 grupos, 52 alumnos',
+        itens: [
+          {
+            hora: '07:00',
+            texto: 'Hatha · 12',
+            detalhe: 'Prof. Ana',
+          },
+          {
+            hora: '12:15',
+            texto: 'Yoga al mediodía · 8',
+            detalhe: '45 minutos',
+          },
+          {
+            hora: '19:00',
+            texto: 'Helena Costa · 1',
+            detalhe: 'Clase de prueba',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmada',
+              },
+            ],
+          },
+          {
+            hora: '20:15',
+            texto: 'Vinyasa · 14',
+            detalhe: 'Prof. Rui',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Profesora',
+        texto:
+          'Miércoles, 19 h: Helena viene a la clase de prueba con principiantes. Separar una esterilla.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (spa.webp): banheiras de hidromassagem ao ar livre, lado a lado, entre plantas. Sem pessoas; quem escreve é o cliente.
+    // Foto de Simon Hurry (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'spa',
+      foto: '/vitrine/spa.webp',
+      legenda:
+        'Bañeras de hidromasaje al aire libre, una al lado de la otra, entre plantas.',
+      icone: '💆',
+      nome: 'Spa',
+      resumo:
+        'El cliente compra un día de spa para pareja como regalo por WhatsApp y recibe la tarjeta regalo al instante; la caja del día ya muestra la venta.',
+      tela: 'celular',
+      rotuloTela: 'Spa Aguas Claras',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            '¡Hola! ¿Tienen algo para parejas? Es un regalo de cumpleaños para mi esposa.',
+        },
+        {
+          de: 'bot',
+          texto:
+            '¡Qué buen regalo! 💆 Para parejas tenemos: [[Masaje en pareja · $95]] [[Día de spa · $170]]',
+        },
+        {
+          de: 'cliente',
+          texto:
+            '¡El día de spa! ¿Se puede regalar como tarjeta regalo? Pago ahora.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Claro ✅ Pago recibido y tarjeta regalo lista: día de spa para pareja, con hidromasaje al aire libre, masaje de 60 min y almuerzo ligero. La tarjeta está aquí en el chat y vale 6 meses. [[Ver la tarjeta]] [[Elegir la fecha]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Caja del día',
+        titulo: 'Ventas · hoy',
+        resumo: 'Hoy: 9 ventas · $810',
+        itens: [
+          {
+            hora: '10:12',
+            texto: 'Masaje relajante',
+            detalhe: 'Tarjeta · $48',
+          },
+          {
+            hora: '11:40',
+            texto: 'Limpieza facial',
+            detalhe: 'Tarjeta · $65',
+          },
+          {
+            hora: '14:05',
+            texto: 'Tarjeta regalo · Diego',
+            detalhe: 'Día de spa · $170',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Pagada',
+              },
+            ],
+          },
+          {
+            hora: '15:30',
+            texto: 'Day use · 2',
+            detalhe: 'Efectivo · $60',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Recepción',
+        texto:
+          'Tarjeta regalo vendida: día de spa para pareja, $170 pagados. La pareja elegirá la fecha.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (pilates.webp): aluna fazendo exercício no aparelho de pilates (reformer) num estúdio claro, sem o rosto. Quem escreve é a aluna.
+    // Foto de Roxana Popovici (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'pilates',
+      foto: '/vitrine/pilates.webp',
+      legenda:
+        'Alumna haciendo ejercicio en una máquina de pilates, en un estudio luminoso.',
+      icone: '🤸',
+      nome: 'Pilates',
+      resumo:
+        'La alumna cuenta su dolor de espalda, elige un grupo de la noche y reserva la clase de prueba por WhatsApp; la profesora ya lo sabe cuando llega.',
+      tela: 'celular',
+      rotuloTela: 'Estudio Pilates Equilibrio',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            '¡Buenas tardes! ¿Hay pilates por la noche? Tengo dolor de espalda.',
+        },
+        {
+          de: 'bot',
+          texto:
+            '¡Buenas tardes! Sí, y los grupos de la noche tienen como máximo 3 alumnos, con la profesora ajustando cada ejercicio. ¿Cuál te va mejor? [[Lun y mié · 18 h]] [[Mar y jue · 19 h]]',
+        },
+        {
+          de: 'cliente',
+          texto:
+            'Martes y jueves a las 19 h. ¿Puedo probar una clase antes de inscribirme?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Claro ✅ Clase de prueba reservada: martes a las 19 h. La profesora ya sabe lo de tu espalda. Ven con ropa cómoda y calcetines antideslizantes. [[Ver los planes]] [[Cómo llegar]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Agenda',
+        titulo: 'Máquinas · martes',
+        resumo: 'Martes: 18 de 21 plazas',
+        itens: [
+          {
+            hora: '07:00',
+            texto: 'Grupo mañana · 3',
+            detalhe: 'Reformer · lleno',
+          },
+          {
+            hora: '12:00',
+            texto: 'Rita Alves · 1',
+            detalhe: 'Particular',
+          },
+          {
+            hora: '18:00',
+            texto: 'Grupo A · 3',
+            detalhe: 'Cadillac · lleno',
+          },
+          {
+            hora: '19:00',
+            texto: 'Sônia Melo · 1',
+            detalhe: 'Prueba · espalda',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmada',
+              },
+            ],
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Profesora',
+        texto:
+          'Martes, 19 h: Sônia hace la clase de prueba. Tiene dolor de espalda; empezar con ejercicios suaves.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (academia.webp): halteres laranja e pretos enfileirados na prateleira, só com os números do peso. Sem pessoas; quem escreve é o aluno.
+    // Foto de Jakub Żerdzicki (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'academia',
+      foto: '/vitrine/academia.webp',
+      legenda:
+        'Mancuernas naranjas y negras en fila en el estante del gimnasio.',
+      icone: '🏋️',
+      nome: 'Gimnasio',
+      resumo:
+        'El socio pregunta por los planes, elige el anual y sale con la inscripción y la evaluación reservadas; el equipo recibe la tarea del día.',
+      tela: 'celular',
+      rotuloTela: 'Gimnasio Fuerza Total',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            '¡Hola! ¿Cuánto cuesta el gimnasio? Entreno después del trabajo.',
+        },
+        {
+          de: 'bot',
+          texto:
+            '¡Hola! 💪 Abrimos hasta las 23 h. Los planes: [[Mensual · $35]] [[Anual · $26 al mes]]',
+        },
+        {
+          de: 'cliente',
+          texto: 'El anual. ¿Hay evaluación física?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Sí, y está incluida ✅ Plan anual contratado y evaluación reservada para hoy a las 19 h con el profesor Caio. Trae ropa de deporte y una botella de agua. [[Ver los horarios]] [[Armar mi rutina]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Tareas del día',
+        titulo: 'Tareas · hoy',
+        resumo: 'Hoy: 8 tareas, 5 hechas',
+        itens: [
+          {
+            hora: '07:00',
+            texto: 'Revisar cintas',
+            detalhe: 'Mantenimiento',
+          },
+          {
+            hora: '12:00',
+            texto: 'Reponer toallas',
+            detalhe: 'Vestuario',
+          },
+          {
+            hora: '18:00',
+            texto: 'Clase de spinning',
+            detalhe: 'Sala 2 · 20 plazas',
+          },
+          {
+            hora: '19:00',
+            texto: 'Evaluación · Rodrigo',
+            detalhe: 'Anual · Caio',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Reservada',
+              },
+            ],
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Profesor',
+        texto:
+          'Hoy, 19 h: evaluación física de Rodrigo, socio nuevo del plan anual. Entrena por la noche.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (pet-shop.webp): poodle branco sendo tosado na tesoura em cima da mesa de tosa. Quem escreve é a tutora.
+    // Foto de Buddy AN (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'pet-shop',
+      foto: '/vitrine/pet-shop.webp',
+      legenda:
+        'Caniche blanco recibiendo un corte con tijera sobre la mesa de peluquería.',
+      icone: '🐩',
+      nome: 'Peluquería canina',
+      resumo:
+        'La dueña reserva baño y corte con recogida a domicilio por WhatsApp; el equipo ve la hora y la dirección en la agenda y manda una foto cuando está listo.',
+      tela: 'celular',
+      rotuloTela: 'Pet Shop Patitas',
+      conversa: [
+        {
+          de: 'cliente',
+          texto: '¡Hola! ¿Hay baño y corte el viernes? Es un caniche pequeño.',
+        },
+        {
+          de: 'bot',
+          texto:
+            '¡Hola! 🐩 ¡Sí! Para caniche pequeño, baño y corte con tijera cuesta $28. El viernes hay: [[9 h]] [[11 h]]',
+        },
+        {
+          de: 'cliente',
+          texto: '¡9 h! ¿Lo recogen en casa? Vivo en el centro.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Sí, lo recogemos ✅ Reservado: viernes a las 9 h, baño y corte con recogida y entrega en el centro, por $4 más. ¡Te mandamos una foto cuando esté listo! [[Ver los paquetes]] [[Cambiar la hora]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Agenda',
+        titulo: 'Baño y corte · viernes',
+        resumo: 'Viernes: 11 mascotas, 3 recogidas',
+        itens: [
+          {
+            hora: '09:00',
+            texto: 'Copito · caniche',
+            detalhe: 'Corte · recogida',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmado',
+              },
+            ],
+          },
+          {
+            hora: '10:00',
+            texto: 'Thor · golden',
+            detalhe: 'Baño e hidratación',
+          },
+          {
+            hora: '11:00',
+            texto: 'Miel · shih tzu',
+            detalhe: 'Corte higiénico',
+          },
+          {
+            hora: '14:00',
+            texto: 'Bob · mestizo',
+            detalhe: 'Baño · recogida',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Conductor',
+        texto:
+          'Viernes, 8:30 h: recoger a Copito en el centro para el baño y corte de las 9 h.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (passeio-de-barco.webp): convés de um veleiro navegando ao pôr do sol, com a vela aberta. Sem pessoas; quem escreve é a cliente.
+    // Foto de Marc Wieland (Unsplash, licença gratuita da Unsplash).
+    {
+      id: 'passeio-de-barco',
+      foto: '/vitrine/passeio-de-barco.webp',
+      legenda: 'Cubierta de un velero navegando al atardecer.',
+      icone: '⛵',
+      nome: 'Paseos en barco',
+      resumo:
+        'La familia reserva el paseo en velero al atardecer por WhatsApp y pregunta por chalecos para niños; el capitán ve quién embarca.',
+      tela: 'celular',
+      rotuloTela: 'Veleros Mar Azul',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            '¡Hola! ¿Hay paseo en barco mañana para 4? Somos 2 adultos y 2 niños.',
+        },
+        {
+          de: 'bot',
+          texto:
+            '¡Hola! ⛵ ¡Sí! Mañana el velero sale dos veces: [[9 h · islas y snorkel]] [[17 h · atardecer]]',
+        },
+        {
+          de: 'cliente',
+          texto: '¡El del atardecer! ¿Tienen chalecos para niños?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Sí, de todas las tallas ✅ Reservado: mañana a las 17 h, 2 adultos y 2 niños, con chalecos infantiles. Embarque en el muelle central, 20 minutos antes. [[Cómo llegar]] [[Qué llevar]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Reservas',
+        titulo: 'Embarques · mañana',
+        resumo: 'Mañana: 26 de 30 plazas',
+        itens: [
+          {
+            hora: '09:00',
+            texto: 'Islas y snorkel · 12',
+            detalhe: 'Muelle central',
+          },
+          {
+            hora: '13:00',
+            texto: 'Playas vírgenes · 8',
+            detalhe: 'Con almuerzo',
+          },
+          {
+            hora: '17:00',
+            texto: 'Júlia y familia · 4',
+            detalhe: '2 niños · chalecos',
+            noPasso: 3,
+            estados: [
+              {
+                noPasso: 3,
+                rotulo: 'Confirmada',
+              },
+            ],
+          },
+          {
+            hora: '17:00',
+            texto: 'Grupo Souza · 6',
+            detalhe: 'Atardecer',
+          },
+        ],
+      },
+      aviso: {
+        quem: 'Capitán',
+        texto:
+          'Mañana, 17 h: Júlia embarca con su familia al atardecer. Son 2 niños; separar chalecos infantiles.',
         noPasso: 3,
       },
     },

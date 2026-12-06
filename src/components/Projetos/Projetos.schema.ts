@@ -6,15 +6,19 @@ export const projetosDataSchema = z.object({
   selo: z.string(),
   titulo: z.string(),
   descricao: z.string(),
-  /** Os três painéis da tela dividida. */
+  /** Os painéis da tela dividida (3 ou 4 produtos). */
   itens: z
     .array(
       z.object({
         id: z.string(),
         /** Mundo visual do painel: a água da T.I.Sunami, arte de fundo ou a cor da marca do produto. */
-        tema: z.enum(['onda', 'arte', 'laranja']),
+        tema: z.enum(['onda', 'arte', 'laranja', 'borai']),
         tipo: z.string(),
         nome: z.string(),
+        /** Nome em partes coloridas, como a marca do produto (ex.: "Bor" azul + "aí" dourado). */
+        nomeMarca: z
+          .array(z.object({ texto: z.string(), tom: z.enum(['mare', 'sol']) }))
+          .optional(),
         frase: z.string(),
         descricao: z.string(),
         etiquetas: z.array(z.string()).default([]),
@@ -36,14 +40,15 @@ export const projetosDataSchema = z.object({
           )
           .max(4)
           .optional(),
-        /** Leque de celulares no alto do painel: telas do app e, no do meio, o vídeo. */
+        /** Leque de celulares no alto do painel: 4 telas e o vídeo no do meio, ou 5 telas. */
         leque: z
           .object({
-            telas: z.array(z.string()).length(4),
-            video: z.object({ src: z.string(), capa: z.string() }),
+            telas: z.array(z.string()).min(4).max(5),
+            video: z.object({ src: z.string(), capa: z.string() }).optional(),
           })
           .optional(),
       }),
     )
-    .length(3),
+    .min(3)
+    .max(4),
 })
