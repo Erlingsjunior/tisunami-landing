@@ -5,8 +5,12 @@ import { ChatAoVivo } from './ChatAoVivo'
 const meta = {
   title: 'Componentes/ChatAoVivo',
   component: ChatAoVivo,
-  // Sem o motor do BotAí no ar, a janela mostra só a moldura.
-  args: { ...especialistaConteudo.teste, endereco: 'about:blank' },
+  // Sem o motor do BotAí no ar: a janela mostra a frase gentil, nunca o erro cru.
+  args: {
+    ...especialistaConteudo.teste,
+    endereco: 'about:blank',
+    situacao: 'dormindo',
+  },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof ChatAoVivo>
 

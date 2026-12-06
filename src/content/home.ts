@@ -287,21 +287,28 @@ export const homeConteudo = homeTemplateDataSchema.parse({
         tema: 'borai',
         tipo: 'Produto próprio · Rede social de viagens',
         nome: 'Boraí',
-        nomeMarca: [
-          { texto: 'Bor', tom: 'mare' },
-          { texto: 'aí', tom: 'sol' },
-        ],
+        logo: '/borai/marca/borai-logo.svg',
         frase: 'Seu concierge pessoal de viagem, no bolso.',
         descricao:
           'A rede social de viagens só para celular, com um concierge que conversa com você e reserva nos lugares que usam o BotAí. Faz trio com a Tagged e a Blimey.',
         etiquetas: ['App mobile', 'Concierge com IA', 'Em lançamento'],
         link: { rotulo: 'Conhecer o Boraí', href: 'https://appborai.com' },
+        // Foto: Holger Woizick (Unsplash, licença livre), a mesma da landing do Boraí.
+        imagem: {
+          src: '/borai/fundo-jantar-ao-por-do-sol.webp',
+          alt: 'Mesa para dois à beira-mar ao pôr do sol',
+        },
+        reservas: [
+          'Yoga na praia · amanhã 7h · reservado',
+          'Mesa para 2 · hoje 20h · reservada',
+        ],
+        // Telas reais do app, com fotos dos lugares; a do meio é a do passeio de barco.
         leque: {
           telas: [
-            '/borai/pt-1-surfe.webp',
-            '/borai/pt-3-restaurante.webp',
-            '/borai/pt-2-pousada.webp',
-            '/borai/pt-4-barbearia.webp',
+            '/borai/foto-1-inicio.webp',
+            '/borai/foto-2-explorar.webp',
+            '/borai/foto-3-lugar.webp',
+            '/borai/foto-4-concierge.webp',
             '/borai/pt-5-ioga.webp',
           ],
         },

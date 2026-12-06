@@ -105,7 +105,11 @@ export function BotaiTemplate(dados: BotaiTemplateProps) {
           </ProdutoSecao>
           <SetoresDoEspecialista {...dados.especialista.setores} />
           <ProdutoSecao {...dados.especialista.beneficios} />
-          <ChatAoVivo {...dados.especialista.teste} endereco={chat.endereco} />
+          <ChatAoVivo
+            {...dados.especialista.teste}
+            endereco={chat.endereco}
+            situacao={chat.situacao}
+          />
           <ParceiroAcronsoft {...dados.especialista.acronsoft} />
           <ProdutoPerguntas {...dados.especialista.perguntas} />
           <ChamadaFinal {...dados.especialista.chamada} />

@@ -15,10 +15,10 @@ export const projetosDataSchema = z.object({
         tema: z.enum(['onda', 'arte', 'laranja', 'borai']),
         tipo: z.string(),
         nome: z.string(),
-        /** Nome em partes coloridas, como a marca do produto (ex.: "Bor" azul + "aí" dourado). */
-        nomeMarca: z
-          .array(z.object({ texto: z.string(), tom: z.enum(['mare', 'sol']) }))
-          .optional(),
+        /** Logo do produto no lugar do nome escrito (o nome vira o texto alternativo). */
+        logo: z.string().optional(),
+        /** Até 2 avisos de reserva que flutuam sobre a foto (ex.: "Yoga na praia · amanhã 7h · reservado"). */
+        reservas: z.array(z.string()).max(2).optional(),
         frase: z.string(),
         descricao: z.string(),
         etiquetas: z.array(z.string()).default([]),

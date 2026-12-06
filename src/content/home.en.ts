@@ -277,12 +277,21 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
           'A mobile-only travel social network with a concierge that chats with you and books at places that use BotAí. It forms a trio with Tagged and Blimey.',
         etiquetas: ['Mobile app', 'AI concierge', 'Launching'],
         link: { rotulo: 'Discover Boraí', href: 'https://appborai.com' },
+        imagem: {
+          ...borai.imagem,
+          alt: 'A table for two by the sea at sunset',
+        },
+        reservas: [
+          'Beach yoga · tomorrow 7am · booked',
+          'Table for 2 · tonight 8pm · booked',
+        ],
+        // As telas com fotos só existem em português; as do concierge vêm no idioma da página.
         leque: {
           telas: [
+            '/borai/foto-1-inicio.webp',
+            '/borai/foto-2-explorar.webp',
+            '/borai/foto-3-lugar.webp',
             '/borai/en-1-surfe.webp',
-            '/borai/en-3-restaurante.webp',
-            '/borai/en-2-pousada.webp',
-            '/borai/en-4-barbearia.webp',
             '/borai/en-5-ioga.webp',
           ],
         },

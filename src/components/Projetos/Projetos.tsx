@@ -132,6 +132,21 @@ export function Projetos({
                   </div>
                 ) : null}
 
+                {item.reservas ? (
+                  <ul className={s.reservas} aria-hidden="true">
+                    {item.reservas.map((reserva, ordem) => (
+                      <li
+                        key={reserva}
+                        className={s.reserva}
+                        style={{ '--ordem': ordem } as CSSProperties}
+                      >
+                        <span className={s.reservaSinal} />
+                        {reserva}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
                 <div className={s.penumbra} aria-hidden="true" />
 
                 <p className={s.topo}>
@@ -145,16 +160,11 @@ export function Projetos({
 
                 <div className={s.conteudo}>
                   <h3 className={s.nome({ tema: item.tema })}>
-                    {item.nomeMarca
-                      ? item.nomeMarca.map((parte) => (
-                          <span
-                            key={parte.texto}
-                            className={s.nomeParte({ tom: parte.tom })}
-                          >
-                            {parte.texto}
-                          </span>
-                        ))
-                      : item.nome}
+                    {item.logo ? (
+                      <img className={s.logo} src={item.logo} alt={item.nome} />
+                    ) : (
+                      item.nome
+                    )}
                   </h3>
                   <div className={s.detalhes}>
                     <div className={s.detalhesMiolo}>

@@ -14,6 +14,10 @@ export const chatAoVivoDataSchema = z.object({
     tema: z.enum(['claro', 'escuro', 'vidro']).default('vidro'),
     /** Nome da janela para leitores de tela. */
     titulo: z.string(),
+    /** Enquanto confere se o motor responde. */
+    abrindo: z.string(),
+    /** Motor fora do ar ou com erro: frase gentil no lugar do erro cru. */
+    dormindo: z.object({ titulo: z.string(), texto: z.string() }),
   }),
   aviso: z.string(),
   acao: z.object({

@@ -22,7 +22,7 @@ export const projetosStyles = {
           onda: 'bg-abismo text-espuma',
           arte: 'bg-profundo text-espuma',
           laranja: 'bg-[#f4501c] text-abismo',
-          // Boraí: o claro areia do app, com o Azul Maré de acento.
+          // Boraí: foto quente de viagem no alto e o areia do app embaixo, com o Azul Maré e o dourado de acento.
           // Texto mais longo: no celular o painel ganha altura para o leque não cobrir o nome.
           borai: 'bg-[#EFEDE6] text-[#16191C] max-lg:min-h-[max(74dvh,44rem)]',
         },
@@ -50,8 +50,9 @@ export const projetosStyles = {
         arte: 'bg-[linear-gradient(0deg,rgb(2_8_18/0.95)_0%,rgb(2_8_18/0.55)_42%,rgb(2_8_18/0.1)_100%)]',
         laranja:
           'bg-[radial-gradient(80%_55%_at_80%_0%,rgb(255_236_220/0.38),transparent_70%),linear-gradient(0deg,rgb(214_58_12/0.9)_0%,transparent_52%)]',
+        // A foto do pôr do sol fica no alto (atrás dos celulares) e se desfaz no areia, onde mora o texto.
         borai:
-          'bg-[radial-gradient(70%_50%_at_75%_5%,rgb(10_110_140/0.18),transparent_70%),linear-gradient(0deg,rgb(239_237_230)_0%,rgb(239_237_230/0.85)_40%,transparent_62%)]',
+          'bg-[linear-gradient(0deg,rgb(239_237_230)_0%,rgb(239_237_230)_44%,rgb(239_237_230/0.82)_56%,rgb(239_237_230/0.25)_72%,transparent_86%)]',
       },
     },
   }),
@@ -122,7 +123,8 @@ export const projetosStyles = {
           onda: 'text-espuma/75',
           arte: 'text-espuma/80',
           laranja: 'text-abismo/80',
-          borai: 'text-[#4F555B]',
+          borai:
+            'rounded-full bg-[#EFEDE6]/90 px-3 py-1 font-semibold text-[#3B4147] max-sm:rounded-xl max-sm:tracking-[0.1em]',
         },
       },
     },
@@ -142,16 +144,15 @@ export const projetosStyles = {
       },
     },
   ),
-  // Marca em duas cores: "Bor" no Azul Maré e "aí" no dourado com contorno fino
-  // (o dourado puro some no fundo areia: 1,9:1; com o contorno, 3,5:1).
-  nomeParte: cva('', {
-    variants: {
-      tom: {
-        mare: 'text-[#0A6E8C]',
-        sol: 'bg-[linear-gradient(180deg,#F6BC52,#E9A23B_55%,#D18A16)] bg-clip-text text-transparent [-webkit-text-stroke:1.5px_#AE6F0C]',
-      },
-    },
-  }),
+  // Logo do produto (ex.: Boraí v2: "Bor" no Azul Maré e "aí" no dourado em degradê).
+  logo: 'block h-[0.9em] w-auto max-w-full drop-shadow-[0_2px_10px_rgb(239_237_230/0.9)]',
+  // Avisos de reserva sobre a foto: cartãozinho claro, com o sinal no dourado.
+  reservas:
+    'pointer-events-none absolute right-5 top-[calc(4.5rem+38cqw)] sm:top-[calc(5rem+36cqw)] flex list-none flex-col items-end gap-2 p-0 sm:right-10 lg:right-6 lg:top-[19%] xl:right-8 lg:opacity-0 lg:transition-opacity lg:duration-700 lg:group-data-[aberto=true]:opacity-100 lg:group-data-[aberto=true]:delay-300',
+  reserva:
+    'flex items-center gap-2 rounded-2xl bg-white/95 px-3.5 py-2 text-[0.8125rem] font-semibold text-[#16191C] shadow-[0_14px_30px_-12px_rgb(8_86_110/0.55)] backdrop-blur sm:text-sm max-sm:[&:nth-child(2)]:hidden sm:[&:nth-child(2)]:mr-6',
+  reservaSinal:
+    'size-2.5 shrink-0 rounded-full bg-[#E9A23B] shadow-[0_0_0_3px_rgb(233_162_59/0.25)]',
   // No desktop, o resto só aparece no painel aberto. Largura fixa: o texto não requebra enquanto o painel muda.
   detalhes:
     'grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-rows-[0fr] lg:opacity-0 lg:group-data-[aberto=true]:grid-rows-[1fr] lg:group-data-[aberto=true]:opacity-100',
@@ -164,7 +165,7 @@ export const projetosStyles = {
         onda: 'text-neblina',
         arte: 'text-neblina',
         laranja: 'text-abismo/85',
-        borai: 'text-[#4F555B]',
+        borai: 'font-normal text-[#3B4147]',
       },
     },
   }),
@@ -177,7 +178,7 @@ export const projetosStyles = {
           onda: 'border-espuma/25 text-espuma/90',
           arte: 'border-espuma/25 text-espuma/90',
           laranja: 'border-abismo/40 text-abismo',
-          borai: 'border-[#0A6E8C]/35 text-[#08566E]',
+          borai: 'border-[#0A6E8C]/45 bg-white/60 font-semibold text-[#08566E]',
         },
       },
     },

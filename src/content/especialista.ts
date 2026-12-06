@@ -1037,6 +1037,12 @@ export const especialistaConteudo = especialistaDataSchema.parse({
       bot: 'especialista-m365',
       tema: 'vidro',
       titulo: 'Chat com o Especialista em Microsoft 365 e Copilot',
+      abrindo: 'Abrindo a conversa…',
+      dormindo: {
+        titulo: 'O Especialista está acordando',
+        texto:
+          'Volte em alguns minutos: a conversa abre aqui sozinha. Enquanto isso, a Acronsoft pode falar com você.',
+      },
     },
     aviso:
       'Versão de teste. Não escreva dados pessoais, senhas ou informações sigilosas da empresa na conversa.',
@@ -2047,6 +2053,12 @@ export const especialistaConteudoEn = especialistaDataSchema.parse({
     chat: {
       ...pt.teste.chat,
       titulo: 'Chat with the Microsoft 365 and Copilot Specialist',
+      abrindo: 'Opening the chat…',
+      dormindo: {
+        titulo: 'The Specialist is waking up',
+        texto:
+          'Come back in a few minutes: the chat opens here on its own. Meanwhile, Acronsoft can talk to you.',
+      },
     },
     aviso:
       'Test version. Do not type personal data, passwords or confidential company information.',
@@ -3059,6 +3071,12 @@ export const especialistaConteudoEs = especialistaDataSchema.parse({
     chat: {
       ...pt.teste.chat,
       titulo: 'Chat con el Especialista en Microsoft 365 y Copilot',
+      abrindo: 'Abriendo la conversación…',
+      dormindo: {
+        titulo: 'El Especialista se está despertando',
+        texto:
+          'Vuelve en unos minutos: la conversación se abre aquí sola. Mientras tanto, Acronsoft puede hablar contigo.',
+      },
     },
     aviso:
       'Versión de prueba. No escribas datos personales, contraseñas ni información confidencial de la empresa.',

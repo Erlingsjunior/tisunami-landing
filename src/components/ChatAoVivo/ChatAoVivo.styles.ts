@@ -13,5 +13,14 @@ export const chatAoVivoStyles = {
   moldura:
     'h-[min(44rem,78dvh)] w-full overflow-hidden rounded-[1.75rem] border border-espuma/15 bg-profundo/70 backdrop-blur-sm',
   frame: 'block size-full border-0 bg-transparent',
+  // Motor dormindo: nada de erro cru; frase gentil no meio da moldura.
+  dormindo:
+    'flex size-full flex-col items-center justify-center gap-4 p-8 text-center',
+  dormindoIcone: 'size-10 text-onda motion-safe:animate-pulse',
+  dormindoTitulo:
+    'font-display text-2xl font-extrabold text-espuma [font-stretch:108%] text-balance',
+  dormindoTexto: 'max-w-sm text-base leading-relaxed text-neblina',
+  abrindo:
+    'grid size-full place-items-center text-sm text-neblina motion-safe:animate-pulse',
   aviso: 'text-xs leading-relaxed text-neblina sm:text-sm',
 }

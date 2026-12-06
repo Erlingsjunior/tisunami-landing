@@ -15,7 +15,7 @@ export const produtoPlanosStyles = {
   grade:
     'max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-4 max-md:overflow-x-auto max-md:px-[9vw] max-md:pb-2 max-md:[scrollbar-width:none] md:grid md:grid-cols-2 md:gap-6 lg:grid-cols-3 md:max-lg:[&>*:last-child:nth-child(odd)]:col-span-2',
   plano: cva(
-    'cartao-vivo group/plano flex flex-col gap-6 rounded-[1.75rem] border p-7 max-md:w-[82vw] max-md:shrink-0 max-md:snap-center',
+    'cartao-vivo group/plano flex flex-col gap-6 rounded-[1.75rem] border p-7 lg:p-9 max-md:w-[82vw] max-md:shrink-0 max-md:snap-center',
     {
       variants: {
         destaque: {
@@ -26,15 +26,16 @@ export const produtoPlanosStyles = {
     },
   ),
   nome: 'font-display text-2xl font-extrabold uppercase text-espuma [font-stretch:110%]',
-  preco: 'font-display text-5xl font-black text-espuma [font-stretch:108%]',
-  periodo: 'text-sm text-neblina',
+  preco:
+    'font-display text-5xl font-black text-espuma [font-stretch:108%] lg:text-[clamp(3rem,4.2vw,4.25rem)]',
+  periodo: 'text-sm text-neblina lg:text-base',
   itens:
-    'flex flex-1 list-none flex-col gap-3 p-0 text-sm leading-relaxed text-neblina',
+    'flex flex-1 list-none flex-col gap-3.5 p-0 text-[0.9375rem] leading-relaxed text-neblina lg:text-base',
   item: "relative pl-6 before:absolute before:left-0 before:top-[0.55em] before:size-2 before:rounded-full before:bg-onda before:content-['']",
   // O destaque do plano (a memória de clientes): selo na cor da onda.
   realce:
-    'self-start rounded-full border border-onda/40 bg-onda/10 px-3 py-1 text-xs font-semibold text-onda',
-  rodape: 'text-xs leading-relaxed text-neblina/80',
+    'self-start rounded-full border border-onda/40 bg-onda/10 px-4 py-1.5 text-sm font-semibold text-onda',
+  rodape: 'text-sm leading-relaxed text-neblina/85',
   // Altura fixa: o cartão não pula quando o botão aparece.
   acao: 'relative h-14',
   // A dica no lugar do botão (some quando ele aparece).

@@ -275,12 +275,21 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
           'La red social de viajes solo para celular, con un conserje que conversa contigo y reserva en los lugares que usan BotAí. Forma un trío con Tagged y Blimey.',
         etiquetas: ['App móvil', 'Conserje con IA', 'En lanzamiento'],
         link: { rotulo: 'Conocer Boraí', href: 'https://appborai.com' },
+        imagem: {
+          ...borai.imagem,
+          alt: 'Mesa para dos frente al mar al atardecer',
+        },
+        reservas: [
+          'Yoga en la playa · mañana 7 h · reservado',
+          'Mesa para 2 · hoy 20 h · reservada',
+        ],
+        // As telas com fotos só existem em português; as do concierge vêm no idioma da página.
         leque: {
           telas: [
+            '/borai/foto-1-inicio.webp',
+            '/borai/foto-2-explorar.webp',
+            '/borai/foto-3-lugar.webp',
             '/borai/es-1-surfe.webp',
-            '/borai/es-3-restaurante.webp',
-            '/borai/es-2-pousada.webp',
-            '/borai/es-4-barbearia.webp',
             '/borai/es-5-ioga.webp',
           ],
         },
