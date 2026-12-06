@@ -6,18 +6,55 @@ import { vitrineDeNegociosDataSchema } from '@/components/VitrineDeNegocios/Vitr
  * curta; `noPasso` diz depois de qual fala (0 = a primeira) a coisa aparece na
  * Suíte ou o aviso chega à equipe. [[Assim]] vira botão de resposta rápida.
  * Nomes de pessoas e negócios são de exemplo.
+ *
+ * REGRA DAS FOTOS: a conversa, a janela da Suíte, o aviso e a legenda de cada
+ * cena precisam bater com a foto (quantas pessoas, homem ou mulher, idade,
+ * lugar, o que estão fazendo). Cada cena tem um comentário "FOTO:" dizendo o
+ * que a imagem mostra. Quem trocar a foto troca também o texto, nas 3 línguas.
  */
 export const vitrineDeNegociosConteudo = vitrineDeNegociosDataSchema.parse({
   id: 'vitrine',
-  selo: 'Chatbot + Suíte, juntos',
-  titulo: 'Seu negócio atendendo sozinho',
+  selo: 'Dave + Suíte de aplicativos',
+  titulo: 'O Dave cria o assistente do seu negócio, seja qual for',
   descricao:
-    'O assistente conversa com o cliente, marca, anota o pedido e tira dúvidas. Ao mesmo tempo, a Suíte se atualiza na hora e a equipe recebe o aviso. Escolha um negócio e veja acontecer.',
+    'Você conta como funciona o seu negócio; o Dave monta um assistente que atende no WhatsApp, marca, anota pedidos e tira dúvidas. Ele trabalha junto com a Suíte: tudo cai na agenda e nos pedidos na hora, e a equipe é avisada.',
+  beneficios: [
+    {
+      icone: 'relogio',
+      titulo: 'Atende 24 horas',
+      texto: 'Responde na hora, de madrugada ou no meio do expediente lotado.',
+    },
+    {
+      icone: 'agenda',
+      titulo: 'Marca e remarca',
+      texto:
+        'Vê os horários livres de verdade e confirma só quando a agenda confirmou.',
+    },
+    {
+      icone: 'pedido',
+      titulo: 'Pedidos e reservas',
+      texto:
+        'Mostra o cardápio e o catálogo com preço certo e manda o pedido para quem prepara.',
+    },
+    {
+      icone: 'sino',
+      titulo: 'Equipe avisada',
+      texto:
+        'Cada novidade chega para a pessoa certa, sem ninguém precisar ficar no celular.',
+    },
+  ],
+  chamada: {
+    titulo: 'Veja isso funcionando no seu negócio, hoje.',
+    texto:
+      'Conte para o Dave como é o seu dia a dia. Em minutos o seu assistente está pronto para testar, grátis.',
+    botao: 'Criar meu assistente',
+    href: '#criar',
+  },
   rotulos: {
     negocios: 'Tipos de negócio',
-    conversa: 'O cliente conversa',
-    suite: 'A Suíte se atualiza',
-    equipe: 'A equipe é avisada',
+    conversa: 'O cliente pede',
+    suite: 'A Suíte registra',
+    equipe: 'A equipe recebe',
     assistente: 'Assistente',
     online: 'online agora',
     digitando: 'O assistente está digitando',
@@ -28,208 +65,327 @@ export const vitrineDeNegociosConteudo = vitrineDeNegociosDataSchema.parse({
     proximo: 'Próximo negócio',
     rodape:
       'O assistente enxerga a agenda, o catálogo, o estoque e os pedidos da Suíte. Ele só diz "confirmado" depois que a Suíte confirmou, e o que é conta simples roda sem gastar IA.',
+    destaque: 'Destaque',
+    irPara: 'Ver',
+    deslize: 'Deslize para ver outros negócios',
+    semAviso: 'Equipe online, atendendo os outros clientes.',
+    sincronizado: 'Sincronizado agora',
   },
   cenas: [
+    // FOTO (mesa.jpg): três amigas comemorando, brindando com drinks e um
+    // copo de uísque numa mesa de jantar à luz de velas, roupas de festa.
     {
       id: 'restaurante',
+      foto: '/vitrine/mesa.jpg',
+      legenda:
+        'Três amigas brindando à mesa de um restaurante, à luz de velas.',
+      destaque: true,
       icone: '🍽️',
-      nome: 'Restaurante',
+      nome: 'Mesa do restaurante',
       resumo:
-        'Uma telinha em cada mesa: o cliente vê o cardápio, tira dúvidas e faz o pedido, que vai direto para a cozinha e para o garçom.',
+        'Uma telinha em cada mesa: a turma pede mais uma rodada e a sobremesa sem esperar o garçom, e o pedido vai direto para o bar e a cozinha.',
       tela: 'mesa',
       rotuloTela: 'Mesa 7',
       conversa: [
-        { de: 'cliente', texto: 'Oi! O que vocês têm sem glúten?' },
         {
-          de: 'bot',
-          texto:
-            'Boa noite! 🌿 Sem glúten temos: [[Risoto de cogumelos]] [[Peixe grelhado]]',
+          de: 'cliente',
+          texto: 'Oi! Estamos comemorando 🎉 Manda mais uma rodada igual?',
         },
-        { de: 'cliente', texto: 'Um risoto e uma limonada, por favor' },
         {
           de: 'bot',
           texto:
-            'Pedido enviado para a cozinha ✅ Risoto + limonada: R$ 74. A limonada já está chegando!',
+            'Parabéns! 🥂 Saindo mais 2 drinks da casa e 1 uísque: R$ 96. Querem uma sobremesa para dividir? [[Petit gâteau]] [[Ver sobremesas]]',
         },
-        { de: 'cliente', texto: 'O risoto leva queijo?' },
+        { de: 'cliente', texto: 'Petit gâteau, com 3 colheres 😋' },
         {
           de: 'bot',
           texto:
-            'Leva parmesão. Quer sem? Ainda dá tempo: [[Sem queijo]] [[Pode manter]]',
+            'Anotado ✅ A rodada já está indo e o petit gâteau sai em 12 minutos, com 3 colheres. Boa comemoração!',
         },
       ],
       suite: {
         ferramenta: 'Pedidos',
         titulo: 'Salão',
+        resumo: 'Hoje: 42 pedidos · 9 mesas ocupadas',
         itens: [
           {
             hora: '20:00',
-            texto: 'Reserva · 4 pessoas',
-            detalhe: 'Mesa 12 · aniversário',
+            texto: 'Mesa 12 · reserva de 4',
+            detalhe: 'Aniversário',
           },
           {
-            texto: 'Mesa 3 · 2 massas, 1 suco',
+            texto: 'Mesa 7 · 2 drinks + 1 uísque',
+            detalhe: 'Mais uma rodada',
+            noPasso: 1,
+            estados: [{ noPasso: 1, rotulo: 'No bar' }],
+          },
+          {
+            texto: 'Mesa 7 · petit gâteau',
+            detalhe: 'Para dividir · 3 colheres',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Na cozinha' }],
+          },
+          {
+            texto: 'Mesa 4 · 2 sobremesas',
             detalhe: 'Garçom Léo',
             estados: [{ noPasso: 0, rotulo: 'Servido' }],
-          },
-          {
-            texto: 'Mesa 7 · risoto + limonada',
-            detalhe: 'Sem glúten',
-            noPasso: 3,
-            estados: [
-              { noPasso: 3, rotulo: 'Na cozinha' },
-              { noPasso: 5, rotulo: 'Limonada a caminho' },
-            ],
           },
         ],
       },
       aviso: {
         quem: 'Garçom Léo',
-        texto: 'Mesa 7: levar a limonada. Risoto na cozinha.',
+        texto:
+          'Mesa 7 está comemorando: levar a rodada e o petit gâteau com 3 colheres.',
         noPasso: 3,
       },
     },
+    // FOTO (reserva.jpg): clientes de cabelos brancos (uma senhora e
+    // senhores) almoçando na varanda envidraçada de um bistrô movimentado.
+    {
+      id: 'reserva',
+      icone: '🥂',
+      nome: 'Reserva de mesa',
+      resumo:
+        'A cliente reserva pelo WhatsApp, já vê o cardápio e o salão fica sabendo quem chega, quando e o que está comemorando.',
+      foto: '/vitrine/reserva.jpg',
+      legenda:
+        'Clientes de cabelos brancos almoçando na varanda envidraçada de um bistrô.',
+      tela: 'celular',
+      rotuloTela: 'Cantina da Praça',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Boa tarde! Queria reservar uma mesa para 4 pessoas no almoço de domingo.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Boa tarde! 😊 Domingo no almoço temos mesa no salão ou na varanda envidraçada. Qual prefere? [[Salão]] [[Varanda]]',
+        },
+        {
+          de: 'cliente',
+          texto:
+            'Na varanda, às 12h30, por favor. É o aniversário do meu marido.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Reservado: domingo, 12:30, 4 pessoas na varanda ✅ Já avisei a equipe do aniversário. Quer ver o cardápio? [[Entradas]] [[Pratos]] [[Sobremesas]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Reservas',
+        titulo: 'Domingo',
+        resumo: 'Domingo: 18 reservas · 64 lugares',
+        itens: [
+          { hora: '12:00', texto: 'Família Souza · 6', detalhe: 'Salão' },
+          {
+            hora: '12:30',
+            texto: 'Dona Teresa · 4',
+            detalhe: 'Varanda · aniversário',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Confirmada' }],
+          },
+          { hora: '13:30', texto: 'Pedro Lins · 2', detalhe: 'Salão' },
+          { hora: '14:00', texto: 'Grupo Lima · 8', detalhe: 'Varanda' },
+        ],
+      },
+      aviso: {
+        quem: 'Salão',
+        texto:
+          'Domingo 12:30: Dona Teresa, 4 pessoas na varanda. Aniversário do marido.',
+        noPasso: 3,
+      },
+    },
+    // FOTO (consultorio.jpg): médico (homem, jaleco escrito "Kim, M.D.") com
+    // uma prancheta, conversando com um casal de idosos: a senhora de rosa e o
+    // senhor de camisa estampada, abraçado a ela. Quem escreve é o senhor.
     {
       id: 'consultorio',
+      foto: '/vitrine/consultorio.jpg',
+      legenda:
+        'Médico de jaleco conversando com um casal de idosos no consultório.',
       icone: '🩺',
       nome: 'Consultório',
       resumo:
-        'O paciente marca pelo WhatsApp, a recepção vê na agenda da médica e ninguém precisa atender o telefone.',
+        'O paciente marca pelo WhatsApp, até a consulta do casal junto; a recepção vê na agenda do médico e ninguém precisa atender o telefone.',
       tela: 'celular',
       rotuloTela: 'Clínica Bem-Estar',
       conversa: [
         {
           de: 'cliente',
-          texto: 'Oi, queria marcar consulta com a Dra. Helena',
+          texto:
+            'Boa tarde. Aqui é o Antônio Prado. Gostaria de marcar o retorno com o Dr. Kim, para mim e para a minha esposa.',
         },
         {
           de: 'bot',
           texto:
-            'Claro! A Dra. Helena tem horário na terça: [[9:00]] [[10:30]] [[outro dia]]',
+            'Boa tarde, Sr. Antônio! 😊 O Dr. Kim pode atender os dois juntos na quinta: [[9:00]] [[14:30]] [[outro dia]]',
         },
-        { de: 'cliente', texto: '10:30 está ótimo' },
+        {
+          de: 'cliente',
+          texto: 'Às 14h30 está ótimo. Precisamos levar os exames?',
+        },
         {
           de: 'bot',
           texto:
-            'Marcado: terça, 10:30, com a Dra. Helena ✅ Traga a carteirinha do convênio. Lembro você na véspera!',
+            'Marcado: quinta, 14:30, o senhor e a Dona Lúcia com o Dr. Kim ✅ Tragam os exames e a carteirinha do convênio. Lembro o senhor na véspera.',
         },
       ],
       suite: {
         ferramenta: 'Agenda',
-        titulo: 'Dra. Helena · terça',
+        titulo: 'Dr. Kim · quinta',
+        resumo: 'Quinta: 11 consultas · 2 horários livres',
         itens: [
           { hora: '09:00', texto: 'Marcos Lima', detalhe: 'Retorno' },
           {
-            hora: '10:30',
-            texto: 'Ana Prado',
-            detalhe: 'Consulta · convênio',
+            hora: '14:30',
+            texto: 'Antônio e Lúcia Prado',
+            detalhe: 'Retorno do casal · convênio',
             noPasso: 3,
           },
-          { hora: '14:00', texto: 'Paulo Reis', detalhe: 'Primeira consulta' },
+          { hora: '16:00', texto: 'Paulo Reis', detalhe: 'Primeira consulta' },
+          { hora: '17:00', texto: 'Rita Alves', detalhe: 'Retorno' },
         ],
       },
       aviso: {
         quem: 'Recepção',
-        texto: 'Nova consulta na terça às 10:30, marcada pelo assistente.',
+        texto:
+          'Retorno do casal Prado com o Dr. Kim na quinta, 14:30. Vão trazer os exames.',
         noPasso: 3,
       },
     },
+    // FOTO (pizzaria.jpg): turma de amigas jovens mordendo fatias de pizza de
+    // pepperoni com muito queijo, num salão escuro de bar/pizzaria.
     {
       id: 'pizzaria',
+      foto: '/vitrine/pizzaria.jpg',
+      legenda: 'Amigas comendo fatias de pizza de pepperoni com muito queijo.',
       icone: '🍕',
       nome: 'Pizzaria',
       resumo:
-        'Pedido completo pelo WhatsApp, com preço certo do cardápio, direto na tela da cozinha.',
+        'A turma pede mais uma sem levantar da mesa, com o preço certo do cardápio, direto na tela da cozinha.',
       tela: 'celular',
       rotuloTela: 'Pizzaria Forno a Lenha',
       conversa: [
         {
           de: 'cliente',
-          texto: 'Quero uma grande, meia calabresa e meia marguerita',
+          texto:
+            'Oi! Estamos na mesa 4 e a de pepperoni já acabou 😅 Manda mais uma?',
         },
         {
           de: 'bot',
           texto:
-            'Anotado! 🍕 Grande meio a meio: R$ 62. [[Entrega]] [[Retirada]]',
+            'Sai mais uma! 🍕 Qual tamanho? [[Média · R$ 48]] [[Grande · R$ 62]]',
         },
-        { de: 'cliente', texto: 'Entrega, rua das Flores, 120' },
+        { de: 'cliente', texto: 'Grande, com queijo extra, por favor!' },
         {
           de: 'bot',
           texto:
-            'Pedido nº 418 na cozinha ✅ Chega em uns 40 minutos. Aviso você quando sair para entrega!',
+            'Pedido nº 418 na cozinha ✅ Grande de pepperoni com queijo extra: R$ 70. Chega na mesa 4 em uns 20 minutos!',
         },
       ],
       suite: {
         ferramenta: 'Pedidos',
         titulo: 'Cozinha',
+        resumo: 'Hoje: 37 pedidos · forno a 400 °C',
         itens: [
           {
-            texto: 'Nº 417 · 2 médias',
-            detalhe: 'Retirada',
-            estados: [{ noPasso: 0, rotulo: 'Pronto' }],
+            texto: 'Nº 416 · calabresa média',
+            detalhe: 'Mesa 2',
+            estados: [{ noPasso: 0, rotulo: 'Servido' }],
           },
           {
-            texto: 'Nº 418 · grande meio a meio',
-            detalhe: 'Entrega · rua das Flores, 120',
+            texto: 'Nº 417 · 2 médias',
+            detalhe: 'Entrega',
+            estados: [{ noPasso: 0, rotulo: 'Saiu para entrega' }],
+          },
+          {
+            texto: 'Nº 418 · grande pepperoni',
+            detalhe: 'Mesa 4 · queijo extra',
             noPasso: 3,
             estados: [{ noPasso: 3, rotulo: 'No forno' }],
+          },
+          {
+            texto: 'Nº 415 · 3 grandes',
+            detalhe: 'Retirada',
+            estados: [{ noPasso: 0, rotulo: 'Pronto' }],
           },
         ],
       },
       aviso: {
         quem: 'Cozinha',
-        texto: 'Pedido nº 418 entrou: grande meio calabresa, meio marguerita.',
+        texto: 'Nº 418: grande de pepperoni com queijo extra para a mesa 4.',
         noPasso: 3,
       },
     },
+    // FOTO (barbearia.jpg): barbeiro jovem (máscara preta, luvas, braços
+    // tatuados, avental) secando o cabelo de um cliente jovem de barba, que
+    // está sorrindo.
     {
       id: 'barbearia',
+      foto: '/vitrine/barbearia.jpg',
+      legenda:
+        'Barbeiro finalizando o cabelo de um cliente de barba, que sorri.',
       icone: '💈',
       nome: 'Barbearia',
       resumo:
-        'O cliente remarca sozinho, escolhendo entre os horários livres, e ainda pede para separar um produto para comprar na hora.',
+        'O cliente marca corte e barba sozinho, nos horários livres, e ainda pede para separar um produto para levar.',
       tela: 'celular',
       rotuloTela: 'Barbearia do Beto',
       conversa: [
-        { de: 'cliente', texto: 'Tenho corte amanhã às 15h, dá para mudar?' },
         {
-          de: 'bot',
-          texto:
-            'Sim! Você tem Corte com o Beto amanhã às 15:00. Tenho livre: [[16:00]] [[17:30]] [[outro dia]]',
+          de: 'cliente',
+          texto: 'Fala! Tem horário amanhã para corte e barba?',
         },
-        { de: 'cliente', texto: '16h. E separa uma pomada para mim?' },
         {
           de: 'bot',
           texto:
-            'Remarcado para amanhã às 16:00 ✅ Separei 1 pomada modeladora (R$ 35) para você pagar aqui.',
+            'Tem sim! 💈 Corte + barba com o Beto leva 1 hora, R$ 70. Amanhã tenho: [[14:00]] [[16:00]] [[18:30]]',
+        },
+        { de: 'cliente', texto: '16h. Separa um óleo de barba para mim?' },
+        {
+          de: 'bot',
+          texto:
+            'Marcado: amanhã, 16:00, corte + barba com o Beto ✅ Separei 1 óleo para barba (R$ 39) para você levar.',
         },
       ],
       suite: {
         ferramenta: 'Agenda',
         titulo: 'Beto · amanhã',
+        resumo: 'Amanhã: 14 horários · 3 livres',
         itens: [
-          { hora: '14:00', texto: 'Rafael Costa', detalhe: 'Corte + barba' },
+          { hora: '14:00', texto: 'Rafael Costa', detalhe: 'Corte' },
           {
             hora: '16:00',
             texto: 'Carlos Dias',
-            detalhe: 'Corte · antes 15:00',
+            detalhe: 'Corte + barba · 1h',
             noPasso: 3,
           },
           {
-            texto: '1 pomada modeladora separada',
-            detalhe: 'Para Carlos · estoque: 2',
+            texto: '1 óleo para barba separado',
+            detalhe: 'Para Carlos · estoque: 4',
             noPasso: 3,
           },
+          { hora: '15:00', texto: 'Diego Alves', detalhe: 'Barba' },
+          { hora: '17:00', texto: 'Thiago Reis', detalhe: 'Corte infantil' },
         ],
       },
       aviso: {
         quem: 'Beto',
-        texto: 'Carlos passou o corte das 15:00 para as 16:00.',
+        texto:
+          'Carlos marcou corte + barba amanhã às 16:00 e pediu um óleo para barba.',
         noPasso: 3,
       },
     },
+    // FOTO (unhas.jpg): close da mão de uma cliente com alongamento em gel,
+    // tom nude e formato amendoado, sendo feito pela manicure; cabine de luz UV.
     {
       id: 'unhas',
+      foto: '/vitrine/unhas.jpg',
+      legenda:
+        'Manicure fazendo alongamento em gel, nude e amendoado, nas unhas de uma cliente.',
       icone: '💅',
       nome: 'Salão de unhas',
       resumo:
@@ -239,7 +395,8 @@ export const vitrineDeNegociosConteudo = vitrineDeNegociosDataSchema.parse({
       conversa: [
         {
           de: 'cliente',
-          texto: 'Vocês fazem alongamento em gel? Quanto fica?',
+          texto:
+            'Vocês fazem alongamento em gel? Queria nude, formato amendoado.',
         },
         {
           de: 'bot',
@@ -250,94 +407,138 @@ export const vitrineDeNegociosConteudo = vitrineDeNegociosDataSchema.parse({
         {
           de: 'bot',
           texto:
-            'Fechado: sábado às 13:00 com a Júlia ✅ Venha sem esmalte, tá?',
+            'Fechado: sábado às 13:00 com a Júlia ✅ Nude amendoado anotado. Venha sem esmalte, tá?',
         },
       ],
       suite: {
         ferramenta: 'Agenda',
         titulo: 'Júlia · sábado',
+        resumo: 'Sábado: 9 atendimentos · 1 livre',
         itens: [
           { hora: '09:00', texto: 'Bia Santos', detalhe: 'Pé e mão' },
           {
             hora: '13:00',
             texto: 'Larissa Melo',
-            detalhe: 'Alongamento em gel · 2h',
+            detalhe: 'Gel nude amendoado · 2h',
             noPasso: 3,
           },
+          {
+            hora: '16:00',
+            texto: 'Camila Rocha',
+            detalhe: 'Esmaltação em gel',
+          },
+          { hora: '11:00', texto: 'Paula Dias', detalhe: 'Manicure' },
         ],
       },
       aviso: {
         quem: 'Júlia',
-        texto: 'Novo alongamento em gel no sábado às 13:00.',
+        texto: 'Novo alongamento em gel no sábado às 13:00: nude, amendoado.',
         noPasso: 3,
       },
     },
+    // FOTO (tatuador.jpg): tatuador (homem, boné preto, barba, luvas)
+    // tatuando a parte de cima do braço de um rapaz de regata e óculos; o
+    // desenho ainda está no decalque roxo; ring light ao fundo.
     {
       id: 'tatuador',
+      foto: '/vitrine/tatuador.jpg',
+      legenda:
+        'Tatuador de boné tatuando o braço de um cliente de regata e óculos.',
       icone: '🖋️',
       nome: 'Estúdio de tatuagem',
       resumo:
-        'Orçamento com referência, valor de entrada e sessão marcada, sem o tatuador largar a máquina.',
+        'O cliente marca a próxima sessão sozinho, já sabendo o tempo e o sinal, sem o tatuador largar a máquina.',
       tela: 'celular',
       rotuloTela: 'Rafa Tattoo',
       conversa: [
-        {
-          de: 'cliente',
-          texto: 'Queria orçar uma fineline no pulso, uns 5 cm',
-        },
+        { de: 'cliente', texto: 'E aí! Bora marcar a 2ª sessão do braço?' },
         {
           de: 'bot',
           texto:
-            'Fineline de até 5 cm sai a partir de R$ 350. Tem uma referência para me mandar?',
+            'Bora! 🖋️ Pelo projeto, a 2ª sessão do braço leva umas 3 horas. O Rafa tem: [[sexta 14:00]] [[sábado 10:00]]',
         },
-        { de: 'cliente', texto: '📎 referencia.jpg' },
+        { de: 'cliente', texto: 'Sábado 10h. Preciso pagar sinal de novo?' },
         {
           de: 'bot',
           texto:
-            'Linda! Fica em uma sessão de 1h30. Um sinal de R$ 100 garante o horário: [[sexta 15:00]] [[segunda 10:00]]',
+            'Não precisa, o sinal da 1ª sessão já cobre ✅ Marcado: sábado, 10:00, 2ª sessão do braço. Venha de regata e bem alimentado!',
         },
       ],
       suite: {
-        ferramenta: 'Orçamentos',
-        titulo: 'Rafa',
+        ferramenta: 'Agenda',
+        titulo: 'Rafa · sábado',
+        resumo: 'Esta semana: 6 sessões · 3 orçamentos',
         itens: [
           {
-            texto: 'Rosa no ombro',
-            detalhe: 'Sessão marcada · quinta',
-            estados: [{ noPasso: 0, rotulo: 'Sinal pago' }],
+            hora: '10:00',
+            texto: 'Lucas Mendes',
+            detalhe: 'Braço · 2ª sessão · 3h',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Sinal já pago' }],
           },
+          { hora: '14:00', texto: 'Bruna Alves', detalhe: 'Rosa no ombro' },
           {
-            texto: 'Fineline no pulso · 5 cm',
-            detalhe: 'Com referência · R$ 350',
-            noPasso: 2,
-            estados: [
-              { noPasso: 2, rotulo: 'Referência recebida' },
-              { noPasso: 3, rotulo: 'Esperando sinal' },
-            ],
+            hora: '17:00',
+            texto: 'Orçamento: fineline no pulso',
+            detalhe: 'Esperando referência',
           },
+          { hora: '19:00', texto: 'Nina Costa', detalhe: 'Retoque' },
         ],
       },
       aviso: {
         quem: 'Rafa',
-        texto: 'Novo orçamento com referência: fineline no pulso.',
+        texto: 'Lucas marcou a 2ª sessão do braço: sábado, 10:00, 3 horas.',
         noPasso: 3,
       },
     },
   ],
 })
 
-/** English version (ready for /en/botai). */
+/** English version (ready for /en/botai). Same photos: see the FOTO notes above. */
 export const vitrineDeNegociosConteudoEn = vitrineDeNegociosDataSchema.parse({
   id: 'vitrine',
-  selo: 'Chatbot + Suite, together',
-  titulo: 'Your business, serving on its own',
+  selo: 'Dave + the app Suite',
+  titulo: 'Dave builds the assistant for your business, whatever it is',
   descricao:
-    'The assistant talks to the customer, books, takes the order and answers questions. Meanwhile the Suite updates on the spot and the team gets the alert. Pick a business and watch it happen.',
+    'Tell Dave how your business works; he builds an assistant that answers on WhatsApp, books, takes orders and answers questions. It works with the Suite: everything lands on the calendar and the orders right away, and the team gets the alert.',
+  beneficios: [
+    {
+      icone: 'relogio',
+      titulo: 'Open 24 hours',
+      texto:
+        'Answers right away, late at night or in the middle of a packed day.',
+    },
+    {
+      icone: 'agenda',
+      titulo: 'Books and reschedules',
+      texto:
+        'Sees the real free slots and confirms only after the calendar has confirmed.',
+    },
+    {
+      icone: 'pedido',
+      titulo: 'Orders and bookings',
+      texto:
+        'Shows the menu and catalog with the right prices and sends the order to whoever makes it.',
+    },
+    {
+      icone: 'sino',
+      titulo: 'Team in the loop',
+      texto:
+        'Every update reaches the right person, with nobody glued to the phone.',
+    },
+  ],
+  chamada: {
+    titulo: 'See this working in your business, today.',
+    texto:
+      'Tell Dave about your day to day. In minutes your assistant is ready to try, for free.',
+    botao: 'Build my assistant',
+    href: '#criar',
+  },
   rotulos: {
     negocios: 'Kinds of business',
-    conversa: 'The customer chats',
-    suite: 'The Suite updates',
-    equipe: 'The team is alerted',
+    conversa: 'The customer asks',
+    suite: 'The Suite records',
+    equipe: 'The team gets it',
     assistente: 'Assistant',
     online: 'online now',
     digitando: 'The assistant is typing',
@@ -348,313 +549,461 @@ export const vitrineDeNegociosConteudoEn = vitrineDeNegociosDataSchema.parse({
     proximo: 'Next business',
     rodape:
       'The assistant sees the Suite’s calendar, catalog, stock and orders. It only says "confirmed" after the Suite has confirmed, and simple math runs without spending AI.',
+    destaque: 'Highlight',
+    irPara: 'Show',
+    deslize: 'Swipe to see other businesses',
+    semAviso: 'Team online, serving other customers.',
+    sincronizado: 'Synced just now',
   },
   cenas: [
     {
       id: 'restaurante',
+      foto: '/vitrine/mesa.jpg',
+      legenda: 'Three friends toasting at a candlelit restaurant table.',
+      destaque: true,
       icone: '🍽️',
-      nome: 'Restaurant',
+      nome: 'Restaurant table',
       resumo:
-        'A small screen on every table: guests browse the menu, ask questions and order, straight to the kitchen and the waiter.',
+        'A small screen on every table: the group orders another round and dessert without waiting for the waiter, straight to the bar and the kitchen.',
       tela: 'mesa',
       rotuloTela: 'Table 7',
       conversa: [
-        { de: 'cliente', texto: 'Hi! What do you have that’s gluten free?' },
         {
-          de: 'bot',
-          texto:
-            'Good evening! 🌿 Gluten free we have: [[Mushroom risotto]] [[Grilled fish]]',
+          de: 'cliente',
+          texto: 'Hi! We’re celebrating 🎉 Can we get the same round again?',
         },
-        { de: 'cliente', texto: 'One risotto and a lemonade, please' },
         {
           de: 'bot',
           texto:
-            'Order sent to the kitchen ✅ Risotto + lemonade: $18. Your lemonade is on its way!',
+            'Congrats! 🥂 2 house cocktails and 1 whisky coming up: $26. A dessert to share? [[Lava cake]] [[See desserts]]',
         },
-        { de: 'cliente', texto: 'Does the risotto have cheese?' },
+        { de: 'cliente', texto: 'Lava cake, with 3 spoons 😋' },
         {
           de: 'bot',
           texto:
-            'It has parmesan. Want it without? There’s still time: [[No cheese]] [[Keep it]]',
+            'Got it ✅ Your round is on its way and the lava cake comes out in 12 minutes, with 3 spoons. Enjoy the party!',
         },
       ],
       suite: {
         ferramenta: 'Orders',
         titulo: 'Dining room',
+        resumo: 'Today: 42 orders · 9 tables seated',
         itens: [
           {
-            hora: '8:00 pm',
-            texto: 'Booking · 4 people',
-            detalhe: 'Table 12 · birthday',
+            hora: '8:00 PM',
+            texto: 'Table 12 · booking for 4',
+            detalhe: 'Birthday',
           },
           {
-            texto: 'Table 3 · 2 pastas, 1 juice',
+            texto: 'Table 7 · 2 cocktails + 1 whisky',
+            detalhe: 'Another round',
+            noPasso: 1,
+            estados: [{ noPasso: 1, rotulo: 'At the bar' }],
+          },
+          {
+            texto: 'Table 7 · lava cake',
+            detalhe: 'To share · 3 spoons',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'In the kitchen' }],
+          },
+          {
+            texto: 'Table 4 · 2 desserts',
             detalhe: 'Waiter Leo',
             estados: [{ noPasso: 0, rotulo: 'Served' }],
-          },
-          {
-            texto: 'Table 7 · risotto + lemonade',
-            detalhe: 'Gluten free',
-            noPasso: 3,
-            estados: [
-              { noPasso: 3, rotulo: 'In the kitchen' },
-              { noPasso: 5, rotulo: 'Lemonade on its way' },
-            ],
           },
         ],
       },
       aviso: {
         quem: 'Waiter Leo',
-        texto: 'Table 7: take the lemonade. Risotto in the kitchen.',
+        texto:
+          'Table 7 is celebrating: bring the round and the lava cake with 3 spoons.',
+        noPasso: 3,
+      },
+    },
+    {
+      id: 'reserva',
+      icone: '🥂',
+      nome: 'Table booking',
+      resumo:
+        'The guest books on WhatsApp, sees the menu right away, and the floor team knows who is coming, when, and what they are celebrating.',
+      foto: '/vitrine/reserva.jpg',
+      legenda:
+        'Grey-haired guests having lunch on the glassed-in terrace of a bistro.',
+      tela: 'celular',
+      rotuloTela: 'Cantina da Praça',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            'Good afternoon! I’d like to book a table for 4 for Sunday lunch.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Good afternoon! 😊 For Sunday lunch we have tables in the dining room or on the glassed-in terrace. Which do you prefer? [[Dining room]] [[Terrace]]',
+        },
+        {
+          de: 'cliente',
+          texto: 'The terrace, at 12:30, please. It’s my husband’s birthday.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Booked: Sunday, 12:30 PM, 4 people on the terrace ✅ I’ve told the team about the birthday. Want to see the menu? [[Starters]] [[Mains]] [[Desserts]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Bookings',
+        titulo: 'Sunday',
+        resumo: 'Sunday: 18 bookings · 64 seats',
+        itens: [
+          {
+            hora: '12:00 PM',
+            texto: 'Souza family · 6',
+            detalhe: 'Dining room',
+          },
+          {
+            hora: '12:30 PM',
+            texto: 'Mrs. Teresa · 4',
+            detalhe: 'Terrace · birthday',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Confirmed' }],
+          },
+          { hora: '1:30 PM', texto: 'Pedro Lins · 2', detalhe: 'Dining room' },
+          { hora: '2:00 PM', texto: 'Lima group · 8', detalhe: 'Terrace' },
+        ],
+      },
+      aviso: {
+        quem: 'Floor team',
+        texto:
+          'Sunday 12:30 PM: Mrs. Teresa, 4 people on the terrace. Her husband’s birthday.',
         noPasso: 3,
       },
     },
     {
       id: 'consultorio',
+      foto: '/vitrine/consultorio.jpg',
+      legenda:
+        'Doctor in a white coat talking with an older couple at the office.',
       icone: '🩺',
-      nome: 'Medical office',
+      nome: 'Doctor’s office',
       resumo:
-        'Patients book on WhatsApp, the front desk sees it on the doctor’s calendar, and nobody has to pick up the phone.',
+        'The patient books on WhatsApp, even a joint visit for a couple; the front desk sees it on the doctor’s calendar and nobody has to pick up the phone.',
       tela: 'celular',
-      rotuloTela: 'Well-Being Clinic',
+      rotuloTela: 'Bem-Estar Clinic',
       conversa: [
-        { de: 'cliente', texto: 'Hi, I’d like an appointment with Dr. Helen' },
         {
-          de: 'bot',
+          de: 'cliente',
           texto:
-            'Sure! Dr. Helen is free on Tuesday: [[9:00]] [[10:30]] [[another day]]',
+            'Good afternoon. This is Antônio Prado. I would like to book a follow-up with Dr. Kim, for myself and my wife.',
         },
-        { de: 'cliente', texto: '10:30 works' },
         {
           de: 'bot',
           texto:
-            'Booked: Tuesday, 10:30, with Dr. Helen ✅ Please bring your insurance card. I’ll remind you the day before!',
+            'Good afternoon, Mr. Prado! 😊 Dr. Kim can see you both together on Thursday: [[9:00 AM]] [[2:30 PM]] [[another day]]',
+        },
+        {
+          de: 'cliente',
+          texto: '2:30 is perfect. Should we bring our test results?',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Booked: Thursday, 2:30 PM, you and Mrs. Lúcia with Dr. Kim ✅ Please bring the test results and your insurance card. I’ll remind you the day before.',
         },
       ],
       suite: {
         ferramenta: 'Calendar',
-        titulo: 'Dr. Helen · Tuesday',
+        titulo: 'Dr. Kim · Thursday',
+        resumo: 'Thursday: 11 visits · 2 open slots',
         itens: [
-          { hora: '09:00', texto: 'Mark Lee', detalhe: 'Follow-up' },
+          { hora: '9:00 AM', texto: 'Marcos Lima', detalhe: 'Follow-up' },
           {
-            hora: '10:30',
-            texto: 'Anna Price',
-            detalhe: 'Appointment · insurance',
+            hora: '2:30 PM',
+            texto: 'Antônio and Lúcia Prado',
+            detalhe: 'Couple’s follow-up · insurance',
             noPasso: 3,
           },
-          { hora: '14:00', texto: 'Paul Reed', detalhe: 'First visit' },
+          { hora: '4:00 PM', texto: 'Paulo Reis', detalhe: 'First visit' },
+          { hora: '5:00 PM', texto: 'Rita Alves', detalhe: 'Follow-up' },
         ],
       },
       aviso: {
         quem: 'Front desk',
-        texto: 'New appointment Tuesday at 10:30, booked by the assistant.',
+        texto:
+          'Follow-up for the Prado couple with Dr. Kim, Thursday 2:30 PM. They’ll bring their results.',
         noPasso: 3,
       },
     },
     {
       id: 'pizzaria',
+      foto: '/vitrine/pizzaria.jpg',
+      legenda: 'Friends biting into cheesy slices of pepperoni pizza.',
       icone: '🍕',
       nome: 'Pizzeria',
       resumo:
-        'The whole order over WhatsApp, priced right from the menu, straight to the kitchen screen.',
+        'The group orders another one without leaving the table, with the right menu price, straight to the kitchen screen.',
       tela: 'celular',
-      rotuloTela: 'Wood Oven Pizza',
+      rotuloTela: 'Forno a Lenha Pizzeria',
       conversa: [
         {
           de: 'cliente',
-          texto: 'A large one, half pepperoni and half margherita',
+          texto: 'Hi! We’re at table 4 and the pepperoni is gone 😅 One more?',
         },
         {
           de: 'bot',
           texto:
-            'Got it! 🍕 Large half and half: $16. [[Delivery]] [[Pick up]]',
+            'One more coming! 🍕 What size? [[Medium · $14]] [[Large · $18]]',
         },
-        { de: 'cliente', texto: 'Delivery, 120 Flower Street' },
+        { de: 'cliente', texto: 'Large, with extra cheese, please!' },
         {
           de: 'bot',
           texto:
-            'Order #418 is in the kitchen ✅ About 40 minutes. I’ll let you know when it leaves!',
+            'Order #418 is in the kitchen ✅ Large pepperoni with extra cheese: $20. It reaches table 4 in about 20 minutes!',
         },
       ],
       suite: {
         ferramenta: 'Orders',
         titulo: 'Kitchen',
+        resumo: 'Today: 37 orders · oven at 750 °F',
         itens: [
           {
-            texto: '#417 · 2 mediums',
-            detalhe: 'Pick up',
-            estados: [{ noPasso: 0, rotulo: 'Ready' }],
+            texto: '#416 · medium calabresa',
+            detalhe: 'Table 2',
+            estados: [{ noPasso: 0, rotulo: 'Served' }],
           },
           {
-            texto: '#418 · large half and half',
-            detalhe: 'Delivery · 120 Flower St.',
+            texto: '#417 · 2 mediums',
+            detalhe: 'Delivery',
+            estados: [{ noPasso: 0, rotulo: 'Out for delivery' }],
+          },
+          {
+            texto: '#418 · large pepperoni',
+            detalhe: 'Table 4 · extra cheese',
             noPasso: 3,
             estados: [{ noPasso: 3, rotulo: 'In the oven' }],
+          },
+          {
+            texto: '#415 · 3 larges',
+            detalhe: 'Pickup',
+            estados: [{ noPasso: 0, rotulo: 'Ready' }],
           },
         ],
       },
       aviso: {
         quem: 'Kitchen',
-        texto: 'Order #418 is in: large, half pepperoni, half margherita.',
+        texto: '#418: large pepperoni with extra cheese for table 4.',
         noPasso: 3,
       },
     },
     {
       id: 'barbearia',
+      foto: '/vitrine/barbearia.jpg',
+      legenda: 'Barber finishing the hair of a smiling bearded client.',
       icone: '💈',
       nome: 'Barbershop',
       resumo:
-        'Customers reschedule on their own, picking from free slots, and ask to hold a product to buy at the visit.',
+        'The client books a cut and beard trim on his own, in the free slots, and asks to set aside a product to take home.',
       tela: 'celular',
       rotuloTela: 'Beto’s Barbershop',
       conversa: [
-        {
-          de: 'cliente',
-          texto: 'I have a haircut tomorrow at 3pm, can I move it?',
-        },
+        { de: 'cliente', texto: 'Hey! Any slot tomorrow for a cut and beard?' },
         {
           de: 'bot',
           texto:
-            'Sure! You have a Haircut with Beto tomorrow at 3:00. Free slots: [[4:00]] [[5:30]] [[another day]]',
+            'Sure! 💈 Cut + beard with Beto takes 1 hour, $20. Tomorrow I have: [[2:00 PM]] [[4:00 PM]] [[6:30 PM]]',
         },
-        { de: 'cliente', texto: '4pm. And can you hold a pomade for me?' },
+        { de: 'cliente', texto: '4 PM. Can you set aside a beard oil for me?' },
         {
           de: 'bot',
           texto:
-            'Moved to tomorrow at 4:00 ✅ I set aside 1 styling pomade ($9) for you to pay here.',
+            'Booked: tomorrow, 4:00 PM, cut + beard with Beto ✅ I set aside 1 beard oil ($12) for you to take.',
         },
       ],
       suite: {
         ferramenta: 'Calendar',
         titulo: 'Beto · tomorrow',
+        resumo: 'Tomorrow: 14 slots · 3 open',
         itens: [
-          { hora: '2:00', texto: 'Ralph Cole', detalhe: 'Haircut + beard' },
+          { hora: '2:00 PM', texto: 'Rafael Costa', detalhe: 'Cut' },
           {
-            hora: '4:00',
-            texto: 'Carl Day',
-            detalhe: 'Haircut · was 3:00',
+            hora: '4:00 PM',
+            texto: 'Carlos Dias',
+            detalhe: 'Cut + beard · 1h',
             noPasso: 3,
           },
           {
-            texto: '1 styling pomade on hold',
-            detalhe: 'For Carl · stock: 2',
+            texto: '1 beard oil set aside',
+            detalhe: 'For Carlos · stock: 4',
             noPasso: 3,
           },
+          { hora: '3:00 PM', texto: 'Diego Alves', detalhe: 'Beard' },
+          { hora: '5:00 PM', texto: 'Thiago Reis', detalhe: 'Kids cut' },
         ],
       },
       aviso: {
         quem: 'Beto',
-        texto: 'Carl moved his 3:00 haircut to 4:00.',
+        texto:
+          'Carlos booked a cut + beard tomorrow at 4:00 PM and asked for a beard oil.',
         noPasso: 3,
       },
     },
     {
       id: 'unhas',
+      foto: '/vitrine/unhas.jpg',
+      legenda:
+        'Manicurist doing nude, almond-shaped gel extensions on a client’s nails.',
       icone: '💅',
       nome: 'Nail salon',
       resumo:
-        'The assistant explains every service with price and time, and books with whoever is free.',
+        'The assistant explains each service with price and time, and books with whoever is free.',
       tela: 'celular',
-      rotuloTela: 'Julia Nails Studio',
+      rotuloTela: 'Júlia Nails Studio',
       conversa: [
-        { de: 'cliente', texto: 'Do you do gel extensions? How much?' },
         {
-          de: 'bot',
-          texto:
-            'We do! 💅 Gel extensions: $35, about 2 hours. On Saturday Julia has: [[9:00]] [[1:00]]',
+          de: 'cliente',
+          texto: 'Do you do gel extensions? I’d like nude, almond shape.',
         },
-        { de: 'cliente', texto: '1pm!' },
         {
           de: 'bot',
           texto:
-            'Done: Saturday at 1:00 with Julia ✅ Come without polish, okay?',
+            'We do! 💅 Gel extensions: $40, about 2 hours. On Saturday Júlia has: [[9:00 AM]] [[1:00 PM]]',
+        },
+        { de: 'cliente', texto: '1 PM!' },
+        {
+          de: 'bot',
+          texto:
+            'Done: Saturday at 1:00 PM with Júlia ✅ Nude almond noted. Come without polish, ok?',
         },
       ],
       suite: {
         ferramenta: 'Calendar',
-        titulo: 'Julia · Saturday',
+        titulo: 'Júlia · Saturday',
+        resumo: 'Saturday: 9 clients · 1 open slot',
         itens: [
-          { hora: '9:00', texto: 'Bea Sands', detalhe: 'Mani + pedi' },
+          { hora: '9:00 AM', texto: 'Bia Santos', detalhe: 'Mani + pedi' },
           {
-            hora: '1:00',
-            texto: 'Lara Mills',
-            detalhe: 'Gel extensions · 2h',
+            hora: '1:00 PM',
+            texto: 'Larissa Melo',
+            detalhe: 'Nude almond gel · 2h',
             noPasso: 3,
           },
+          { hora: '4:00 PM', texto: 'Camila Rocha', detalhe: 'Gel polish' },
+          { hora: '11:00 AM', texto: 'Paula Dias', detalhe: 'Manicure' },
         ],
       },
       aviso: {
-        quem: 'Julia',
-        texto: 'New gel extensions on Saturday at 1:00.',
+        quem: 'Júlia',
+        texto: 'New gel extensions on Saturday at 1:00 PM: nude, almond.',
         noPasso: 3,
       },
     },
     {
       id: 'tatuador',
+      foto: '/vitrine/tatuador.jpg',
+      legenda:
+        'Tattoo artist in a cap tattooing the arm of a client in a tank top and glasses.',
       icone: '🖋️',
       nome: 'Tattoo studio',
       resumo:
-        'Quote with a reference, deposit and session booked, without the artist putting the machine down.',
+        'The client books the next session on his own, already knowing the time and the deposit, with the artist never putting the machine down.',
       tela: 'celular',
       rotuloTela: 'Rafa Tattoo',
       conversa: [
         {
           de: 'cliente',
-          texto: 'I’d like a quote for a fineline on my wrist, about 2 inches',
+          texto: 'Hey! Shall we book the 2nd session for the arm?',
         },
         {
           de: 'bot',
           texto:
-            'Finelines up to 2 inches start at $90. Do you have a reference to send me?',
+            'Let’s do it! 🖋️ Based on the design, the 2nd arm session takes about 3 hours. Rafa has: [[Fri 2:00 PM]] [[Sat 10:00 AM]]',
         },
-        { de: 'cliente', texto: '📎 reference.jpg' },
+        { de: 'cliente', texto: 'Saturday 10. Do I pay a deposit again?' },
         {
           de: 'bot',
           texto:
-            'Beautiful! One 1h30 session. A $25 deposit holds the slot: [[Friday 3:00]] [[Monday 10:00]]',
+            'No need, the 1st session’s deposit covers it ✅ Booked: Saturday, 10:00 AM, 2nd arm session. Wear a tank top and eat well before!',
         },
       ],
       suite: {
-        ferramenta: 'Quotes',
-        titulo: 'Rafa',
+        ferramenta: 'Calendar',
+        titulo: 'Rafa · Saturday',
+        resumo: 'This week: 6 sessions · 3 quotes',
         itens: [
           {
-            texto: 'Rose on the shoulder',
-            detalhe: 'Session booked · Thursday',
-            estados: [{ noPasso: 0, rotulo: 'Deposit paid' }],
+            hora: '10:00 AM',
+            texto: 'Lucas Mendes',
+            detalhe: 'Arm · 2nd session · 3h',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Deposit paid' }],
           },
           {
-            texto: 'Wrist fineline · 2 in',
-            detalhe: 'With reference · $90',
-            noPasso: 2,
-            estados: [
-              { noPasso: 2, rotulo: 'Reference received' },
-              { noPasso: 3, rotulo: 'Waiting for deposit' },
-            ],
+            hora: '2:00 PM',
+            texto: 'Bruna Alves',
+            detalhe: 'Rose on the shoulder',
           },
+          {
+            hora: '5:00 PM',
+            texto: 'Quote: fineline on the wrist',
+            detalhe: 'Waiting for reference',
+          },
+          { hora: '7:00 PM', texto: 'Nina Costa', detalhe: 'Touch-up' },
         ],
       },
       aviso: {
         quem: 'Rafa',
-        texto: 'New quote with a reference: wrist fineline.',
+        texto: 'Lucas booked the 2nd arm session: Saturday, 10:00 AM, 3 hours.',
         noPasso: 3,
       },
     },
   ],
 })
 
-/** Versión en español (lista para /es/botai). */
+/** Versión en español (lista para /es/botai). Mismas fotos: ver las notas FOTO arriba. */
 export const vitrineDeNegociosConteudoEs = vitrineDeNegociosDataSchema.parse({
   id: 'vitrine',
-  selo: 'Chatbot + Suite, juntos',
-  titulo: 'Tu negocio atendiendo solo',
+  selo: 'Dave + Suite de aplicaciones',
+  titulo: 'Dave crea el asistente de tu negocio, sea cual sea',
   descricao:
-    'El asistente conversa con el cliente, agenda, toma el pedido y resuelve dudas. Al mismo tiempo la Suite se actualiza al instante y el equipo recibe el aviso. Elige un negocio y míralo pasar.',
+    'Le cuentas a Dave cómo funciona tu negocio; él arma un asistente que atiende por WhatsApp, agenda, toma pedidos y resuelve dudas. Trabaja junto con la Suite: todo cae en la agenda y en los pedidos al instante, y el equipo recibe el aviso.',
+  beneficios: [
+    {
+      icone: 'relogio',
+      titulo: 'Atiende 24 horas',
+      texto: 'Responde al momento, de madrugada o en plena hora pico.',
+    },
+    {
+      icone: 'agenda',
+      titulo: 'Agenda y reagenda',
+      texto:
+        'Ve los horarios libres de verdad y confirma solo cuando la agenda confirmó.',
+    },
+    {
+      icone: 'pedido',
+      titulo: 'Pedidos y reservas',
+      texto:
+        'Muestra la carta y el catálogo con el precio correcto y envía el pedido a quien lo prepara.',
+    },
+    {
+      icone: 'sino',
+      titulo: 'Equipo avisado',
+      texto:
+        'Cada novedad llega a la persona correcta, sin nadie pegado al celular.',
+    },
+  ],
+  chamada: {
+    titulo: 'Míralo funcionando en tu negocio, hoy.',
+    texto:
+      'Cuéntale a Dave cómo es tu día a día. En minutos tu asistente está listo para probar, gratis.',
+    botao: 'Crear mi asistente',
+    href: '#criar',
+  },
   rotulos: {
     negocios: 'Tipos de negocio',
-    conversa: 'El cliente conversa',
-    suite: 'La Suite se actualiza',
-    equipe: 'El equipo recibe el aviso',
+    conversa: 'El cliente pide',
+    suite: 'La Suite registra',
+    equipe: 'El equipo recibe',
     assistente: 'Asistente',
     online: 'en línea',
     digitando: 'El asistente está escribiendo',
@@ -665,302 +1014,409 @@ export const vitrineDeNegociosConteudoEs = vitrineDeNegociosDataSchema.parse({
     proximo: 'Siguiente negocio',
     rodape:
       'El asistente ve la agenda, el catálogo, el stock y los pedidos de la Suite. Solo dice "confirmado" cuando la Suite lo confirmó, y las cuentas simples corren sin gastar IA.',
+    destaque: 'Destacado',
+    irPara: 'Ver',
+    deslize: 'Desliza para ver otros negocios',
+    semAviso: 'Equipo en línea, atendiendo a otros clientes.',
+    sincronizado: 'Sincronizado ahora',
   },
   cenas: [
     {
       id: 'restaurante',
+      foto: '/vitrine/mesa.jpg',
+      legenda:
+        'Tres amigas brindando en la mesa de un restaurante, a la luz de las velas.',
+      destaque: true,
       icone: '🍽️',
-      nome: 'Restaurante',
+      nome: 'Mesa del restaurante',
       resumo:
-        'Una pantallita en cada mesa: el cliente ve la carta, pregunta y pide, y el pedido va directo a la cocina y al mesero.',
+        'Una pantallita en cada mesa: el grupo pide otra ronda y el postre sin esperar al mesero, y el pedido va directo a la barra y a la cocina.',
       tela: 'mesa',
       rotuloTela: 'Mesa 7',
       conversa: [
-        { de: 'cliente', texto: '¡Hola! ¿Qué tienen sin gluten?' },
         {
-          de: 'bot',
-          texto:
-            '¡Buenas noches! 🌿 Sin gluten tenemos: [[Risotto de hongos]] [[Pescado a la plancha]]',
+          de: 'cliente',
+          texto: '¡Hola! Estamos celebrando 🎉 ¿Nos traen otra ronda igual?',
         },
-        { de: 'cliente', texto: 'Un risotto y una limonada, por favor' },
         {
           de: 'bot',
           texto:
-            'Pedido enviado a la cocina ✅ Risotto + limonada: $74. ¡La limonada ya va en camino!',
+            '¡Felicidades! 🥂 Salen 2 tragos de la casa y 1 whisky: $96. ¿Un postre para compartir? [[Volcán de chocolate]] [[Ver postres]]',
         },
-        { de: 'cliente', texto: '¿El risotto lleva queso?' },
+        { de: 'cliente', texto: 'Volcán de chocolate, con 3 cucharas 😋' },
         {
           de: 'bot',
           texto:
-            'Lleva parmesano. ¿Lo quieres sin? Todavía hay tiempo: [[Sin queso]] [[Así está bien]]',
+            'Anotado ✅ La ronda ya va en camino y el volcán sale en 12 minutos, con 3 cucharas. ¡Feliz celebración!',
         },
       ],
       suite: {
         ferramenta: 'Pedidos',
         titulo: 'Salón',
+        resumo: 'Hoy: 42 pedidos · 9 mesas ocupadas',
         itens: [
           {
             hora: '20:00',
-            texto: 'Reserva · 4 personas',
-            detalhe: 'Mesa 12 · cumpleaños',
+            texto: 'Mesa 12 · reserva de 4',
+            detalhe: 'Cumpleaños',
           },
           {
-            texto: 'Mesa 3 · 2 pastas, 1 jugo',
-            detalhe: 'Mesero Leo',
-            estados: [{ noPasso: 0, rotulo: 'Servido' }],
+            texto: 'Mesa 7 · 2 tragos + 1 whisky',
+            detalhe: 'Otra ronda',
+            noPasso: 1,
+            estados: [{ noPasso: 1, rotulo: 'En la barra' }],
           },
           {
-            texto: 'Mesa 7 · risotto + limonada',
-            detalhe: 'Sin gluten',
+            texto: 'Mesa 7 · volcán de chocolate',
+            detalhe: 'Para compartir · 3 cucharas',
             noPasso: 3,
-            estados: [
-              { noPasso: 3, rotulo: 'En la cocina' },
-              { noPasso: 5, rotulo: 'Limonada en camino' },
-            ],
+            estados: [{ noPasso: 3, rotulo: 'En la cocina' }],
+          },
+          {
+            texto: 'Mesa 4 · 2 postres',
+            detalhe: 'Mesero Léo',
+            estados: [{ noPasso: 0, rotulo: 'Servido' }],
           },
         ],
       },
       aviso: {
-        quem: 'Mesero Leo',
-        texto: 'Mesa 7: llevar la limonada. Risotto en la cocina.',
+        quem: 'Mesero Léo',
+        texto:
+          'La mesa 7 está celebrando: llevar la ronda y el volcán con 3 cucharas.',
+        noPasso: 3,
+      },
+    },
+    {
+      id: 'reserva',
+      icone: '🥂',
+      nome: 'Reserva de mesa',
+      resumo:
+        'La clienta reserva por WhatsApp, ve la carta al instante y el salón sabe quién llega, cuándo y qué está celebrando.',
+      foto: '/vitrine/reserva.jpg',
+      legenda:
+        'Clientes de cabello blanco almorzando en la terraza acristalada de un bistró.',
+      tela: 'celular',
+      rotuloTela: 'Cantina da Praça',
+      conversa: [
+        {
+          de: 'cliente',
+          texto:
+            '¡Buenas tardes! Quisiera reservar una mesa para 4 personas para el almuerzo del domingo.',
+        },
+        {
+          de: 'bot',
+          texto:
+            '¡Buenas tardes! 😊 El domingo al mediodía tenemos mesa en el salón o en la terraza acristalada. ¿Cuál prefiere? [[Salón]] [[Terraza]]',
+        },
+        {
+          de: 'cliente',
+          texto:
+            'En la terraza, a las 12:30, por favor. Es el cumpleaños de mi esposo.',
+        },
+        {
+          de: 'bot',
+          texto:
+            'Reservado: domingo, 12:30, 4 personas en la terraza ✅ Ya avisé al equipo del cumpleaños. ¿Quiere ver la carta? [[Entradas]] [[Platos]] [[Postres]]',
+        },
+      ],
+      suite: {
+        ferramenta: 'Reservas',
+        titulo: 'Domingo',
+        resumo: 'Domingo: 18 reservas · 64 lugares',
+        itens: [
+          { hora: '12:00', texto: 'Familia Souza · 6', detalhe: 'Salón' },
+          {
+            hora: '12:30',
+            texto: 'Doña Teresa · 4',
+            detalhe: 'Terraza · cumpleaños',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Confirmada' }],
+          },
+          { hora: '13:30', texto: 'Pedro Lins · 2', detalhe: 'Salón' },
+          { hora: '14:00', texto: 'Grupo Lima · 8', detalhe: 'Terraza' },
+        ],
+      },
+      aviso: {
+        quem: 'Salón',
+        texto:
+          'Domingo 12:30: Doña Teresa, 4 personas en la terraza. Cumpleaños del esposo.',
         noPasso: 3,
       },
     },
     {
       id: 'consultorio',
+      foto: '/vitrine/consultorio.jpg',
+      legenda:
+        'Médico con bata conversando con una pareja de adultos mayores en el consultorio.',
       icone: '🩺',
       nome: 'Consultorio',
       resumo:
-        'El paciente agenda por WhatsApp, la recepción lo ve en la agenda de la doctora y nadie tiene que contestar el teléfono.',
+        'El paciente agenda por WhatsApp, incluso la consulta de la pareja juntos; la recepción lo ve en la agenda del médico y nadie tiene que contestar el teléfono.',
       tela: 'celular',
-      rotuloTela: 'Clínica Bienestar',
+      rotuloTela: 'Clínica Bem-Estar',
       conversa: [
         {
           de: 'cliente',
-          texto: 'Hola, quiero una consulta con la Dra. Helena',
+          texto:
+            'Buenas tardes. Habla Antônio Prado. Quisiera agendar el control con el Dr. Kim, para mí y para mi esposa.',
         },
         {
           de: 'bot',
           texto:
-            '¡Claro! La Dra. Helena tiene el martes: [[9:00]] [[10:30]] [[otro día]]',
+            '¡Buenas tardes, Sr. Prado! 😊 El Dr. Kim puede atenderlos juntos el jueves: [[9:00]] [[14:30]] [[otro día]]',
         },
-        { de: 'cliente', texto: 'A las 10:30 está perfecto' },
+        {
+          de: 'cliente',
+          texto: 'A las 14:30 está muy bien. ¿Debemos llevar los exámenes?',
+        },
         {
           de: 'bot',
           texto:
-            'Agendado: martes, 10:30, con la Dra. Helena ✅ Trae tu credencial del seguro. ¡Te lo recuerdo un día antes!',
+            'Agendado: jueves, 14:30, usted y Doña Lúcia con el Dr. Kim ✅ Traigan los exámenes y la credencial del seguro. Le recuerdo el día anterior.',
         },
       ],
       suite: {
         ferramenta: 'Agenda',
-        titulo: 'Dra. Helena · martes',
+        titulo: 'Dr. Kim · jueves',
+        resumo: 'Jueves: 11 consultas · 2 horarios libres',
         itens: [
           { hora: '09:00', texto: 'Marcos Lima', detalhe: 'Control' },
           {
-            hora: '10:30',
-            texto: 'Ana Prado',
-            detalhe: 'Consulta · seguro',
+            hora: '14:30',
+            texto: 'Antônio y Lúcia Prado',
+            detalhe: 'Control de la pareja · seguro',
             noPasso: 3,
           },
-          { hora: '14:00', texto: 'Pablo Ruiz', detalhe: 'Primera consulta' },
+          { hora: '16:00', texto: 'Paulo Reis', detalhe: 'Primera consulta' },
+          { hora: '17:00', texto: 'Rita Alves', detalhe: 'Control' },
         ],
       },
       aviso: {
         quem: 'Recepción',
         texto:
-          'Nueva consulta el martes a las 10:30, agendada por el asistente.',
+          'Control de la pareja Prado con el Dr. Kim el jueves, 14:30. Traerán los exámenes.',
         noPasso: 3,
       },
     },
     {
       id: 'pizzaria',
+      foto: '/vitrine/pizzaria.jpg',
+      legenda:
+        'Amigas comiendo porciones de pizza de pepperoni con mucho queso.',
       icone: '🍕',
       nome: 'Pizzería',
       resumo:
-        'El pedido completo por WhatsApp, con el precio correcto de la carta, directo en la pantalla de la cocina.',
+        'El grupo pide otra sin levantarse de la mesa, con el precio correcto de la carta, directo a la pantalla de la cocina.',
       tela: 'celular',
-      rotuloTela: 'Pizzería Horno de Leña',
+      rotuloTela: 'Pizzería Forno a Lenha',
       conversa: [
         {
           de: 'cliente',
-          texto: 'Quiero una grande, mitad peperoni y mitad margarita',
+          texto:
+            '¡Hola! Estamos en la mesa 4 y la de pepperoni ya se acabó 😅 ¿Nos mandan otra?',
         },
         {
           de: 'bot',
           texto:
-            '¡Anotado! 🍕 Grande mitad y mitad: $62. [[A domicilio]] [[Para recoger]]',
+            '¡Sale otra! 🍕 ¿Qué tamaño? [[Mediana · $48]] [[Grande · $62]]',
         },
-        { de: 'cliente', texto: 'A domicilio, calle de las Flores 120' },
+        { de: 'cliente', texto: '¡Grande, con queso extra, por favor!' },
         {
           de: 'bot',
           texto:
-            'Pedido nº 418 en la cocina ✅ Llega en unos 40 minutos. ¡Te aviso cuando salga!',
+            'Pedido n.º 418 en la cocina ✅ Grande de pepperoni con queso extra: $70. ¡Llega a la mesa 4 en unos 20 minutos!',
         },
       ],
       suite: {
         ferramenta: 'Pedidos',
         titulo: 'Cocina',
+        resumo: 'Hoy: 37 pedidos · horno a 400 °C',
         itens: [
           {
-            texto: 'Nº 417 · 2 medianas',
-            detalhe: 'Para recoger',
-            estados: [{ noPasso: 0, rotulo: 'Lista' }],
+            texto: 'N.º 416 · calabresa mediana',
+            detalhe: 'Mesa 2',
+            estados: [{ noPasso: 0, rotulo: 'Servido' }],
           },
           {
-            texto: 'Nº 418 · grande mitad y mitad',
-            detalhe: 'Domicilio · calle de las Flores 120',
+            texto: 'N.º 417 · 2 medianas',
+            detalhe: 'Envío',
+            estados: [{ noPasso: 0, rotulo: 'En camino' }],
+          },
+          {
+            texto: 'N.º 418 · grande pepperoni',
+            detalhe: 'Mesa 4 · queso extra',
             noPasso: 3,
             estados: [{ noPasso: 3, rotulo: 'En el horno' }],
+          },
+          {
+            texto: 'N.º 415 · 3 grandes',
+            detalhe: 'Para llevar',
+            estados: [{ noPasso: 0, rotulo: 'Listo' }],
           },
         ],
       },
       aviso: {
         quem: 'Cocina',
-        texto:
-          'Entró el pedido nº 418: grande, mitad peperoni, mitad margarita.',
+        texto: 'N.º 418: grande de pepperoni con queso extra para la mesa 4.',
         noPasso: 3,
       },
     },
     {
       id: 'barbearia',
+      foto: '/vitrine/barbearia.jpg',
+      legenda:
+        'Barbero terminando el cabello de un cliente con barba, que sonríe.',
       icone: '💈',
       nome: 'Barbería',
       resumo:
-        'El cliente cambia su cita solo, eligiendo entre los horarios libres, y además pide apartar un producto para comprar ahí.',
+        'El cliente agenda corte y barba solo, en los horarios libres, y pide apartar un producto para llevar.',
       tela: 'celular',
-      rotuloTela: 'Barbería de Beto',
+      rotuloTela: 'Barbería do Beto',
       conversa: [
         {
           de: 'cliente',
-          texto: 'Tengo corte mañana a las 15h, ¿puedo cambiarlo?',
+          texto: '¡Qué tal! ¿Hay hora mañana para corte y barba?',
         },
         {
           de: 'bot',
           texto:
-            '¡Sí! Tienes Corte con Beto mañana a las 15:00. Libres: [[16:00]] [[17:30]] [[otro día]]',
+            '¡Claro! 💈 Corte + barba con Beto toma 1 hora, $70. Mañana tengo: [[14:00]] [[16:00]] [[18:30]]',
         },
-        { de: 'cliente', texto: 'A las 16h. ¿Y me apartas una pomada?' },
+        { de: 'cliente', texto: 'A las 16. ¿Me apartas un aceite para barba?' },
         {
           de: 'bot',
           texto:
-            'Cambiado a mañana a las 16:00 ✅ Aparté 1 pomada para peinar ($35) para que la pagues aquí.',
+            'Agendado: mañana, 16:00, corte + barba con Beto ✅ Aparté 1 aceite para barba ($39) para que lo lleves.',
         },
       ],
       suite: {
         ferramenta: 'Agenda',
         titulo: 'Beto · mañana',
+        resumo: 'Mañana: 14 horarios · 3 libres',
         itens: [
-          { hora: '14:00', texto: 'Rafael Costa', detalhe: 'Corte + barba' },
+          { hora: '14:00', texto: 'Rafael Costa', detalhe: 'Corte' },
           {
             hora: '16:00',
-            texto: 'Carlos Díaz',
-            detalhe: 'Corte · antes 15:00',
+            texto: 'Carlos Dias',
+            detalhe: 'Corte + barba · 1h',
             noPasso: 3,
           },
           {
-            texto: '1 pomada apartada',
-            detalhe: 'Para Carlos · stock: 2',
+            texto: '1 aceite para barba apartado',
+            detalhe: 'Para Carlos · stock: 4',
             noPasso: 3,
           },
+          { hora: '15:00', texto: 'Diego Alves', detalhe: 'Barba' },
+          { hora: '17:00', texto: 'Thiago Reis', detalhe: 'Corte infantil' },
         ],
       },
       aviso: {
         quem: 'Beto',
-        texto: 'Carlos movió su corte de las 15:00 a las 16:00.',
+        texto:
+          'Carlos agendó corte + barba mañana a las 16:00 y pidió un aceite para barba.',
         noPasso: 3,
       },
     },
     {
       id: 'unhas',
+      foto: '/vitrine/unhas.jpg',
+      legenda:
+        'Manicurista haciendo extensiones de gel, nude y almendradas, en las uñas de una clienta.',
       icone: '💅',
       nome: 'Salón de uñas',
       resumo:
-        'El asistente explica cada servicio con precio y tiempo, y agenda con la profesional que tiene horario.',
+        'El asistente explica cada servicio con precio y tiempo, y agenda con la profesional que tiene hora.',
       tela: 'celular',
-      rotuloTela: 'Studio Julia Nails',
+      rotuloTela: 'Studio Júlia Nails',
       conversa: [
         {
           de: 'cliente',
-          texto: '¿Hacen uñas acrílicas en gel? ¿Cuánto cuesta?',
+          texto: '¿Hacen extensiones de gel? Las quiero nude, forma almendra.',
         },
         {
           de: 'bot',
           texto:
-            '¡Sí! 💅 Uñas en gel: $140, unas 2 horas. El sábado Julia tiene: [[9:00]] [[13:00]]',
+            '¡Sí! 💅 Extensiones de gel: $140, unas 2 horas. El sábado Júlia tiene: [[9:00]] [[13:00]]',
         },
-        { de: 'cliente', texto: '¡A las 13h!' },
+        { de: 'cliente', texto: '¡13h!' },
         {
           de: 'bot',
-          texto: 'Listo: sábado a las 13:00 con Julia ✅ Ven sin esmalte, ¿sí?',
+          texto:
+            'Listo: sábado a las 13:00 con Júlia ✅ Nude almendra anotado. Ven sin esmalte, ¿sí?',
         },
       ],
       suite: {
         ferramenta: 'Agenda',
-        titulo: 'Julia · sábado',
+        titulo: 'Júlia · sábado',
+        resumo: 'Sábado: 9 atenciones · 1 libre',
         itens: [
-          { hora: '09:00', texto: 'Bea Santos', detalhe: 'Manos y pies' },
+          { hora: '09:00', texto: 'Bia Santos', detalhe: 'Manos y pies' },
           {
             hora: '13:00',
-            texto: 'Larisa Melo',
-            detalhe: 'Uñas en gel · 2h',
+            texto: 'Larissa Melo',
+            detalhe: 'Gel nude almendra · 2h',
             noPasso: 3,
           },
+          { hora: '16:00', texto: 'Camila Rocha', detalhe: 'Esmaltado en gel' },
+          { hora: '11:00', texto: 'Paula Dias', detalhe: 'Manicura' },
         ],
       },
       aviso: {
-        quem: 'Julia',
-        texto: 'Nuevas uñas en gel el sábado a las 13:00.',
+        quem: 'Júlia',
+        texto:
+          'Nuevas extensiones de gel el sábado a las 13:00: nude, almendra.',
         noPasso: 3,
       },
     },
     {
       id: 'tatuador',
+      foto: '/vitrine/tatuador.jpg',
+      legenda:
+        'Tatuador con gorra tatuando el brazo de un cliente con camiseta sin mangas y lentes.',
       icone: '🖋️',
       nome: 'Estudio de tatuajes',
       resumo:
-        'Cotización con referencia, anticipo y sesión agendada, sin que el tatuador suelte la máquina.',
+        'El cliente agenda la próxima sesión solo, ya sabiendo el tiempo y la seña, sin que el tatuador suelte la máquina.',
       tela: 'celular',
       rotuloTela: 'Rafa Tattoo',
       conversa: [
-        {
-          de: 'cliente',
-          texto: 'Quiero cotizar un fineline en la muñeca, de unos 5 cm',
-        },
+        { de: 'cliente', texto: '¡Hola! ¿Agendamos la 2.ª sesión del brazo?' },
         {
           de: 'bot',
           texto:
-            'Un fineline de hasta 5 cm parte de $350. ¿Tienes una referencia para enviarme?',
+            '¡Vamos! 🖋️ Según el diseño, la 2.ª sesión del brazo toma unas 3 horas. Rafa tiene: [[viernes 14:00]] [[sábado 10:00]]',
         },
-        { de: 'cliente', texto: '📎 referencia.jpg' },
+        { de: 'cliente', texto: 'Sábado a las 10. ¿Pago seña otra vez?' },
         {
           de: 'bot',
           texto:
-            '¡Precioso! Es una sesión de 1h30. Un anticipo de $100 asegura el horario: [[viernes 15:00]] [[lunes 10:00]]',
+            'No hace falta, la seña de la 1.ª sesión ya lo cubre ✅ Agendado: sábado, 10:00, 2.ª sesión del brazo. ¡Ven con camiseta sin mangas y bien comido!',
         },
       ],
       suite: {
-        ferramenta: 'Cotizaciones',
-        titulo: 'Rafa',
+        ferramenta: 'Agenda',
+        titulo: 'Rafa · sábado',
+        resumo: 'Esta semana: 6 sesiones · 3 presupuestos',
         itens: [
           {
-            texto: 'Rosa en el hombro',
-            detalhe: 'Sesión agendada · jueves',
-            estados: [{ noPasso: 0, rotulo: 'Anticipo pagado' }],
+            hora: '10:00',
+            texto: 'Lucas Mendes',
+            detalhe: 'Brazo · 2.ª sesión · 3h',
+            noPasso: 3,
+            estados: [{ noPasso: 3, rotulo: 'Seña ya pagada' }],
           },
+          { hora: '14:00', texto: 'Bruna Alves', detalhe: 'Rosa en el hombro' },
           {
-            texto: 'Fineline en la muñeca · 5 cm',
-            detalhe: 'Con referencia · $350',
-            noPasso: 2,
-            estados: [
-              { noPasso: 2, rotulo: 'Referencia recibida' },
-              { noPasso: 3, rotulo: 'Esperando anticipo' },
-            ],
+            hora: '17:00',
+            texto: 'Presupuesto: fineline en la muñeca',
+            detalhe: 'Esperando referencia',
           },
+          { hora: '19:00', texto: 'Nina Costa', detalhe: 'Retoque' },
         ],
       },
       aviso: {
         quem: 'Rafa',
-        texto: 'Nueva cotización con referencia: fineline en la muñeca.',
+        texto: 'Lucas agendó la 2.ª sesión del brazo: sábado, 10:00, 3 horas.',
         noPasso: 3,
       },
     },

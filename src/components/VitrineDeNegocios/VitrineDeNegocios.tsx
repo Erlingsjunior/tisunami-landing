@@ -1,10 +1,18 @@
-import { useVitrineDeNegocios } from '@/hooks/useVitrineDeNegocios'
+import type { ReactNode } from 'react'
+import { BotaoDeAgua } from '@/components/BotaoDeAgua/BotaoDeAgua'
+import { CamadaDeSetas, SetaViva } from '@/components/SetaViva/SetaViva'
+import {
+  useBotaoRedondo,
+  useVitrineDeNegocios,
+} from '@/hooks/useVitrineDeNegocios'
 import { vitrineDeNegociosStyles as s } from './VitrineDeNegocios.styles'
 import type { VitrineDeNegociosProps } from './VitrineDeNegocios.types'
 
 /**
- * Vitrine da aba do Dave: vários tipos de negócio, cada um com a conversa do
- * chatbot acontecendo, a Suíte se atualizando e a equipe recebendo o aviso.
+ * Vitrine da aba do Dave: o título que vende, os benefícios e um carrossel de
+ * negócios em que o fluxo se monta na tela: o cliente pede no chat, uma gota
+ * corre pela seta curva (SetaViva) da fala que confirma até o item novo da
+ * Suíte, e outra dá a volta até a equipe (o aviso chega). Fecha com um painel simples; o clímax da aba é a ChamadaFinal.
  */
 export function VitrineDeNegocios(props: VitrineDeNegociosProps) {
   const v = useVitrineDeNegocios(props)
@@ -24,30 +32,54 @@ export function VitrineDeNegocios(props: VitrineDeNegociosProps) {
     >
       <div className={s.luz} aria-hidden="true" />
       <div className={s.miolo}>
-        <header className={s.cabecalho}>
-          <span className={s.selo}>{dados.selo}</span>
-          <h2 id={`${dados.id}-titulo`} className={s.titulo}>
-            {dados.titulo}
-          </h2>
-          <p className={s.descricao}>{dados.descricao}</p>
-        </header>
+        <div className={s.abertura}>
+          <header className={s.cabecalho}>
+            <span className={s.selo}>{dados.selo}</span>
+            <h2 id={`${dados.id}-titulo`} className={s.titulo}>
+              {dados.titulo}
+            </h2>
+            <p className={s.descricao}>{dados.descricao}</p>
+          </header>
+          <ul className={s.beneficios}>
+            {dados.beneficios.map((b) => (
+              <li key={b.titulo} className={s.beneficio}>
+                <span className={s.beneficioIcone} aria-hidden="true">
+                  <IconeDeBeneficio icone={b.icone} />
+                </span>
+                <span className={s.beneficioTitulo}>{b.titulo}</span>
+                <span className={s.beneficioCorpo}>{b.texto}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        <div className={s.barra}>
+        <div className={s.abasTrilho}>
           <div
+            ref={v.abasRef}
             role="tablist"
             aria-label={r.negocios}
             className={s.abas}
+            data-agua={v.aguaDasAbas.viva ? 'viva' : undefined}
             onKeyDown={v.aoTeclarAbas}
           >
+            <canvas ref={v.aguaDasAbas.canvasRef} className={s.aguaViva} />
+            <span
+              className={s.abaAgua}
+              style={v.estiloDaPilula}
+              data-pronta={v.pilulaPronta}
+              aria-hidden="true"
+            />
+            <span className={s.abasBrilho} aria-hidden="true" />
             {dados.cenas.map((c, i) => (
               <button
                 key={c.id}
                 type="button"
                 role="tab"
+                data-gota
                 id={`${dados.id}-aba-${c.id}`}
-                aria-selected={i === v.indice}
+                aria-selected={i === v.escolhido}
                 aria-controls={`${dados.id}-cena`}
-                tabIndex={i === v.indice ? 0 : -1}
+                tabIndex={i === v.escolhido ? 0 : -1}
                 className={s.aba}
                 onClick={() => v.irPara(i)}
               >
@@ -58,39 +90,55 @@ export function VitrineDeNegocios(props: VitrineDeNegociosProps) {
               </button>
             ))}
           </div>
-          <div className={s.controles}>
-            <button
-              type="button"
-              className={s.controle}
-              onClick={v.anterior}
-              aria-label={r.anterior}
-            >
-              <Seta direcao="esquerda" />
-            </button>
-            <button
-              type="button"
-              className={s.controle}
-              onClick={v.proximo}
-              aria-label={r.proximo}
-            >
-              <Seta direcao="direita" />
-            </button>
-          </div>
         </div>
 
         <div
+          ref={v.palcoRef}
+          key={cena.id}
           id={`${dados.id}-cena`}
           role="tabpanel"
           aria-labelledby={`${dados.id}-aba-${cena.id}`}
-          className={s.painel}
+          className={s.palco}
+          data-saindo={v.saindo}
+          data-foco={quadro.foco}
+          onTouchStart={v.aoComecarToque}
+          onTouchEnd={v.aoTerminarToque}
         >
-          <p className={s.resumo}>
-            <span className={s.resumoNome}>{cena.nome}.</span> {cena.resumo}
-          </p>
+          <CamadaDeSetas>
+            {v.setas.map((seta, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: são sempre as mesmas três setas
+              <SetaViva key={i} {...seta} />
+            ))}
+          </CamadaDeSetas>
 
-          <div>
-            <p className={s.rotuloColuna}>{r.conversa}</p>
-            <div className={s.aparelho({ tela: cena.tela })}>
+          <div ref={v.cartazRef} className={s.cartaz}>
+            <div className={s.quadro} data-paralaxe="0.15">
+              <img
+                src={cena.foto}
+                alt={cena.legenda}
+                width={1280}
+                height={720}
+                loading="lazy"
+                decoding="async"
+                className={s.foto}
+              />
+              <span className={s.fotoSombra} aria-hidden="true" />
+              {cena.destaque ? (
+                <span className={s.seloDestaque}>{r.destaque}</span>
+              ) : null}
+            </div>
+            <div className={s.cartazTexto}>
+              <h3 className={s.cartazNome}>{cena.nome}</h3>
+              <p className={s.cartazResumo}>{cena.resumo}</p>
+            </div>
+          </div>
+
+          <div className={s.colunaConversa}>
+            <Passo numero={1} texto={r.conversa} aceso={v.fase >= 0} />
+            <div
+              ref={v.aparelhoRef}
+              className={s.aparelho({ tela: cena.tela })}
+            >
               <div className={s.topo}>
                 <RostoDoBot />
                 <div className={s.topoTexto}>
@@ -103,36 +151,41 @@ export function VitrineDeNegocios(props: VitrineDeNegociosProps) {
                   </span>
                 </div>
               </div>
-              <ol className={s.conversa}>
-                {quadro.falas.map((f, i) => (
-                  <li
-                    // biome-ignore lint/suspicious/noArrayIndexKey: a conversa é fixa, a ordem é a identidade
-                    key={i}
-                    className={s.bolha({ de: f.de })}
-                    data-visivel={f.visivel || f.digitando}
-                    aria-hidden={!f.visivel}
-                  >
-                    <span className={s.bolhaTexto} data-digitando={f.digitando}>
-                      {f.frase}
-                      {f.opcoes.length ? (
-                        <span className={s.opcoes}>
-                          {f.opcoes.map((o) => (
-                            <span key={o} className={s.opcao}>
-                              {o}
+              <ol ref={v.conversaRef} className={s.conversa}>
+                {quadro.falas.map((f, i) =>
+                  f.visivel || f.digitando ? (
+                    <li
+                      // biome-ignore lint/suspicious/noArrayIndexKey: a conversa é fixa, a ordem é a identidade
+                      key={i}
+                      data-fala={i}
+                      className={s.bolha({ de: f.de })}
+                    >
+                      {f.digitando ? (
+                        <output
+                          className={s.digitando}
+                          aria-label={r.digitando}
+                        >
+                          <span className={s.pontinho} />
+                          <span className={s.pontinho2} />
+                          <span className={s.pontinho3} />
+                        </output>
+                      ) : (
+                        <>
+                          {f.frase}
+                          {f.opcoes.length ? (
+                            <span className={s.opcoes}>
+                              {f.opcoes.map((o) => (
+                                <span key={o} className={s.opcao}>
+                                  {o}
+                                </span>
+                              ))}
                             </span>
-                          ))}
-                        </span>
-                      ) : null}
-                    </span>
-                    {f.digitando ? (
-                      <output className={s.digitando} aria-label={r.digitando}>
-                        <span className={s.pontinho} />
-                        <span className={s.pontinho2} />
-                        <span className={s.pontinho3} />
-                      </output>
-                    ) : null}
-                  </li>
-                ))}
+                          ) : null}
+                        </>
+                      )}
+                    </li>
+                  ) : null,
+                )}
               </ol>
             </div>
             {cena.tela === 'mesa' ? (
@@ -141,9 +194,9 @@ export function VitrineDeNegocios(props: VitrineDeNegociosProps) {
           </div>
 
           <div className={s.coluna}>
-            <div>
-              <p className={s.rotuloColuna}>{r.suite}</p>
-              <div className={s.janela}>
+            <div className={s.blocoSuite}>
+              <Passo numero={2} texto={r.suite} aceso={v.fase >= 2} />
+              <div ref={v.janelaRef} className={s.janela}>
                 <div className={s.janelaTopo}>
                   <span className={s.bolinhas} aria-hidden="true">
                     <span className={s.bolinha} />
@@ -158,94 +211,208 @@ export function VitrineDeNegocios(props: VitrineDeNegociosProps) {
                   </span>
                 </div>
                 <ul className={s.itens}>
-                  {quadro.itens.map((item) => (
-                    <li
-                      key={`${item.hora ?? ''}${item.texto}`}
-                      className={s.item({ novo: item.novo })}
-                      data-visivel={item.visivel}
-                      aria-hidden={!item.visivel}
-                    >
-                      {item.hora ? (
-                        <span className={s.itemHora}>{item.hora}</span>
-                      ) : null}
-                      <span className={s.itemCorpo}>
-                        <span className={s.itemTexto}>{item.texto}</span>
-                        {item.detalhe ? (
-                          <span className={s.itemDetalhe}>{item.detalhe}</span>
+                  {quadro.itens.map((item) =>
+                    item.visivel ? (
+                      <li
+                        key={`${item.hora ?? ''}${item.texto}`}
+                        data-chegada={item.novo}
+                        className={s.item({ novo: item.novo })}
+                      >
+                        {item.hora ? (
+                          <span className={s.itemHora}>{item.hora}</span>
                         ) : null}
-                      </span>
-                      <span className={s.itemSelos}>
-                        {item.novo ? (
-                          <span className={s.selo2}>🤖 {r.novo}</span>
-                        ) : null}
-                        {item.estado ? (
-                          <span className={s.estado}>{item.estado}</span>
-                        ) : null}
-                      </span>
-                    </li>
-                  ))}
+                        <span className={s.itemCorpo}>
+                          <span className={s.itemTexto}>{item.texto}</span>
+                          {item.detalhe ? (
+                            <span className={s.itemDetalhe}>
+                              {item.detalhe}
+                            </span>
+                          ) : null}
+                        </span>
+                        <span className={s.itemSelos}>
+                          {item.novo ? (
+                            <span className={s.seloNovo}>
+                              <span className={s.seloNovoPulso} />
+                              {r.novo}
+                            </span>
+                          ) : null}
+                          {item.estado ? (
+                            <span className={s.estado}>{item.estado}</span>
+                          ) : null}
+                        </span>
+                      </li>
+                    ) : null,
+                  )}
                 </ul>
+                <div className={s.sincronia}>
+                  <span className={s.sincroniaAgora}>
+                    <span className={s.sincroniaPonto} aria-hidden="true" />
+                    {r.sincronizado}
+                  </span>
+                  <span className={s.sincroniaResumo}>{cena.suite.resumo}</span>
+                </div>
               </div>
             </div>
 
             <div>
-              <p className={s.rotuloColuna}>{r.equipe}</p>
-              <div
-                className={s.aviso}
-                data-visivel={quadro.avisoVisivel}
-                aria-hidden={!quadro.avisoVisivel}
-              >
-                <span className={s.avisoIcone} aria-hidden="true">
-                  <svg
-                    viewBox="0 0 16 16"
-                    className={s.avisoSino}
-                    fill="none"
+              <Passo numero={3} texto={r.equipe} aceso={v.fase >= 3} />
+              <div ref={v.avisoRef} className={s.aviso}>
+                <div
+                  className={s.avisoCamada}
+                  data-visivel={!quadro.avisoVisivel}
+                  aria-hidden={quadro.avisoVisivel}
+                >
+                  <span className={s.equipe} aria-hidden="true">
+                    <span className={s.equipeRosto} />
+                    <span className={s.equipeRosto2} />
+                    <span className={s.equipeRosto3} />
+                  </span>
+                  <span className={s.avisoEspera}>{r.semAviso}</span>
+                  <span className={s.digitando} aria-hidden="true">
+                    <span className={s.pontinho} />
+                    <span className={s.pontinho2} />
+                    <span className={s.pontinho3} />
+                  </span>
+                </div>
+                <div
+                  className={s.avisoCamada}
+                  data-visivel={quadro.avisoVisivel}
+                  aria-hidden={!quadro.avisoVisivel}
+                >
+                  <span
+                    ref={v.sinoRef}
+                    className={s.avisoIcone}
                     aria-hidden="true"
                   >
-                    <path
-                      d="M8 2.5a3.5 3.5 0 0 0-3.5 3.5v2.6L3.2 11h9.6l-1.3-2.4V6A3.5 3.5 0 0 0 8 2.5ZM6.5 12.5a1.5 1.5 0 0 0 3 0"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-                <span className={s.avisoTexto}>
-                  <span className={s.avisoQuem}>{cena.aviso.quem}</span>
-                  <span className={s.avisoCorpo}>{cena.aviso.texto}</span>
-                </span>
+                    <IconeDeBeneficio icone="sino" />
+                  </span>
+                  <span className={s.avisoTexto}>
+                    <span className={s.avisoQuem}>{cena.aviso.quem}</span>
+                    <span className={s.avisoCorpo}>{cena.aviso.texto}</span>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className={s.rodape}>
-          <p className={s.rodapeTexto}>{r.rodape}</p>
-          {v.menosMovimento ? null : (
-            <button
-              type="button"
-              className={s.pausa}
-              onClick={v.alternarPausa}
-              aria-pressed={v.pausado}
-            >
-              <svg
-                viewBox="0 0 16 16"
-                className={s.pausaIcone}
-                fill="currentColor"
+        <div className={s.controles}>
+          <div className={s.navegacao}>
+            <BotaoRedondo rotulo={r.anterior} aoClicar={v.anterior}>
+              <Seta direcao="esquerda" />
+            </BotaoRedondo>
+            <div ref={v.pontosRef} className={s.pontos}>
+              <span
+                className={s.luzDoPonto}
+                style={v.estiloDaLuz}
+                data-pronta={v.luzPronta}
                 aria-hidden="true"
               >
-                {v.pausado ? (
-                  <path d="M5 3.5v9l7-4.5z" />
-                ) : (
-                  <path d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z" />
-                )}
-              </svg>
-              {v.pausado ? r.continuar : r.pausar}
-            </button>
-          )}
+                <span className={s.luzCheia} />
+              </span>
+              {dados.cenas.map((c, i) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  data-ponto
+                  className={s.ponto}
+                  data-atual={i === v.escolhido}
+                  onClick={() => v.irPara(i)}
+                  aria-label={`${r.irPara} ${c.nome}`}
+                  aria-current={i === v.escolhido ? 'true' : undefined}
+                >
+                  <span className={s.pontoMarca} />
+                </button>
+              ))}
+            </div>
+            <BotaoRedondo rotulo={r.proximo} aoClicar={v.proximo}>
+              <Seta direcao="direita" />
+            </BotaoRedondo>
+            {v.menosMovimento ? null : (
+              <BotaoRedondo
+                rotulo={v.pausado ? r.continuar : r.pausar}
+                aoClicar={v.alternarPausa}
+                pressionado={v.pausado}
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  className={s.controleIcone}
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  {v.pausado ? (
+                    <path d="M5 3.5v9l7-4.5z" />
+                  ) : (
+                    <path d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z" />
+                  )}
+                </svg>
+              </BotaoRedondo>
+            )}
+          </div>
+          <span className={s.deslize}>{r.deslize}</span>
+        </div>
+
+        <div className={s.chamada}>
+          <div className={s.chamadaTexto}>
+            <h3 className={s.chamadaTitulo}>{dados.chamada.titulo}</h3>
+            <p className={s.chamadaCorpo}>{dados.chamada.texto}</p>
+            <p className={s.rodapeTexto}>{r.rodape}</p>
+          </div>
+          <BotaoDeAgua
+            rotulo={dados.chamada.botao}
+            href={dados.chamada.href}
+            variante="cheio"
+          />
         </div>
       </div>
     </section>
+  )
+}
+
+/** Rótulo numerado de cada etapa do fluxo; acende quando a etapa acontece. */
+function Passo({
+  numero,
+  texto,
+  aceso,
+}: {
+  numero: number
+  texto: string
+  aceso: boolean
+}) {
+  return (
+    <p className={s.passo} data-aceso={aceso}>
+      <span className={s.passoNumero}>{numero}</span>
+      {texto}
+    </p>
+  )
+}
+
+/** Botão redondo de vidro laminado de luz (os controles do carrossel não levam água). */
+function BotaoRedondo({
+  rotulo,
+  aoClicar,
+  pressionado,
+  children,
+}: {
+  rotulo: string
+  aoClicar: () => void
+  pressionado?: boolean
+  children: ReactNode
+}) {
+  const b = useBotaoRedondo(aoClicar)
+  return (
+    <button
+      type="button"
+      className={s.redondo}
+      onClick={b.clicar}
+      aria-label={rotulo}
+      title={rotulo}
+      aria-pressed={pressionado}
+    >
+      <span className={s.redondoBrilho} aria-hidden="true" />
+      <span ref={b.ondaRef} className={s.redondoOnda} aria-hidden="true" />
+      {children}
+    </button>
   )
 }
 
@@ -260,7 +427,39 @@ function Seta({ direcao }: { direcao: 'esquerda' | 'direita' }) {
       <path
         d={direcao === 'esquerda' ? 'M10 3 5 8l5 5' : 'M6 3l5 5-5 5'}
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+/** Ícones de traço, no estilo dos outros ícones do site. */
+function IconeDeBeneficio({
+  icone,
+}: {
+  icone: 'relogio' | 'agenda' | 'pedido' | 'sino'
+}) {
+  const desenhos = {
+    relogio: 'M10 3.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM10 6.5V10l2.5 2',
+    agenda:
+      'M4 5.5h12v10.5H4zM4 9h12M7.5 3.5v3.5M12.5 3.5v3.5M7 12.5l1.8 1.8L13 11',
+    pedido:
+      'M5.5 3.5h9v13l-2.2-1.4-2.3 1.4-2.3-1.4-2.2 1.4zM8 7.5h4.5M8 10.5h4.5',
+    sino: 'M10 3.5a4.2 4.2 0 0 0-4.2 4.2v3L4.3 13.5h11.4l-1.5-2.8v-3A4.2 4.2 0 0 0 10 3.5ZM8.3 15.5a1.8 1.8 0 0 0 3.4 0',
+  }
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      className={s.beneficioSvg}
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d={desenhos[icone]}
+        stroke="currentColor"
+        strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

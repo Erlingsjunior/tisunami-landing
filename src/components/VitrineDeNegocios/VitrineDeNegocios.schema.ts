@@ -31,6 +31,11 @@ const cenaSchema = z.object({
   icone: z.string(),
   nome: z.string(),
   resumo: z.string(),
+  /** Foto do negócio (em /public) e o que ela mostra (para leitor de tela). */
+  foto: z.string(),
+  legenda: z.string(),
+  /** Cena em destaque no carrossel (ganha um selo). */
+  destaque: z.boolean().default(false),
   /** celular: o cliente fala pelo WhatsApp; mesa: telinha em cima da mesa. */
   tela: z.enum(['celular', 'mesa']),
   /** Nome que aparece no topo da conversa (ex.: "Barbearia do Beto", "Mesa 7"). */
@@ -40,6 +45,8 @@ const cenaSchema = z.object({
     /** Ferramenta da Suíte que aparece (ex.: "Agenda", "Pedidos"). */
     ferramenta: z.string(),
     titulo: z.string(),
+    /** Números do dia no rodapé da janela (a Suíte nunca parece vazia). */
+    resumo: z.string(),
     itens: z.array(itemDaSuiteSchema).min(1),
   }),
   aviso: z.object({
@@ -55,6 +62,23 @@ export const vitrineDeNegociosDataSchema = z.object({
   selo: z.string(),
   titulo: z.string(),
   descricao: z.string(),
+  beneficios: z
+    .array(
+      z.object({
+        icone: z.enum(['relogio', 'agenda', 'pedido', 'sino']),
+        titulo: z.string(),
+        texto: z.string(),
+      }),
+    )
+    .min(3)
+    .max(4),
+  /** Fechamento da vitrine: painel simples (o clímax da aba é a ChamadaFinal). */
+  chamada: z.object({
+    titulo: z.string(),
+    texto: z.string(),
+    botao: z.string(),
+    href: z.string(),
+  }),
   rotulos: z.object({
     negocios: z.string(),
     conversa: z.string(),
@@ -69,6 +93,14 @@ export const vitrineDeNegociosDataSchema = z.object({
     anterior: z.string(),
     proximo: z.string(),
     rodape: z.string(),
+    destaque: z.string(),
+    /** Prefixo do botão de cada pontinho: "Ver" + nome do negócio. */
+    irPara: z.string(),
+    deslize: z.string(),
+    /** Aviso da equipe antes de haver novidade. */
+    semAviso: z.string(),
+    /** Rodapé da janela da Suíte. */
+    sincronizado: z.string(),
   }),
   cenas: z.array(cenaSchema).min(1),
 })
