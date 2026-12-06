@@ -11,7 +11,7 @@ export const chatAoVivoDataSchema = z.object({
   chat: z.object({
     /** Agente do motor do BotAí (src/agentes/<id> ou clients/<id>.json no motor). */
     bot: z.string().regex(/^[a-z0-9-]+$/),
-    tema: z.enum(['claro', 'escuro', 'vidro']).default('vidro'),
+    tema: z.enum(['claro', 'escuro', 'vidro', 'fluent']).default('vidro'),
     /** Nome da janela para leitores de tela. */
     titulo: z.string(),
     /** Enquanto confere se o motor responde. */

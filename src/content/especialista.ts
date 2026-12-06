@@ -49,7 +49,7 @@ export const especialistaConteudo = especialistaDataSchema.parse({
     apoio:
       'Pergunte como faria a um colega que sabe tudo de Word, Excel, Outlook, Teams e Copilot. A resposta vem em passos curtos, com o pedido pronto para colar no Copilot e o cuidado que importa.',
     acoes: [
-      { rotulo: 'Fazer uma pergunta agora', href: '#teste' },
+      { rotulo: 'Testar a Maia agora', href: '#teste' },
       {
         rotulo: 'Ver o que ele faz por área',
         href: '#setores',
@@ -1020,6 +1020,7 @@ export const especialistaConteudo = especialistaDataSchema.parse({
       'Em português simples',
     ],
   },
+  topo: { rotulo: 'Testar a Maia', href: '#teste' },
   pessoa: { rotulo: 'Falar com uma pessoa', href: ABRE_CONTATO },
   teste: {
     id: 'teste',
@@ -1035,7 +1036,7 @@ export const especialistaConteudo = especialistaDataSchema.parse({
     ],
     chat: {
       bot: 'especialista-m365',
-      tema: 'vidro',
+      tema: 'fluent',
       titulo: 'Chat com o Especialista em Microsoft 365 e Copilot',
       abrindo: 'Abrindo a conversa…',
       dormindo: {
@@ -1089,7 +1090,7 @@ export const especialistaConteudoEn = especialistaDataSchema.parse({
     apoio:
       'Ask the way you would ask a colleague who knows everything about Word, Excel, Outlook, Teams and Copilot. The answer comes in short steps, with a ready-made prompt to paste into Copilot and the one thing to watch out for.',
     acoes: [
-      { rotulo: 'Ask a question now', href: '#teste' },
+      { rotulo: 'Try Maia now', href: '#teste' },
       {
         rotulo: 'See what it does by team',
         href: '#setores',
@@ -2037,6 +2038,7 @@ export const especialistaConteudoEn = especialistaDataSchema.parse({
     ],
     provas: ['Free to try', 'Tips checked against Microsoft', 'Plain language'],
   },
+  topo: { rotulo: 'Try Maia', href: '#teste' },
   pessoa: { rotulo: 'Talk to a person', href: ABRE_CONTATO },
   teste: {
     ...pt.teste,
@@ -2100,7 +2102,7 @@ export const especialistaConteudoEs = especialistaDataSchema.parse({
     apoio:
       'Pregunta como le preguntarías a un colega que sabe todo de Word, Excel, Outlook, Teams y Copilot. La respuesta llega en pasos cortos, con la instrucción lista para pegar en Copilot y el cuidado que importa.',
     acoes: [
-      { rotulo: 'Hacer una pregunta ahora', href: '#teste' },
+      { rotulo: 'Probar a Maia ahora', href: '#teste' },
       { rotulo: 'Ver qué hace por área', href: '#setores', variante: 'vidro' },
     ],
     garantias: [
@@ -3055,6 +3057,7 @@ export const especialistaConteudoEs = especialistaDataSchema.parse({
       'En lenguaje simple',
     ],
   },
+  topo: { rotulo: 'Probar a Maia', href: '#teste' },
   pessoa: { rotulo: 'Hablar con una persona', href: ABRE_CONTATO },
   teste: {
     ...pt.teste,

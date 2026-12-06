@@ -38,6 +38,8 @@ export const especialistaDataSchema = z.object({
   chamada: chamadaFinalDataSchema,
   /** Letreiro que corre entre as seções. */
   faixa: faixaDataSchema,
+  /** Botão principal do cabeçalho nesta aba: testar a Maia (leva à conversa). */
+  topo: z.object({ rotulo: z.string(), href: z.string() }),
   /** Atalho do cabeçalho nesta aba: falar com uma pessoa da Acronsoft. */
   pessoa: atalhoDePessoaSchema,
 })

@@ -45,6 +45,11 @@ export function BotaiTemplate(dados: BotaiTemplateProps) {
       <FundoVivo />
       <Cabecalho
         {...dados.cabecalho}
+        acao={
+          abas.ativa === 'especialista'
+            ? dados.especialista.topo
+            : dados.cabecalho.acao
+        }
         pessoa={
           abas.ativa === 'especialista'
             ? dados.especialista.pessoa
