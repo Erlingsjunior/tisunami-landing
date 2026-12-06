@@ -10,9 +10,10 @@ export const produtoPlanosStyles = {
     'font-display text-[clamp(2rem,6vw,4.5rem)] font-black uppercase leading-[0.92] tracking-[-0.02em] text-espuma [font-stretch:110%] text-balance',
   descricao: 'text-base leading-relaxed text-neblina sm:text-lg',
   // Celular: fila que desliza com snap (o próximo cartão aparece na borda).
-  // Da tela média para cima: grade.
+  // Da tela média para cima: grade. São 3 planos: 3 colunas no computador; na
+  // tela média, o último cartão sozinho ocupa a linha inteira (nada vazio).
   grade:
-    'max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-4 max-md:overflow-x-auto max-md:px-[9vw] max-md:pb-2 max-md:[scrollbar-width:none] md:grid md:grid-cols-2 md:gap-6 xl:grid-cols-4',
+    'max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-4 max-md:overflow-x-auto max-md:px-[9vw] max-md:pb-2 max-md:[scrollbar-width:none] md:grid md:grid-cols-2 md:gap-6 lg:grid-cols-3 md:max-lg:[&>*:last-child:nth-child(odd)]:col-span-2',
   plano: cva(
     'cartao-vivo group/plano flex flex-col gap-6 rounded-[1.75rem] border p-7 max-md:w-[82vw] max-md:shrink-0 max-md:snap-center',
     {
