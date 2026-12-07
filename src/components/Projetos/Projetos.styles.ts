@@ -24,7 +24,7 @@ export const projetosStyles = {
           laranja: 'bg-[#f4501c] text-abismo',
           // Boraí: foto quente de viagem no alto e o areia do app embaixo, com o Azul Maré e o dourado de acento.
           // Texto mais longo: no celular o painel ganha altura para o leque não cobrir o nome.
-          borai: 'bg-[#EFEDE6] text-[#16191C] max-lg:min-h-[max(74dvh,44rem)]',
+          borai: 'bg-[#EFEDE6] text-[#16191C] max-lg:min-h-[max(90dvh,52rem)]',
         },
       },
     },
@@ -51,8 +51,8 @@ export const projetosStyles = {
         laranja:
           'bg-[radial-gradient(80%_55%_at_80%_0%,rgb(255_236_220/0.38),transparent_70%),linear-gradient(0deg,rgb(214_58_12/0.9)_0%,transparent_52%)]',
         // A foto do pôr do sol fica no alto (atrás dos celulares) e se desfaz no areia, onde mora o texto.
-        borai:
-          'bg-[linear-gradient(0deg,rgb(239_237_230)_0%,rgb(239_237_230)_44%,rgb(239_237_230/0.82)_56%,rgb(239_237_230/0.25)_72%,transparent_86%)]',
+        // Boraí: areia limpo, como o site dele (a foto mora no palco, num cartão).
+        borai: 'bg-[#EFEDE6]',
       },
     },
   }),
@@ -100,6 +100,41 @@ export const projetosStyles = {
     },
   ),
   celularMidia: 'block size-full object-cover',
+  // Palco do Boraí, igual ao topo do appborai.com: foto do mar à direita, um celular
+  // à esquerda por cima, avisos de reserva e um pedido de viajante flutuando.
+  palco:
+    'pointer-events-none absolute inset-x-7 top-[4.5rem] h-[min(78cqw,24rem)] sm:inset-x-12 sm:top-24 lg:inset-x-10 lg:top-[12%] lg:h-[30cqh] xl:inset-x-12',
+  palcoFoto:
+    'absolute inset-y-0 right-0 w-[80%] overflow-hidden rounded-[1.75rem] shadow-[0_30px_60px_-24px_rgb(8_86_110/0.55)]',
+  palcoImagem:
+    'size-full object-cover transition-[scale] duration-[1200ms] ease-out lg:scale-110 lg:group-data-[aberto=true]:scale-100',
+  palcoCelular:
+    'absolute -bottom-[6%] left-0 z-10 aspect-[610/1356] h-[100%] overflow-hidden rounded-[clamp(0.9rem,3.2cqw,1.6rem)] border-[4px] border-[#16191C] bg-[#16191C] shadow-[0_28px_50px_-18px_rgb(22_25_28/0.6)] transition-[translate] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:translate-x-[20%] lg:group-data-[aberto=true]:translate-x-0',
+  avisos:
+    'absolute right-[-0.5rem] top-[8%] z-20 flex list-none flex-col items-end gap-2.5 p-0 lg:opacity-0 lg:transition-opacity lg:duration-700 lg:group-data-[aberto=true]:opacity-100 lg:group-data-[aberto=true]:delay-300',
+  aviso:
+    'flex items-center gap-2.5 rounded-2xl border border-[#E2DED4] bg-white/95 py-2 pr-3.5 pl-2 text-[0.8125rem] font-semibold whitespace-nowrap text-[#16191C] shadow-[0_18px_36px_-16px_rgb(8_86_110/0.5)] backdrop-blur sm:text-sm max-sm:[&:nth-child(3)]:hidden',
+  avisoBola: cva(
+    'grid size-8 shrink-0 place-items-center rounded-xl text-sm font-bold',
+    {
+      variants: {
+        tipo: {
+          certo: 'bg-[#E8F4EC] text-[#2E8B57]',
+          sol: 'bg-[#FDF3E3] text-[#E9A23B]',
+          mare: 'bg-[#E3EEF1] text-[#0A6E8C]',
+        },
+      },
+    },
+  ),
+  avisoSub: 'block text-xs font-medium text-[#4F555B]',
+  pedido:
+    'absolute left-[27%] -bottom-[4%] z-20 max-w-[min(46%,15rem)] rounded-[1.3rem] rounded-bl-md bg-[#0A6E8C] px-4 py-2.5 text-sm leading-snug font-semibold text-white shadow-[0_18px_40px_-14px_rgb(8_86_110/0.7)] lg:opacity-0 lg:transition-opacity lg:duration-700 lg:group-data-[aberto=true]:opacity-100 lg:group-data-[aberto=true]:delay-500',
+  pedidoQuem: 'block text-[0.6875rem] font-medium tracking-wide text-white/80',
+  // "Já decidiu o que vai / viver hoje?": a palavra da vez no Azul Maré.
+  fraseGira:
+    'pt-5 font-display text-[clamp(1.75rem,7cqw,2.6rem)] leading-[1.05] font-bold tracking-[-0.02em] text-[#16191C]',
+  palavraGira:
+    'inline-block text-[#0A6E8C]',
   // Número do painel e o tipo do produto, no alto.
   topo: 'absolute inset-x-7 top-7 flex items-baseline gap-4 sm:inset-x-12 sm:top-12 lg:inset-x-10 lg:top-10 xl:inset-x-12 xl:top-12',
   numero: cva(

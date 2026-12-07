@@ -275,23 +275,19 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
           'La red social de viajes solo para celular, con un conserje que conversa contigo y reserva en los lugares que usan BotAí. Forma un trío con Tagged y Blimey.',
         etiquetas: ['App móvil', 'Conserje con IA', 'En lanzamiento'],
         link: { rotulo: 'Conocer Boraí', href: 'https://appborai.com' },
-        imagem: {
-          ...borai.imagem,
-          alt: 'Mesa para dos frente al mar al atardecer',
+        fraseQueGira: {
+          antes: '¿Ya decidiste qué vas a',
+          palavras: ['vivir', 'conocer', 'probar', 'descubrir', 'visitar', 'sentir', 'disfrutar', 'reservar'],
+          depois: 'hoy?',
         },
-        reservas: [
-          'Yoga en la playa · mañana 7 h · reservado',
-          'Mesa para 2 · hoy 20 h · reservada',
-        ],
-        // As telas com fotos só existem em português; as do concierge vêm no idioma da página.
-        leque: {
-          telas: [
-            '/borai/foto-1-inicio.webp',
-            '/borai/foto-2-explorar.webp',
-            '/borai/foto-3-lugar.webp',
-            '/borai/es-1-surfe.webp',
-            '/borai/es-5-ioga.webp',
+        palco: {
+          ...borai.palco!,
+          foto: { ...borai.palco!.foto, alt: 'Surfistas en la playa al final de la tarde' },
+          avisos: [
+            { titulo: 'Reserva confirmada', sub: 'mesa en la terraza · 20:00', tipo: 'certo' },
+            { titulo: 'Surf Clube Cambuci Dourado', sub: 'Cananéia · mañana 7 h · 3 personas', tipo: 'mare' },
           ],
+          pedido: { quem: 'Viajero · Cananéia', texto: 'Clase de surf mañana temprano, somos tres' },
         },
       },
     ],

@@ -277,23 +277,19 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
           'A mobile-only travel social network with a concierge that chats with you and books at places that use BotAí. It forms a trio with Tagged and Blimey.',
         etiquetas: ['Mobile app', 'AI concierge', 'Launching'],
         link: { rotulo: 'Discover Boraí', href: 'https://appborai.com' },
-        imagem: {
-          ...borai.imagem,
-          alt: 'A table for two by the sea at sunset',
+        fraseQueGira: {
+          antes: 'Have you decided what to',
+          palavras: ['live', 'discover', 'taste', 'explore', 'visit', 'feel', 'enjoy', 'book'],
+          depois: 'today?',
         },
-        reservas: [
-          'Beach yoga · tomorrow 7am · booked',
-          'Table for 2 · tonight 8pm · booked',
-        ],
-        // As telas com fotos só existem em português; as do concierge vêm no idioma da página.
-        leque: {
-          telas: [
-            '/borai/foto-1-inicio.webp',
-            '/borai/foto-2-explorar.webp',
-            '/borai/foto-3-lugar.webp',
-            '/borai/en-1-surfe.webp',
-            '/borai/en-5-ioga.webp',
+        palco: {
+          ...borai.palco!,
+          foto: { ...borai.palco!.foto, alt: 'Surfers on the beach in the late afternoon' },
+          avisos: [
+            { titulo: 'Booking confirmed', sub: 'table on the terrace · 8pm', tipo: 'certo' },
+            { titulo: 'Surf Clube Cambuci Dourado', sub: 'Cananéia · tomorrow 7am · 3 people', tipo: 'mare' },
           ],
+          pedido: { quem: 'Traveller · Cananéia', texto: 'Surf lesson early tomorrow, there are three of us' },
         },
       },
     ],

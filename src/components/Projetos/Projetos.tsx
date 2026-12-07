@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import type { CSSProperties } from 'react'
 import { Fragment } from 'react'
+import { usePalavraQueGira } from '@/hooks/usePalavraQueGira'
 import { useProjetos } from '@/hooks/useProjetos'
 import {
   LUGARES_DAS_TELAS,
@@ -18,6 +19,34 @@ const SETA = (
     strokeLinejoin="round"
   />
 )
+
+const SINAL_DO_AVISO = { certo: '✓', sol: '★', mare: '•' } as const
+
+// A palavra que troca fica sozinha na última linha, colada ao "hoje?": sem buraco.
+function FraseQueGira({
+  antes,
+  palavras,
+  depois,
+}: {
+  antes: string
+  palavras: string[]
+  depois: string
+}) {
+  const atual = usePalavraQueGira(palavras.length, 1600)
+  return (
+    <p className={s.fraseGira}>
+      <span className="sr-only">{`${antes} ${palavras[0]} ${depois}`}</span>
+      <span aria-hidden="true">
+        {antes}
+        <br />
+        <span key={atual} className={s.palavraGira}>
+          {palavras[atual]}
+        </span>{' '}
+        {depois}
+      </span>
+    </p>
+  )
+}
 
 // Só JSX. Qual painel está aberto mora em useProjetos.
 export function Projetos({
@@ -132,6 +161,54 @@ export function Projetos({
                   </div>
                 ) : null}
 
+                {item.palco ? (
+                  <div className={s.palco} aria-hidden="true">
+                    <div className={s.palcoFoto}>
+                      <img
+                        className={s.palcoImagem}
+                        src={item.palco.foto.src}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <span className={s.palcoCelular}>
+                      <img
+                        className={s.celularMidia}
+                        src={item.palco.tela}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    <ul className={s.avisos}>
+                      {item.palco.avisos.map((aviso, ordem) => (
+                        <li
+                          key={aviso.titulo}
+                          className={s.aviso}
+                          style={{ '--ordem': ordem } as CSSProperties}
+                        >
+                          <span className={s.avisoBola({ tipo: aviso.tipo })}>
+                            {SINAL_DO_AVISO[aviso.tipo ?? 'mare']}
+                          </span>
+                          <span>
+                            {aviso.titulo}
+                            <small className={s.avisoSub}>{aviso.sub}</small>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    {item.palco.pedido ? (
+                      <p className={s.pedido}>
+                        <small className={s.pedidoQuem}>
+                          {item.palco.pedido.quem}
+                        </small>
+                        {item.palco.pedido.texto}
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+
                 {item.reservas ? (
                   <ul className={s.reservas} aria-hidden="true">
                     {item.reservas.map((reserva, ordem) => (
@@ -168,7 +245,11 @@ export function Projetos({
                   </h3>
                   <div className={s.detalhes}>
                     <div className={s.detalhesMiolo}>
-                      <p className={s.frase}>{item.frase}</p>
+                      {item.fraseQueGira ? (
+                        <FraseQueGira {...item.fraseQueGira} />
+                      ) : (
+                        <p className={s.frase}>{item.frase}</p>
+                      )}
                       <p className={s.projetoDescricao({ tema: item.tema })}>
                         {item.descricao}
                       </p>

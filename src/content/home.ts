@@ -293,24 +293,20 @@ export const homeConteudo = homeTemplateDataSchema.parse({
           'A rede social de viagens só para celular, com um concierge que conversa com você e reserva nos lugares que usam o BotAí. Faz trio com a Tagged e a Blimey.',
         etiquetas: ['App mobile', 'Concierge com IA', 'Em lançamento'],
         link: { rotulo: 'Conhecer o Boraí', href: 'https://appborai.com' },
-        // Foto: Holger Woizick (Unsplash, licença livre), a mesma da landing do Boraí.
-        imagem: {
-          src: '/borai/fundo-jantar-ao-por-do-sol.webp',
-          alt: 'Mesa para dois à beira-mar ao pôr do sol',
+        fraseQueGira: {
+          antes: 'Já decidiu o que vai',
+          palavras: ['viver', 'conhecer', 'provar', 'descobrir', 'visitar', 'sentir', 'apreciar', 'reservar'],
+          depois: 'hoje?',
         },
-        reservas: [
-          'Yoga na praia · amanhã 7h · reservado',
-          'Mesa para 2 · hoje 20h · reservada',
-        ],
-        // Telas reais do app, com fotos dos lugares; a do meio é a do passeio de barco.
-        leque: {
-          telas: [
-            '/borai/foto-1-inicio.webp',
-            '/borai/foto-2-explorar.webp',
-            '/borai/foto-3-lugar.webp',
-            '/borai/foto-4-concierge.webp',
-            '/borai/pt-5-ioga.webp',
+        // O mesmo topo do appborai.com. Foto: Maurício Santos (Unsplash), Maresias, São Sebastião (SP).
+        palco: {
+          foto: { src: '/borai/hero-praia.webp', alt: 'Surfistas na praia ao fim da tarde' },
+          tela: '/borai/foto-1-inicio.webp',
+          avisos: [
+            { titulo: 'Reserva confirmada', sub: 'mesa na varanda · 20:00', tipo: 'certo' },
+            { titulo: 'Surf Clube Cambuci Dourado', sub: 'Cananéia · amanhã 7h · 3 pessoas', tipo: 'mare' },
           ],
+          pedido: { quem: 'Viajante · Cananéia', texto: 'Aula de surfe amanhã cedo, somos três' },
         },
       },
     ],

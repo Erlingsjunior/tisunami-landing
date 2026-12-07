@@ -20,6 +20,31 @@ export const projetosDataSchema = z.object({
         /** Até 2 avisos de reserva que flutuam sobre a foto (ex.: "Yoga na praia · amanhã 7h · reservado"). */
         reservas: z.array(z.string()).max(2).optional(),
         frase: z.string(),
+        /** Frase com uma palavra que troca (Boraí: "Já decidiu o que vai [viver] hoje?"). Substitui a frase. */
+        fraseQueGira: z
+          .object({
+            antes: z.string(),
+            palavras: z.array(z.string()).min(2),
+            depois: z.string(),
+          })
+          .optional(),
+        /** Palco igual ao topo do site do produto: foto, um celular, avisos e um pedido. */
+        palco: z
+          .object({
+            foto: z.object({ src: z.string(), alt: z.string() }),
+            tela: z.string(),
+            avisos: z
+              .array(
+                z.object({
+                  titulo: z.string(),
+                  sub: z.string(),
+                  tipo: z.enum(['certo', 'sol', 'mare']).default('mare'),
+                }),
+              )
+              .max(3),
+            pedido: z.object({ quem: z.string(), texto: z.string() }).optional(),
+          })
+          .optional(),
         descricao: z.string(),
         etiquetas: z.array(z.string()).default([]),
         /** externo: abre o site do produto em outra aba. Interno: página dentro da T.I.Sunami. */
