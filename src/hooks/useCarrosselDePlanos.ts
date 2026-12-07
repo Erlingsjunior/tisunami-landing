@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  * Pensa os planos no celular: uma fila que desliza para o lado (snap). Sabe
  * qual cartão está no centro (só ele mostra o botão) e começa centrado no
  * plano recomendado. Na tela larga a fila vira grade e nada disso aparece.
+ * `chave` muda quando a fila troca de cartões (outra aba): volta ao começo.
  */
-export function useCarrosselDePlanos(inicial: number) {
+export function useCarrosselDePlanos(inicial: number, chave = '') {
   const trilhoRef = useRef<HTMLDivElement>(null)
   const [atual, setAtual] = useState(inicial)
 
@@ -23,9 +24,11 @@ export function useCarrosselDePlanos(inicial: number) {
     })
   }, [])
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a chave troca os cartões da fila
   useEffect(() => {
     const trilho = trilhoRef.current
     if (!trilho) return
+    setAtual(inicial)
     let quadro = 0
     const aoRolar = () => {
       cancelAnimationFrame(quadro)
@@ -56,7 +59,7 @@ export function useCarrosselDePlanos(inicial: number) {
       cancelAnimationFrame(comeco)
       trilho.removeEventListener('scroll', aoRolar)
     }
-  }, [inicial, irPara])
+  }, [inicial, irPara, chave])
 
   return { trilhoRef, atual, irPara }
 }
