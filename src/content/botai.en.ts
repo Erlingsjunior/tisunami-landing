@@ -32,7 +32,6 @@ export const botaiConteudoEn = botaiTemplateDataSchema.parse({
   cabecalho: {
     marca: { sigla: 'T.I.', nome: 'Sunami', href: '/en' },
     inicio: 'home',
-    selo: 'BotAí',
     acao: { rotulo: 'Build my assistant', href: '#criar' },
     idiomas: {
       rotulo: 'Site language',

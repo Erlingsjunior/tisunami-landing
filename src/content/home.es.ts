@@ -18,7 +18,7 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
     marca: { sigla: 'T.I.', nome: 'Sunami', href: '#topo' },
     inicio: 'inicio',
     selo: 'IA first',
-    produtos: [{ rotulo: 'BotAí', href: '/botai' }],
+    produtos: [{ rotulo: 'BotAí', href: '/es/botai' }],
     acao: { rotulo: 'Contacto', href: '#contato' },
     idiomas: { rotulo: 'Idioma del sitio', opcoes: seletorDeIdioma('es') },
   },
