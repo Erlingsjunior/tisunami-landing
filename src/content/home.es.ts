@@ -235,7 +235,13 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
         frase: 'Tu asistente virtual. Él agenda, tú atiendes.',
         descricao:
           'Dile lo que tu empresa necesita y él crea el chatbot a medida; el chat de este sitio está hecho con él. Nuevo: prueba gratis el Especialista en Microsoft 365 y Copilot, hecho con Acronsoft (en portugués).',
-        etiquetas: ['Chatbot', 'WhatsApp', 'Microsoft 365', '7 días gratis'],
+        etiquetas: [
+          'Chatbot',
+          'WhatsApp',
+          'Microsoft 365',
+          '7 días gratis',
+          'Desde R$ 97',
+        ],
         link: { rotulo: 'Conocer BotAí', href: '/es/botai', externo: false },
         conversa: [
           { de: 'cliente', texto: '¡Hola! ¿Hay hora para mañana?' },

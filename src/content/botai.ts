@@ -1195,7 +1195,12 @@ export const botaiConteudo = botaiTemplateDataSchema.parse({
         {
           pergunta: 'Minha empresa é grande. Serve para mim?',
           resposta:
-            'Sim. O plano Master traz tudo da Suíte, atendimento VIP e suporte técnico. Todos os planos atendem no Airbnb, e a quantidade de hóspedes cresce com o plano; sem plano, você começa de graça com 5 hóspedes por mês. Ninguém é cortado por usar muito: passou da franquia, o assistente continua atendendo. Integração com outros sistemas é orçada à parte.',
+            'Sim. No “Monte seu pacote” você liga as peças que precisa, com VIP e suporte técnico. Hotel com mais de 30 quartos tem o pacote Hotel, sob consulta, com integração ao sistema do hotel. Ninguém é cortado por usar muito: passou da franquia, o assistente continua atendendo. Integração com outros sistemas é orçada à parte.',
+        },
+        {
+          pergunta: 'Qual é a diferença entre os pacotes BotAí e Boraí?',
+          resposta:
+            'O BotAí atende qualquer negócio e não cobra comissão. O Boraí é para quem recebe viajantes (hospedagem, bares e restaurantes, passeios e lojas): a mensalidade sai mais barata e você paga comissão só quando o cliente chega pelo QR Code. O desconto vale enquanto você estiver ativo no Boraí. Anfitrião do Airbnb começa de graça, com 5 hóspedes por mês.',
         },
         {
           pergunta: 'Como cancelo?',

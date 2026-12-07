@@ -240,7 +240,13 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
         frase: 'Your virtual assistant. It books, you serve.',
         descricao:
           'Tell it what your company needs and it builds a tailor-made chatbot; the chat on this site is built with it. New: try for free our Microsoft 365 and Copilot Specialist, made with Acronsoft (in Portuguese).',
-        etiquetas: ['Chatbot', 'WhatsApp', 'Microsoft 365', '7 days free'],
+        etiquetas: [
+          'Chatbot',
+          'WhatsApp',
+          'Microsoft 365',
+          '7 days free',
+          'From R$ 97',
+        ],
         link: { rotulo: 'Discover BotAí', href: '/en/botai', externo: false },
         conversa: [
           { de: 'cliente', texto: 'Hi! Any slots for tomorrow?' },

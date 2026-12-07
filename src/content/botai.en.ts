@@ -1114,7 +1114,12 @@ export const botaiConteudoEn = botaiTemplateDataSchema.parse({
         {
           pergunta: 'My company is large. Is it right for me?',
           resposta:
-            'Yes. The Master plan brings the whole Suite, VIP service and technical support. Every plan answers on Airbnb, and the number of guests grows with the plan; with no plan, you start free with 5 guests a month. Nobody gets cut off for using it a lot: go past your allowance and the assistant keeps answering. Integration with other systems is quoted separately.',
+            'Yes. In “Build your package” you switch on the pieces you need, including VIP service and technical support. Hotels with more than 30 rooms have the Hotel package, on request, with integration with the hotel system. Nobody gets cut off for using it a lot: go past your allowance and the assistant keeps answering. Integration with other systems is quoted separately.',
+        },
+        {
+          pergunta: 'What is the difference between BotAí and Boraí packages?',
+          resposta:
+            'BotAí serves any business and charges no commission. Boraí is for those who host travellers (accommodation, bars and restaurants, tours and shops): the monthly fee is lower and you pay a commission only when the customer arrives through the QR Code. The discount lasts for as long as you are active on Boraí. Airbnb hosts start free, with 5 guests a month.',
         },
         {
           pergunta: 'How do I cancel?',
