@@ -281,8 +281,8 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
           depois: 'hoy?',
         },
         palco: {
-          ...borai.palco!,
-          foto: { ...borai.palco!.foto, alt: 'Surfistas en la playa al final de la tarde' },
+          tela: '/borai/foto-1-inicio.webp',
+          foto: { src: '/borai/hero-praia.webp', alt: 'Surfistas en la playa al final de la tarde' },
           avisos: [
             { titulo: 'Reserva confirmada', sub: 'mesa en la terraza · 20:00', tipo: 'certo' },
             { titulo: 'Surf Clube Cambuci Dourado', sub: 'Cananéia · mañana 7 h · 3 personas', tipo: 'mare' },
