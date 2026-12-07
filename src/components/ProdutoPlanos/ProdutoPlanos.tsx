@@ -16,6 +16,7 @@ export function ProdutoPlanos({
   descricao,
   planos,
   nota,
+  faixa,
   pessoa,
 }: ProdutoPlanosProps) {
   const recomendado = Math.max(
@@ -33,6 +34,12 @@ export function ProdutoPlanos({
           <h2 className={s.titulo}>{titulo}</h2>
           <p className={s.descricao}>{descricao}</p>
         </header>
+        {faixa ? (
+          <p className={s.faixa}>
+            <strong className={s.faixaTitulo}>{faixa.titulo}</strong>{' '}
+            {faixa.texto}
+          </p>
+        ) : null}
         <div ref={fila.trilhoRef} className={s.grade}>
           {planos.map((plano, i) => {
             const destaque = plano.destaque ?? false

@@ -21,6 +21,8 @@ export const produtoPlanosDataSchema = z.object({
       acao: z.object({ rotulo: z.string(), href: z.string() }),
     }),
   ),
+  /** Faixa de convite acima dos planos (ex.: Airbnb grátis). */
+  faixa: z.object({ titulo: z.string(), texto: z.string() }).optional(),
   nota: z.string(),
   /** Para quem prefere conversar com uma pessoa antes de escolher. */
   pessoa: falarComPessoaDataSchema.optional(),

@@ -1182,7 +1182,7 @@ export const botaiConteudo = botaiTemplateDataSchema.parse({
         {
           pergunta: 'Minha empresa é grande. Serve para mim?',
           resposta:
-            'Sim. O plano Master traz tudo da Suíte, atende também os hóspedes dentro do Airbnb, e tem atendimento VIP e suporte técnico. Ninguém é cortado por usar muito: passou da franquia, o assistente continua atendendo. Integração com outros sistemas é orçada à parte.',
+            'Sim. O plano Master traz tudo da Suíte, atendimento VIP e suporte técnico. Todos os planos atendem no Airbnb, e a quantidade de hóspedes cresce com o plano; sem plano, você começa de graça com 5 hóspedes por mês. Ninguém é cortado por usar muito: passou da franquia, o assistente continua atendendo. Integração com outros sistemas é orçada à parte.',
         },
         {
           pergunta: 'Como cancelo?',

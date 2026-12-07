@@ -59,5 +59,9 @@ export const produtoPlanosStyles = {
       },
     },
   ),
+  // Convite cheio (nada vazio): vidro com a borda da onda.
+  faixa:
+    'rounded-[1.5rem] border border-onda/40 bg-corrente/25 px-6 py-5 text-base leading-relaxed text-espuma shadow-[0_0_32px_rgb(47_240_222/0.12)] sm:text-lg',
+  faixaTitulo: 'font-semibold text-onda',
   nota: 'text-sm text-neblina',
 }
