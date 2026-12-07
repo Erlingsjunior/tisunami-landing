@@ -2,18 +2,31 @@ import { ABRE_CONTATO } from '@/content/atalhos'
 import { chamadaDoBoraiConteudo } from '@/content/borai'
 import { janelaDeContatoConteudo } from '@/content/contatoDoBotai'
 import { especialistaConteudo } from '@/content/especialista'
+import { seletorDeIdioma } from '@/content/idiomas'
 import { planosDoBotai } from '@/content/planosDoBotai'
 import { vitrineDeNegociosConteudo } from '@/content/vitrineDeNegocios'
 import { botaiTemplateDataSchema } from '@/templates/BotaiTemplate/BotaiTemplate.schema'
 
+/** Título e descrição da página (cabeça do HTML). */
+export const botaiSeo = {
+  titulo: 'BotAí — Assistente virtual de WhatsApp em minutos · T.I.Sunami',
+  descricao:
+    'Converse com o Dave e crie, em poucos minutos, um assistente de WhatsApp que atende, tira dúvidas, informa preços e agenda. 7 dias grátis. Um produto T.I.Sunami.',
+}
+
 /**
  * Conteúdo da página do BotAí. "BotAí" é o nome de trabalho do produto:
- * trocar o nome é trocar os textos deste arquivo.
+ * trocar o nome é trocar os textos deste arquivo. Versões em inglês e
+ * espanhol: botai.en.ts e botai.es.ts.
  */
 export const botaiConteudo = botaiTemplateDataSchema.parse({
   cabecalho: {
     marca: { sigla: 'T.I.', nome: 'Sunami', href: '/' },
     acao: { rotulo: 'Criar meu assistente', href: '#criar' },
+    idiomas: {
+      rotulo: 'Idioma do site',
+      opcoes: seletorDeIdioma('pt', 'botai'),
+    },
   },
   abas: {
     rotulo: 'O que você quer experimentar',

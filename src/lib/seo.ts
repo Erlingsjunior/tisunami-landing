@@ -1,4 +1,10 @@
-import { IDIOMAS, type Idioma, idiomas, SITE } from '@/content/idiomas'
+import {
+  caminhoNoIdioma,
+  IDIOMAS,
+  type Idioma,
+  idiomas,
+  SITE,
+} from '@/content/idiomas'
 
 const IMAGEM = `${SITE}/marca/previa-tisunami.png`
 
@@ -51,6 +57,43 @@ export function cabecaDaHome(
         href: `${SITE}${idiomas[codigo].caminho}`,
       })),
       { rel: 'alternate', hrefLang: 'x-default', href: `${SITE}/` },
+    ],
+  }
+}
+
+/**
+ * Cabeça de uma página que existe nos três idiomas (ex.: 'botai'): título,
+ * descrição, endereço canônico, as outras versões (hreflang) e a prévia de link.
+ */
+export function cabecaDaPagina(
+  idioma: Idioma,
+  pagina: string,
+  seo: { titulo: string; descricao: string },
+) {
+  const endereco = `${SITE}${caminhoNoIdioma(idioma, pagina)}`
+  return {
+    meta: [
+      { title: seo.titulo },
+      { name: 'description', content: seo.descricao },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: 'T.I.Sunami' },
+      { property: 'og:title', content: seo.titulo },
+      { property: 'og:description', content: seo.descricao },
+      { property: 'og:url', content: endereco },
+      { property: 'og:locale', content: idiomas[idioma].og },
+    ],
+    links: [
+      { rel: 'canonical', href: endereco },
+      ...IDIOMAS.map((codigo) => ({
+        rel: 'alternate',
+        hrefLang: idiomas[codigo].lang,
+        href: `${SITE}${caminhoNoIdioma(codigo, pagina)}`,
+      })),
+      {
+        rel: 'alternate',
+        hrefLang: 'x-default',
+        href: `${SITE}${caminhoNoIdioma('pt', pagina)}`,
+      },
     ],
   }
 }

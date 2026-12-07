@@ -241,7 +241,7 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
         descricao:
           'Tell it what your company needs and it builds a tailor-made chatbot; the chat on this site is built with it. New: try for free our Microsoft 365 and Copilot Specialist, made with Acronsoft (in Portuguese).',
         etiquetas: ['Chatbot', 'WhatsApp', 'Microsoft 365', '7 days free'],
-        link: { rotulo: 'Discover BotAí', href: '/botai', externo: false },
+        link: { rotulo: 'Discover BotAí', href: '/en/botai', externo: false },
         conversa: [
           { de: 'cliente', texto: 'Hi! Any slots for tomorrow?' },
           { de: 'assistente', texto: 'Sure: 10am or 3:30pm. Which one?' },

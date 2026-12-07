@@ -3,7 +3,11 @@ import { useEffect } from 'react'
 import { BOTAI_API } from '@/services/botai'
 
 /** Páginas que já têm um chat próprio na tela: o da Marina some ali para não confundir. */
-export const PAGINAS_SEM_CHAT_DO_SITE = ['/botai'] as const
+export const PAGINAS_SEM_CHAT_DO_SITE = [
+  '/botai',
+  '/en/botai',
+  '/es/botai',
+] as const
 
 const naPagina = (caminho: string, pagina: string) =>
   caminho === pagina || caminho.startsWith(`${pagina}/`)

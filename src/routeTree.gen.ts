@@ -17,6 +17,8 @@ import { Route as EsRouteImport } from './routes/es'
 import { Route as PainelRouteImport } from './routes/painel'
 import { Route as CartaoIndexRouteImport } from './routes/cartao/index'
 import { Route as CartaoCodigoRouteImport } from './routes/cartao/$codigo'
+import { Route as EnBotaiRouteImport } from './routes/en_.botai'
+import { Route as EsBotaiRouteImport } from './routes/es_.botai'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +60,16 @@ const CartaoCodigoRoute = CartaoCodigoRouteImport.update({
   path: '/cartao/$codigo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnBotaiRoute = EnBotaiRouteImport.update({
+  id: '/en_/botai',
+  path: '/en/botai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsBotaiRoute = EsBotaiRouteImport.update({
+  id: '/es_/botai',
+  path: '/es/botai',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -67,6 +79,8 @@ export interface FileRoutesByFullPath {
   '/es': typeof EsRoute
   '/painel': typeof PainelRoute
   '/cartao/$codigo': typeof CartaoCodigoRoute
+  '/en/botai': typeof EnBotaiRoute
+  '/es/botai': typeof EsBotaiRoute
   '/cartao/': typeof CartaoIndexRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +91,8 @@ export interface FileRoutesByTo {
   '/es': typeof EsRoute
   '/painel': typeof PainelRoute
   '/cartao/$codigo': typeof CartaoCodigoRoute
+  '/en/botai': typeof EnBotaiRoute
+  '/es/botai': typeof EsBotaiRoute
   '/cartao': typeof CartaoIndexRoute
 }
 export interface FileRoutesById {
@@ -88,6 +104,8 @@ export interface FileRoutesById {
   '/es': typeof EsRoute
   '/painel': typeof PainelRoute
   '/cartao/$codigo': typeof CartaoCodigoRoute
+  '/en_/botai': typeof EnBotaiRoute
+  '/es_/botai': typeof EsBotaiRoute
   '/cartao/': typeof CartaoIndexRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +118,8 @@ export interface FileRouteTypes {
     | '/es'
     | '/painel'
     | '/cartao/$codigo'
+    | '/en/botai'
+    | '/es/botai'
     | '/cartao/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +130,8 @@ export interface FileRouteTypes {
     | '/es'
     | '/painel'
     | '/cartao/$codigo'
+    | '/en/botai'
+    | '/es/botai'
     | '/cartao'
   id:
     | '__root__'
@@ -120,6 +142,8 @@ export interface FileRouteTypes {
     | '/es'
     | '/painel'
     | '/cartao/$codigo'
+    | '/en_/botai'
+    | '/es_/botai'
     | '/cartao/'
   fileRoutesById: FileRoutesById
 }
@@ -131,6 +155,8 @@ export interface RootRouteChildren {
   EsRoute: typeof EsRoute
   PainelRoute: typeof PainelRoute
   CartaoCodigoRoute: typeof CartaoCodigoRoute
+  EnBotaiRoute: typeof EnBotaiRoute
+  EsBotaiRoute: typeof EsBotaiRoute
   CartaoIndexRoute: typeof CartaoIndexRoute
 }
 
@@ -192,6 +218,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CartaoCodigoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en_/botai': {
+      id: '/en_/botai'
+      path: '/en/botai'
+      fullPath: '/en/botai'
+      preLoaderRoute: typeof EnBotaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es_/botai': {
+      id: '/es_/botai'
+      path: '/es/botai'
+      fullPath: '/es/botai'
+      preLoaderRoute: typeof EsBotaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -203,6 +243,8 @@ const rootRouteChildren: RootRouteChildren = {
   EsRoute: EsRoute,
   PainelRoute: PainelRoute,
   CartaoCodigoRoute: CartaoCodigoRoute,
+  EnBotaiRoute: EnBotaiRoute,
+  EsBotaiRoute: EsBotaiRoute,
   CartaoIndexRoute: CartaoIndexRoute,
 }
 export const routeTree = rootRouteImport

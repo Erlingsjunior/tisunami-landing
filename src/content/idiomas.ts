@@ -42,13 +42,21 @@ export const idiomas: Record<
   },
 }
 
-/** Lista do seletor de idioma, com o atual marcado. */
-export function seletorDeIdioma(atual: Idioma) {
+/** Endereço de uma página no idioma: /botai, /en/botai, /es/botai. */
+export function caminhoNoIdioma(codigo: Idioma, pagina: string) {
+  return codigo === 'pt' ? `/${pagina}` : `${idiomas[codigo].caminho}/${pagina}`
+}
+
+/**
+ * Lista do seletor de idioma, com o atual marcado. Sem `pagina`, leva às
+ * versões da home; com `pagina` (ex.: 'botai'), às versões daquela página.
+ */
+export function seletorDeIdioma(atual: Idioma, pagina?: string) {
   return IDIOMAS.map((codigo) => ({
     rotulo: idiomas[codigo].rotulo,
     nome: idiomas[codigo].nome,
     lang: idiomas[codigo].lang,
-    href: idiomas[codigo].atalho,
+    href: pagina ? caminhoNoIdioma(codigo, pagina) : idiomas[codigo].atalho,
     atual: codigo === atual,
   }))
 }
