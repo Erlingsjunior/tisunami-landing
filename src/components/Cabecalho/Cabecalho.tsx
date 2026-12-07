@@ -30,7 +30,7 @@ export function Cabecalho({
               {produto.rotulo}
             </a>
           ))}
-          {aoAbrirSelo ? (
+          {!selo ? null : aoAbrirSelo ? (
             <button
               type="button"
               className={`${s.selo} ${s.seloBotao}`}

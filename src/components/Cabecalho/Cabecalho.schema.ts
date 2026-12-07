@@ -12,7 +12,8 @@ export const cabecalhoDataSchema = z.object({
   }),
   /** Palavra que completa o rótulo acessível da marca: "início". */
   inicio: z.string().default('início'),
-  selo: z.string(),
+  /** Selo do topo (ex.: "IA first"). Sem ele, o topo fica só com os atalhos. */
+  selo: z.string().optional(),
   /** Atalhos para as páginas dos produtos (ex.: BotAí), sempre à vista no topo. */
   produtos: z
     .array(z.object({ rotulo: z.string(), href: z.string() }))

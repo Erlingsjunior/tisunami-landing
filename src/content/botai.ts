@@ -13,7 +13,6 @@ import { botaiTemplateDataSchema } from '@/templates/BotaiTemplate/BotaiTemplate
 export const botaiConteudo = botaiTemplateDataSchema.parse({
   cabecalho: {
     marca: { sigla: 'T.I.', nome: 'Sunami', href: '/' },
-    selo: 'BotAí',
     acao: { rotulo: 'Criar meu assistente', href: '#criar' },
   },
   abas: {
