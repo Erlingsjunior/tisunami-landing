@@ -18,6 +18,7 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
     marca: { sigla: 'T.I.', nome: 'Sunami', href: '#topo' },
     inicio: 'home',
     selo: 'AI first',
+    produtos: [{ rotulo: 'BotAí', href: '/botai' }],
     acao: { rotulo: 'Contact', href: '#contato' },
     idiomas: { rotulo: 'Site language', opcoes: seletorDeIdioma('en') },
   },
@@ -279,17 +280,40 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
         link: { rotulo: 'Discover Boraí', href: 'https://appborai.com' },
         fraseQueGira: {
           antes: 'Have you decided what to',
-          palavras: ['live', 'discover', 'taste', 'explore', 'visit', 'feel', 'enjoy', 'book'],
+          palavras: [
+            'live',
+            'discover',
+            'taste',
+            'explore',
+            'visit',
+            'feel',
+            'enjoy',
+            'book',
+          ],
           depois: 'today?',
         },
         palco: {
           tela: '/borai/foto-1-inicio.webp',
-          foto: { src: '/borai/hero-praia.webp', alt: 'Surfers on the beach in the late afternoon' },
+          foto: {
+            src: '/borai/hero-praia.webp',
+            alt: 'Surfers on the beach in the late afternoon',
+          },
           avisos: [
-            { titulo: 'Booking confirmed', sub: 'table on the terrace · 8pm', tipo: 'certo' },
-            { titulo: 'Surf Clube Cambuci Dourado', sub: 'Cananéia · tomorrow 7am · 3 people', tipo: 'mare' },
+            {
+              titulo: 'Booking confirmed',
+              sub: 'table on the terrace · 8pm',
+              tipo: 'certo',
+            },
+            {
+              titulo: 'Surf Clube Cambuci Dourado',
+              sub: 'Cananéia · tomorrow 7am · 3 people',
+              tipo: 'mare',
+            },
           ],
-          pedido: { quem: 'Traveller · Cananéia', texto: 'Surf lesson early tomorrow, there are three of us' },
+          pedido: {
+            quem: 'Traveller · Cananéia',
+            texto: 'Surf lesson early tomorrow, there are three of us',
+          },
         },
       },
     ],

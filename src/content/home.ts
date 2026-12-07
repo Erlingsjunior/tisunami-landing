@@ -14,6 +14,7 @@ export const homeConteudo = homeTemplateDataSchema.parse({
     marca: { sigla: 'T.I.', nome: 'Sunami', href: '#topo' },
     inicio: 'início',
     selo: 'IA first',
+    produtos: [{ rotulo: 'BotAí', href: '/botai' }],
     acao: { rotulo: 'Contato', href: '#contato' },
     idiomas: { rotulo: 'Idioma do site', opcoes: seletorDeIdioma('pt') },
   },
@@ -295,18 +296,41 @@ export const homeConteudo = homeTemplateDataSchema.parse({
         link: { rotulo: 'Conhecer o Boraí', href: 'https://appborai.com' },
         fraseQueGira: {
           antes: 'Já decidiu o que vai',
-          palavras: ['viver', 'conhecer', 'provar', 'descobrir', 'visitar', 'sentir', 'apreciar', 'reservar'],
+          palavras: [
+            'viver',
+            'conhecer',
+            'provar',
+            'descobrir',
+            'visitar',
+            'sentir',
+            'apreciar',
+            'reservar',
+          ],
           depois: 'hoje?',
         },
         // O mesmo topo do appborai.com. Foto: Maurício Santos (Unsplash), Maresias, São Sebastião (SP).
         palco: {
-          foto: { src: '/borai/hero-praia.webp', alt: 'Surfistas na praia ao fim da tarde' },
+          foto: {
+            src: '/borai/hero-praia.webp',
+            alt: 'Surfistas na praia ao fim da tarde',
+          },
           tela: '/borai/foto-1-inicio.webp',
           avisos: [
-            { titulo: 'Reserva confirmada', sub: 'mesa na varanda · 20:00', tipo: 'certo' },
-            { titulo: 'Surf Clube Cambuci Dourado', sub: 'Cananéia · amanhã 7h · 3 pessoas', tipo: 'mare' },
+            {
+              titulo: 'Reserva confirmada',
+              sub: 'mesa na varanda · 20:00',
+              tipo: 'certo',
+            },
+            {
+              titulo: 'Surf Clube Cambuci Dourado',
+              sub: 'Cananéia · amanhã 7h · 3 pessoas',
+              tipo: 'mare',
+            },
           ],
-          pedido: { quem: 'Viajante · Cananéia', texto: 'Aula de surfe amanhã cedo, somos três' },
+          pedido: {
+            quem: 'Viajante · Cananéia',
+            texto: 'Aula de surfe amanhã cedo, somos três',
+          },
         },
       },
     ],

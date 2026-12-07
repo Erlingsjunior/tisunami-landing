@@ -13,6 +13,10 @@ export const cabecalhoDataSchema = z.object({
   /** Palavra que completa o rótulo acessível da marca: "início". */
   inicio: z.string().default('início'),
   selo: z.string(),
+  /** Atalhos para as páginas dos produtos (ex.: BotAí), sempre à vista no topo. */
+  produtos: z
+    .array(z.object({ rotulo: z.string(), href: z.string() }))
+    .optional(),
   /** Atalho que fica sempre à mão, como o do contato. */
   acao: z.object({ rotulo: z.string(), href: z.string() }).optional(),
   /** Atalho discreto para falar com uma pessoa (no celular, só o ícone). */

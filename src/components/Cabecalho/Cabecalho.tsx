@@ -7,6 +7,7 @@ export function Cabecalho({
   marca,
   inicio,
   selo,
+  produtos,
   acao,
   pessoa,
   idiomas,
@@ -24,6 +25,11 @@ export function Cabecalho({
           {marca.nome}
         </a>
         <div className={s.lado}>
+          {produtos?.map((produto) => (
+            <a key={produto.href} className={s.produto} href={produto.href}>
+              {produto.rotulo}
+            </a>
+          ))}
           {aoAbrirSelo ? (
             <button
               type="button"

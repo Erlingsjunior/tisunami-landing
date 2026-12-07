@@ -18,6 +18,7 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
     marca: { sigla: 'T.I.', nome: 'Sunami', href: '#topo' },
     inicio: 'inicio',
     selo: 'IA first',
+    produtos: [{ rotulo: 'BotAí', href: '/botai' }],
     acao: { rotulo: 'Contacto', href: '#contato' },
     idiomas: { rotulo: 'Idioma del sitio', opcoes: seletorDeIdioma('es') },
   },
@@ -277,17 +278,40 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
         link: { rotulo: 'Conocer Boraí', href: 'https://appborai.com' },
         fraseQueGira: {
           antes: '¿Ya decidiste qué vas a',
-          palavras: ['vivir', 'conocer', 'probar', 'descubrir', 'visitar', 'sentir', 'disfrutar', 'reservar'],
+          palavras: [
+            'vivir',
+            'conocer',
+            'probar',
+            'descubrir',
+            'visitar',
+            'sentir',
+            'disfrutar',
+            'reservar',
+          ],
           depois: 'hoy?',
         },
         palco: {
           tela: '/borai/foto-1-inicio.webp',
-          foto: { src: '/borai/hero-praia.webp', alt: 'Surfistas en la playa al final de la tarde' },
+          foto: {
+            src: '/borai/hero-praia.webp',
+            alt: 'Surfistas en la playa al final de la tarde',
+          },
           avisos: [
-            { titulo: 'Reserva confirmada', sub: 'mesa en la terraza · 20:00', tipo: 'certo' },
-            { titulo: 'Surf Clube Cambuci Dourado', sub: 'Cananéia · mañana 7 h · 3 personas', tipo: 'mare' },
+            {
+              titulo: 'Reserva confirmada',
+              sub: 'mesa en la terraza · 20:00',
+              tipo: 'certo',
+            },
+            {
+              titulo: 'Surf Clube Cambuci Dourado',
+              sub: 'Cananéia · mañana 7 h · 3 personas',
+              tipo: 'mare',
+            },
           ],
-          pedido: { quem: 'Viajero · Cananéia', texto: 'Clase de surf mañana temprano, somos tres' },
+          pedido: {
+            quem: 'Viajero · Cananéia',
+            texto: 'Clase de surf mañana temprano, somos tres',
+          },
         },
       },
     ],
