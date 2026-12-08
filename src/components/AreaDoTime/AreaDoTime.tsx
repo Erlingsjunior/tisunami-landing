@@ -76,15 +76,18 @@ export function AreaDoTime({
                 className={s.coluna({
                   lado: conversas.lado,
                   aberta: conversas.aberta,
+                  visual: chat.visual,
                 })}
                 aria-label={textos.titulo}
               >
-                <div className={s.colunaTopo}>
-                  <span className={s.colunaTitulo}>{textos.titulo}</span>
+                <div className={s.colunaTopo({ visual: chat.visual })}>
+                  <span className={s.colunaTitulo({ visual: chat.visual })}>
+                    {textos.titulo}
+                  </span>
                   <span className={s.colunaBotoes}>
                     <button
                       type="button"
-                      className={s.icone}
+                      className={s.icone({ visual: chat.visual })}
                       title={textos.trocarLado}
                       aria-label={textos.trocarLado}
                       onClick={conversas.aoTrocarLado}
@@ -93,7 +96,7 @@ export function AreaDoTime({
                     </button>
                     <button
                       type="button"
-                      className={`${s.icone} lg:hidden`}
+                      className={`${s.icone({ visual: chat.visual })} lg:hidden`}
                       title={textos.esconder}
                       aria-label={textos.esconder}
                       onClick={conversas.aoAlternar}
@@ -103,12 +106,23 @@ export function AreaDoTime({
                   </span>
                 </div>
                 <div className={s.nova}>
-                  <BotaoDeAgua
-                    rotulo={textos.nova}
-                    tamanho="pequeno"
-                    icone={Plus}
-                    aoClicar={conversas.aoNova}
-                  />
+                  {chat.visual === 'vidro' ? (
+                    <BotaoDeAgua
+                      rotulo={textos.nova}
+                      tamanho="pequeno"
+                      icone={Plus}
+                      aoClicar={conversas.aoNova}
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      className={s.novaFluent}
+                      onClick={conversas.aoNova}
+                    >
+                      <Plus className="size-4" aria-hidden="true" />
+                      {textos.nova}
+                    </button>
+                  )}
                 </div>
                 {conversas.lista.length ? (
                   <ul className={s.lista}>
@@ -118,7 +132,7 @@ export function AreaDoTime({
                         <li key={conversa.sessao}>
                           <button
                             type="button"
-                            className={s.item({ atual })}
+                            className={s.item({ atual, visual: chat.visual })}
                             aria-current={atual ? 'true' : undefined}
                             onClick={() =>
                               conversas.aoEscolher(conversa.sessao)
@@ -127,7 +141,9 @@ export function AreaDoTime({
                             <span className={s.itemTitulo}>
                               {conversa.titulo}
                             </span>
-                            <span className={s.itemQuando}>
+                            <span
+                              className={s.itemQuando({ visual: chat.visual })}
+                            >
                               {atual ? textos.atual : conversa.quando}
                             </span>
                           </button>
@@ -136,7 +152,9 @@ export function AreaDoTime({
                     })}
                   </ul>
                 ) : (
-                  <p className={s.vazio}>{textos.vazio}</p>
+                  <p className={s.vazio({ visual: chat.visual })}>
+                    {textos.vazio}
+                  </p>
                 )}
               </aside>
 
@@ -151,7 +169,7 @@ export function AreaDoTime({
                     {textos.mostrar}
                   </button>
                 )}
-                <div className={s.moldura}>
+                <div className={s.moldura({ visual: chat.visual })}>
                   {chat.situacao === 'pronto' ? (
                     <iframe
                       key={chat.endereco}

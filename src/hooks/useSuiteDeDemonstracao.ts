@@ -7,13 +7,18 @@ import type {
 const CHAVE = 'tisunami-suite-exemplo-v1'
 const CHAVE_DO_JEITO = 'tisunami-suite-tarefas-jeito'
 
+export type EtapaDaTarefa = { id: string; texto: string; feita: boolean }
 export type TarefaDoDia = {
   id: string
   alvo: string
   origem: 'agenda' | 'estoque' | 'sua'
   feita: boolean
   texto: string
+  etapas?: EtapaDaTarefa[]
 }
+
+/** quanto dura a comemoração antes de a tarefa descer para as finalizadas */
+const COMEMORACAO_MS = 1100
 export type JeitoDasTarefas = 'lista' | 'cards'
 
 /** Horários da agenda do exemplo: das 9h às 18h, de meia em meia hora. */
@@ -43,6 +48,10 @@ export function useSuiteDeDemonstracao(exemplo: NegocioDeExemplo) {
   // vira true depois de ler o exemplo guardado: o atendente só compara daí em diante
   const [pronto, setPronto] = useState(false)
   const [jeito, setJeito] = useState<JeitoDasTarefas>('lista')
+  // a tarefa que está sendo comemorada (some para baixo quando acaba)
+  const [comemorando, setComemorando] = useState<string | null>(null)
+  // as etapas da tarefa nova, antes de adicionar
+  const [etapasNovas, setEtapasNovas] = useState<string[]>([])
   // vaga da agenda escolhida para marcar (hora e profissional)
   const [rascunho, setRascunho] = useState<{
     inicio: string
@@ -155,6 +164,7 @@ export function useSuiteDeDemonstracao(exemplo: NegocioDeExemplo) {
         origem: 'sua' as const,
         feita: t.feita,
         texto: t.texto,
+        etapas: t.etapas,
       })),
     ]
     const tarefasDoEstoque = estoqueBaixo.map((p) => ({
@@ -174,6 +184,15 @@ export function useSuiteDeDemonstracao(exemplo: NegocioDeExemplo) {
       pelosBot: negocio.atendimentos.filter((a) => a.origem === 'bot').length,
     }
   }, [negocio])
+
+  const comemorarE = (qual: string, depois: () => void) => {
+    if (comemorando) return
+    setComemorando(qual)
+    window.setTimeout(() => {
+      depois()
+      setComemorando(null)
+    }, COMEMORACAO_MS)
+  }
 
   const acoes = {
     marcar: (dados: {
@@ -219,18 +238,61 @@ export function useSuiteDeDemonstracao(exemplo: NegocioDeExemplo) {
           a.id === qual ? { ...a, situacao } : a,
         ),
       })),
-    novaTarefa: (texto: string) =>
+    novaTarefa: (texto: string) => {
+      const etapas = etapasNovas.map((e) => ({
+        id: id(),
+        texto: e,
+        feita: false,
+      }))
       mudar((n) =>
         texto.trim()
           ? {
               ...n,
               tarefas: [
                 ...n.tarefas,
-                { id: id(), texto: texto.trim(), feita: false },
+                {
+                  id: id(),
+                  texto: texto.trim(),
+                  feita: false,
+                  ...(etapas.length ? { etapas } : {}),
+                },
               ],
             }
           : n,
-      ),
+      )
+      if (texto.trim()) setEtapasNovas([])
+    },
+    porEtapaNova: (texto: string) => {
+      const limpo = texto.trim().slice(0, 80)
+      if (limpo) setEtapasNovas((antes) => [...antes, limpo].slice(0, 12))
+    },
+    tirarEtapaNova: (posicao: number) =>
+      setEtapasNovas((antes) => antes.filter((_, i) => i !== posicao)),
+    /** marca uma etapa; a última feita fecha a tarefa, com comemoração */
+    etapa: (tarefaId: string, etapaId: string) => {
+      const tarefa = negocio.tarefas.find((t) => t.id === tarefaId)
+      const etapas = (tarefa?.etapas ?? []).map((e) =>
+        e.id === etapaId ? { ...e, feita: !e.feita } : e,
+      )
+      const todas = etapas.length > 0 && etapas.every((e) => e.feita)
+      mudar((n) => ({
+        ...n,
+        tarefas: n.tarefas.map((t) =>
+          t.id === tarefaId
+            ? { ...t, etapas, feita: todas ? t.feita : false }
+            : t,
+        ),
+      }))
+      if (todas && tarefa && !tarefa.feita)
+        comemorarE(tarefaId, () =>
+          mudar((n) => ({
+            ...n,
+            tarefas: n.tarefas.map((t) =>
+              t.id === tarefaId ? { ...t, feita: true } : t,
+            ),
+          })),
+        )
+    },
     alternarTarefa: (qual: string) =>
       mudar((n) => ({
         ...n,
@@ -240,9 +302,14 @@ export function useSuiteDeDemonstracao(exemplo: NegocioDeExemplo) {
       })),
     /** o tique da tarefa: atender, repor 10 ou marcar a da pessoa */
     tique: (tarefa: TarefaDoDia) => {
-      if (tarefa.origem === 'sua') acoes.alternarTarefa(tarefa.alvo)
-      else if (tarefa.origem === 'estoque') acoes.estoque(tarefa.alvo, 10)
-      else acoes.situacao(tarefa.alvo, tarefa.feita ? 'marcado' : 'atendido')
+      const fazer = () => {
+        if (tarefa.origem === 'sua') acoes.alternarTarefa(tarefa.alvo)
+        else if (tarefa.origem === 'estoque') acoes.estoque(tarefa.alvo, 10)
+        else acoes.situacao(tarefa.alvo, tarefa.feita ? 'marcado' : 'atendido')
+      }
+      // desfazer é na hora; terminar ganha a comemoração antes de descer
+      if (tarefa.feita) fazer()
+      else comemorarE(tarefa.id, fazer)
     },
     textoDoServico: (
       qual: string,
@@ -334,6 +401,8 @@ export function useSuiteDeDemonstracao(exemplo: NegocioDeExemplo) {
   return {
     negocio,
     pronto,
+    comemorando,
+    etapasNovas,
     jeito,
     escolherJeito: (novo: JeitoDasTarefas) => {
       setJeito(novo)

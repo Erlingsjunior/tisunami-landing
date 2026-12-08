@@ -4,6 +4,7 @@ import type { SituacaoDoChat } from '@/hooks/useChatAoVivo'
 import type { areaDoTimeDataSchema } from './AreaDoTime.schema'
 
 export type FaseDaArea = 'carregando' | 'login' | 'dentro'
+export type VisualDaConversa = 'vidro' | 'fluentEscuro' | 'fluentClaro'
 export type OpcaoDaArea = 'maia' | 'marina' | 'suite' | 'dave' | 'cartao'
 export type LadoDasConversas = 'esquerda' | 'direita'
 
@@ -25,7 +26,13 @@ export type AreaDoTimeProps = z.input<typeof areaDoTimeDataSchema> & {
   /** Endereço do cartão de visitas de quem entrou. */
   cartao: string
   /** Janela de chat aberta (Maia ou Marina): endereço e se o motor respondeu. */
-  chat: { endereco: string; titulo: string; situacao: SituacaoDoChat } | null
+  chat: {
+    endereco: string
+    titulo: string
+    situacao: SituacaoDoChat
+    /** o jeito da coluna de conversas: vidro (Marina) ou o da Microsoft (Maia), claro ou escuro como o chat */
+    visual: VisualDaConversa
+  } | null
   /** Conversas antigas com o agente aberto, para continuar ou começar outra. */
   conversas: {
     lista: ConversaNaLista[]

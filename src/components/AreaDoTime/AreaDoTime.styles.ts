@@ -35,7 +35,7 @@ export const areaDoTimeStyles = {
     'relative flex min-h-0 flex-1 gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-500',
   // A coluna de conversas troca de lado (esquerda ou direita) com um toque.
   coluna: cva(
-    'flex w-64 shrink-0 flex-col overflow-hidden rounded-2xl border border-onda/20 bg-abismo/70 backdrop-blur-xl max-lg:absolute max-lg:inset-y-0 max-lg:z-10 max-lg:w-[min(80vw,18rem)] max-lg:shadow-[0_0_60px_rgb(0_0_0/0.8)]',
+    'flex w-64 shrink-0 flex-col overflow-hidden border transition-colors duration-300 max-lg:absolute max-lg:inset-y-0 max-lg:z-10 max-lg:w-[min(80vw,18rem)] max-lg:shadow-[0_0_60px_rgb(0_0_0/0.8)]',
     {
       variants: {
         lado: {
@@ -43,39 +43,138 @@ export const areaDoTimeStyles = {
           direita: 'order-last max-lg:right-0',
         },
         aberta: { true: '', false: 'max-lg:hidden' },
-      },
-    },
-  ),
-  colunaTopo:
-    'flex items-center justify-between gap-2 border-b border-espuma/10 px-3 py-2.5',
-  colunaTitulo:
-    'text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-neblina',
-  colunaBotoes: 'flex items-center gap-1',
-  icone:
-    'inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-neblina transition-colors duration-300 hover:bg-espuma/10 hover:text-onda focus-visible:outline-2 focus-visible:outline-onda',
-  nova: 'mx-3 mt-3 flex [&>*]:w-full',
-  lista:
-    'mt-2 flex min-h-0 flex-1 list-none flex-col gap-0.5 overflow-y-auto p-2',
-  item: cva(
-    'flex w-full cursor-pointer flex-col items-start gap-0.5 rounded-xl px-3 py-2 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-onda',
-    {
-      variants: {
-        atual: {
-          true: 'bg-onda/20 text-espuma',
-          false: 'text-neblina hover:bg-espuma/[0.07] hover:text-espuma',
+        // Maia: o jeito dos apps da Microsoft (Segoe, cinzas e azul), claro ou escuro como o chat
+        visual: {
+          vidro: 'rounded-2xl border-onda/20 bg-abismo/70 backdrop-blur-xl',
+          fluentEscuro:
+            "rounded-lg border-[#3D3D3D] bg-[#292929] font-['Segoe_UI',system-ui,sans-serif]",
+          fluentClaro:
+            "rounded-lg border-[#E0E0E0] bg-[#FAFAFA] font-['Segoe_UI',system-ui,sans-serif]",
         },
       },
     },
   ),
+  colunaTopo: cva(
+    'flex items-center justify-between gap-2 border-b px-3 py-2.5',
+    {
+      variants: {
+        visual: {
+          vidro: 'border-espuma/10',
+          fluentEscuro: 'border-[#3D3D3D]',
+          fluentClaro: 'border-[#E0E0E0]',
+        },
+      },
+    },
+  ),
+  colunaTitulo: cva('text-[0.6875rem] font-semibold uppercase', {
+    variants: {
+      visual: {
+        vidro: 'tracking-[0.2em] text-neblina',
+        fluentEscuro: 'tracking-[0.08em] text-[#D6D6D6]',
+        fluentClaro: 'tracking-[0.08em] text-[#424242]',
+      },
+    },
+  }),
+  colunaBotoes: 'flex items-center gap-1',
+  icone: cva(
+    'inline-flex size-8 cursor-pointer items-center justify-center transition-colors duration-300 focus-visible:outline-2',
+    {
+      variants: {
+        visual: {
+          vidro:
+            'rounded-full text-neblina hover:bg-espuma/10 hover:text-onda focus-visible:outline-onda',
+          fluentEscuro:
+            'rounded-md text-[#D6D6D6] hover:bg-[#3D3D3D] focus-visible:outline-[#77B7F7]',
+          fluentClaro:
+            'rounded-md text-[#424242] hover:bg-[#F0F0F0] focus-visible:outline-[#0F6CBD]',
+        },
+      },
+    },
+  ),
+  nova: 'mx-3 mt-3 flex [&>*]:w-full',
+  novaFluent:
+    'inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#0F6CBD] px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#115EA3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#77B7F7]',
+  lista:
+    'mt-2 flex min-h-0 flex-1 list-none flex-col gap-0.5 overflow-y-auto p-2',
+  item: cva(
+    'flex w-full cursor-pointer flex-col items-start gap-0.5 px-3 py-2 text-left transition-colors duration-200 focus-visible:outline-2',
+    {
+      variants: {
+        atual: { true: '', false: '' },
+        visual: {
+          vidro: 'rounded-xl focus-visible:outline-onda',
+          fluentEscuro:
+            'rounded-md border-l-[3px] focus-visible:outline-[#77B7F7]',
+          fluentClaro:
+            'rounded-md border-l-[3px] focus-visible:outline-[#0F6CBD]',
+        },
+      },
+      compoundVariants: [
+        { visual: 'vidro', atual: true, class: 'bg-onda/20 text-espuma' },
+        {
+          visual: 'vidro',
+          atual: false,
+          class: 'text-neblina hover:bg-espuma/[0.07] hover:text-espuma',
+        },
+        {
+          visual: 'fluentEscuro',
+          atual: true,
+          class: 'border-[#479EF5] bg-[#3D3D3D] text-white',
+        },
+        {
+          visual: 'fluentEscuro',
+          atual: false,
+          class: 'border-transparent text-[#D6D6D6] hover:bg-[#333333]',
+        },
+        {
+          visual: 'fluentClaro',
+          atual: true,
+          class: 'border-[#0F6CBD] bg-[#EBF3FC] text-[#242424]',
+        },
+        {
+          visual: 'fluentClaro',
+          atual: false,
+          class: 'border-transparent text-[#424242] hover:bg-[#F0F0F0]',
+        },
+      ],
+    },
+  ),
   itemTitulo: 'line-clamp-2 text-sm leading-snug',
-  itemQuando: 'text-[0.6875rem] text-neblina/80',
-  vazio: 'px-4 py-3 text-xs leading-relaxed text-neblina',
+  itemQuando: cva('text-[0.6875rem]', {
+    variants: {
+      visual: {
+        vidro: 'text-neblina/80',
+        fluentEscuro: 'text-[#ADADAD]',
+        fluentClaro: 'text-[#616161]',
+      },
+    },
+  }),
+  vazio: cva('px-4 py-3 text-xs leading-relaxed', {
+    variants: {
+      visual: {
+        vidro: 'text-neblina',
+        fluentEscuro: 'text-[#ADADAD]',
+        fluentClaro: 'text-[#616161]',
+      },
+    },
+  }),
   janela: 'relative flex min-h-0 min-w-0 flex-1',
   mostrarConversas:
     'absolute top-2 z-[5] inline-flex items-center gap-1.5 rounded-full border border-onda/40 bg-abismo/80 px-3 py-1.5 text-xs font-semibold text-onda backdrop-blur-md lg:hidden',
   // Vidro: translúcido e embaçando o mar por trás, como o balão da Marina no site.
-  moldura:
-    'flex min-h-0 w-full flex-1 overflow-hidden rounded-2xl border border-espuma/15 bg-espuma/[0.06] shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-xl',
+  moldura: cva(
+    'flex min-h-0 w-full flex-1 overflow-hidden border shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)]',
+    {
+      variants: {
+        visual: {
+          vidro:
+            'rounded-2xl border-espuma/15 bg-espuma/[0.06] backdrop-blur-xl',
+          fluentEscuro: 'rounded-lg border-[#3D3D3D]',
+          fluentClaro: 'rounded-lg border-[#E0E0E0]',
+        },
+      },
+    },
+  ),
   frame: 'block h-full w-full border-0 bg-transparent',
   espera:
     'flex h-full w-full flex-col items-center justify-center gap-2 px-6 text-center text-sm text-neblina',

@@ -4,6 +4,7 @@ import type {
   FaseDaArea,
   LadoDasConversas,
   OpcaoDaArea,
+  VisualDaConversa,
 } from '@/components/AreaDoTime/AreaDoTime.types'
 import type { CartaoDeVisitaProps } from '@/components/CartaoDeVisita/CartaoDeVisita.types'
 import { useChatAoVivo } from '@/hooks/useChatAoVivo'
@@ -66,11 +67,19 @@ export function useAreaDoTime(
   const [lista, setLista] = useState<ConversaNaLista[]>([])
   const [lado, setLado] = useState<LadoDasConversas>('esquerda')
   const [colunaAberta, setColunaAberta] = useState(false)
+  // o chat da Maia avisa quando a pessoa troca claro/escuro (começa escuro, como ele)
+  const [fluentEscuro, setFluentEscuro] = useState(true)
   const [cartaoDeVisita, setCartaoDeVisita] =
     useState<CartaoDeVisitaProps | null>(null)
 
   const janela = escolhida === 'marina' ? dados.chats.marina : dados.chats.maia
   const conferido = useChatAoVivo(janela.bot, janela.tema)
+  const visual: VisualDaConversa =
+    janela.tema !== 'fluent'
+      ? 'vidro'
+      : fluentEscuro
+        ? 'fluentEscuro'
+        : 'fluentClaro'
   const comChat = escolhida === 'maia' || escolhida === 'marina'
 
   const atualizar = async () => {
@@ -142,6 +151,8 @@ export function useAreaDoTime(
     const aoReceber = (evento: MessageEvent) => {
       if (evento.origin !== new URL(BOTAI_API).origin) return
       if (evento.data?.botai === 'conversa') buscarConversas()
+      if (evento.data?.botai === 'tema')
+        setFluentEscuro(evento.data.escuro !== false)
     }
     window.addEventListener('message', aoReceber)
     return () => window.removeEventListener('message', aoReceber)
@@ -217,6 +228,7 @@ export function useAreaDoTime(
               endereco: `${conferido.endereco}&acesso=time&sessao=${sessao}#passe=${encodeURIComponent(passe)}`,
               titulo: janela.titulo,
               situacao: conferido.situacao,
+              visual,
             }
           : null,
       conversas: {

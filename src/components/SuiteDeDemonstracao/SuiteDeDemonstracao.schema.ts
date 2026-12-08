@@ -37,10 +37,17 @@ const atendimentoSchema = z.object({
   situacao: z.enum(['marcado', 'atendido', 'cancelado']),
   origem: z.enum(['bot', 'balcao']),
 })
+const etapaSchema = z.object({
+  id: z.string(),
+  texto: z.string(),
+  feita: z.boolean(),
+})
 const tarefaSchema = z.object({
   id: z.string(),
   texto: z.string(),
   feita: z.boolean(),
+  /** os passos dentro da tarefa (ex.: barba, cabelo, entregar o produto) */
+  etapas: z.array(etapaSchema).optional(),
 })
 const vendaSchema = z.object({
   id: z.string(),
