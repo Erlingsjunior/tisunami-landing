@@ -20,6 +20,7 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
     selo: 'AI first',
     produtos: [{ rotulo: 'BotAí', href: '/en/botai' }],
     acao: { rotulo: 'Contact', href: '#contato' },
+    entrar: { rotulo: 'Log in', href: '/login' },
     idiomas: { rotulo: 'Site language', opcoes: seletorDeIdioma('en') },
   },
   hero: {

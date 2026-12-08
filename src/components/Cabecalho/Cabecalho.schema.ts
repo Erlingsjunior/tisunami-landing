@@ -20,6 +20,8 @@ export const cabecalhoDataSchema = z.object({
     .optional(),
   /** Atalho que fica sempre à mão, como o do contato. */
   acao: z.object({ rotulo: z.string(), href: z.string() }).optional(),
+  /** Entrar na área do time (login), logo depois do contato. */
+  entrar: z.object({ rotulo: z.string(), href: z.string() }).optional(),
   /** Atalho discreto para falar com uma pessoa (no celular, só o ícone). */
   pessoa: atalhoDePessoaSchema.optional(),
   /** Seletor de idioma: as versões do site, com a atual marcada. */

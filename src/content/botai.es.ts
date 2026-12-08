@@ -33,6 +33,7 @@ export const botaiConteudoEs = botaiTemplateDataSchema.parse({
     marca: { sigla: 'T.I.', nome: 'Sunami', href: '/es' },
     inicio: 'inicio',
     acao: { rotulo: 'Crear mi asistente', href: '#criar' },
+    entrar: { rotulo: 'Entrar', href: '/login' },
     idiomas: {
       rotulo: 'Idioma del sitio',
       opcoes: seletorDeIdioma('es', 'botai'),

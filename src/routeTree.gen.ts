@@ -14,11 +14,13 @@ import { Route as BotaiRouteImport } from './routes/botai'
 import { Route as CartaoceoRouteImport } from './routes/cartaoceo'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as EsRouteImport } from './routes/es'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as PainelRouteImport } from './routes/painel'
 import { Route as CartaoIndexRouteImport } from './routes/cartao/index'
 import { Route as CartaoCodigoRouteImport } from './routes/cartao/$codigo'
 import { Route as EnBotaiRouteImport } from './routes/en_.botai'
 import { Route as EsBotaiRouteImport } from './routes/es_.botai'
+import { Route as ApiTimeConferirRouteImport } from './routes/api/time.conferir'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -43,6 +45,11 @@ const EnRoute = EnRouteImport.update({
 const EsRoute = EsRouteImport.update({
   id: '/es',
   path: '/es',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PainelRoute = PainelRouteImport.update({
@@ -70,6 +77,11 @@ const EsBotaiRoute = EsBotaiRouteImport.update({
   path: '/es/botai',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTimeConferirRoute = ApiTimeConferirRouteImport.update({
+  id: '/api/time/conferir',
+  path: '/api/time/conferir',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -77,11 +89,13 @@ export interface FileRoutesByFullPath {
   '/cartaoceo': typeof CartaoceoRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/login': typeof LoginRoute
   '/painel': typeof PainelRoute
   '/cartao/$codigo': typeof CartaoCodigoRoute
   '/en/botai': typeof EnBotaiRoute
   '/es/botai': typeof EsBotaiRoute
   '/cartao/': typeof CartaoIndexRoute
+  '/api/time/conferir': typeof ApiTimeConferirRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -89,11 +103,13 @@ export interface FileRoutesByTo {
   '/cartaoceo': typeof CartaoceoRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/login': typeof LoginRoute
   '/painel': typeof PainelRoute
   '/cartao/$codigo': typeof CartaoCodigoRoute
   '/en/botai': typeof EnBotaiRoute
   '/es/botai': typeof EsBotaiRoute
   '/cartao': typeof CartaoIndexRoute
+  '/api/time/conferir': typeof ApiTimeConferirRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -102,11 +118,13 @@ export interface FileRoutesById {
   '/cartaoceo': typeof CartaoceoRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/login': typeof LoginRoute
   '/painel': typeof PainelRoute
   '/cartao/$codigo': typeof CartaoCodigoRoute
   '/en_/botai': typeof EnBotaiRoute
   '/es_/botai': typeof EsBotaiRoute
   '/cartao/': typeof CartaoIndexRoute
+  '/api/time/conferir': typeof ApiTimeConferirRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -116,11 +134,13 @@ export interface FileRouteTypes {
     | '/cartaoceo'
     | '/en'
     | '/es'
+    | '/login'
     | '/painel'
     | '/cartao/$codigo'
     | '/en/botai'
     | '/es/botai'
     | '/cartao/'
+    | '/api/time/conferir'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -128,11 +148,13 @@ export interface FileRouteTypes {
     | '/cartaoceo'
     | '/en'
     | '/es'
+    | '/login'
     | '/painel'
     | '/cartao/$codigo'
     | '/en/botai'
     | '/es/botai'
     | '/cartao'
+    | '/api/time/conferir'
   id:
     | '__root__'
     | '/'
@@ -140,11 +162,13 @@ export interface FileRouteTypes {
     | '/cartaoceo'
     | '/en'
     | '/es'
+    | '/login'
     | '/painel'
     | '/cartao/$codigo'
     | '/en_/botai'
     | '/es_/botai'
     | '/cartao/'
+    | '/api/time/conferir'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -153,11 +177,13 @@ export interface RootRouteChildren {
   CartaoceoRoute: typeof CartaoceoRoute
   EnRoute: typeof EnRoute
   EsRoute: typeof EsRoute
+  LoginRoute: typeof LoginRoute
   PainelRoute: typeof PainelRoute
   CartaoCodigoRoute: typeof CartaoCodigoRoute
   EnBotaiRoute: typeof EnBotaiRoute
   EsBotaiRoute: typeof EsBotaiRoute
   CartaoIndexRoute: typeof CartaoIndexRoute
+  ApiTimeConferirRoute: typeof ApiTimeConferirRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -197,6 +223,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/painel': {
       id: '/painel'
       path: '/painel'
@@ -232,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsBotaiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/time/conferir': {
+      id: '/api/time/conferir'
+      path: '/api/time/conferir'
+      fullPath: '/api/time/conferir'
+      preLoaderRoute: typeof ApiTimeConferirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -241,11 +281,13 @@ const rootRouteChildren: RootRouteChildren = {
   CartaoceoRoute: CartaoceoRoute,
   EnRoute: EnRoute,
   EsRoute: EsRoute,
+  LoginRoute: LoginRoute,
   PainelRoute: PainelRoute,
   CartaoCodigoRoute: CartaoCodigoRoute,
   EnBotaiRoute: EnBotaiRoute,
   EsBotaiRoute: EsBotaiRoute,
   CartaoIndexRoute: CartaoIndexRoute,
+  ApiTimeConferirRoute: ApiTimeConferirRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -8,7 +8,7 @@ export const cabecalhoStyles = {
   sigla: 'text-onda',
   lado: 'flex items-center gap-1 sm:gap-3',
   // Seletor de idioma: siglas discretas, a atual acesa.
-  idiomas: 'pointer-events-auto ml-1 flex items-center gap-0.5 sm:ml-6',
+  idiomas: 'pointer-events-auto flex items-center sm:ml-6 sm:gap-0.5',
   idioma:
     'rounded-full px-1 py-1.5 text-[0.6875rem] font-semibold tracking-[0.14em] sm:px-2 text-neblina transition-colors duration-300 hover:text-espuma focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-onda aria-[current=page]:text-onda sm:text-xs',
   seloBotao:
@@ -21,5 +21,10 @@ export const cabecalhoStyles = {
   acao: 'pointer-events-auto rounded-full bg-onda px-3.5 py-2 text-xs sm:px-5 font-semibold text-abismo transition-transform duration-300 hover:scale-[1.05] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espuma sm:text-sm',
   produto:
     'pointer-events-auto rounded-full border border-espuma/50 bg-espuma/15 px-2.5 py-1.5 text-[0.6875rem] font-semibold sm:px-4 sm:py-2 sm:text-xs tracking-wide text-espuma backdrop-blur-md transition-colors hover:bg-espuma/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espuma',
+  // Entrar (área do time): contorno de vidro; no celular vira só o ícone.
+  entrar:
+    'pointer-events-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-espuma/50 bg-espuma/15 p-2 text-xs font-semibold tracking-wide text-espuma backdrop-blur-md transition-colors hover:bg-espuma/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espuma sm:px-4 sm:py-2',
+  entrarIcone: 'size-4 shrink-0',
+  entrarRotulo: 'max-sm:sr-only',
   selo: 'max-sm:hidden rounded-full border border-espuma/20 bg-abismo/40 px-4 py-2 text-[0.6875rem] font-medium uppercase tracking-[0.22em] text-espuma backdrop-blur-md sm:text-xs',
 }

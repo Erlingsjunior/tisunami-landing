@@ -1,4 +1,4 @@
-import { Headset } from 'lucide-react'
+import { Headset, LogIn } from 'lucide-react'
 import { cabecalhoStyles as s } from './Cabecalho.styles'
 import type { CabecalhoProps } from './Cabecalho.types'
 
@@ -9,6 +9,7 @@ export function Cabecalho({
   selo,
   produtos,
   acao,
+  entrar,
   pessoa,
   idiomas,
   aoAbrirSelo,
@@ -25,7 +26,7 @@ export function Cabecalho({
           {marca.nome}
         </a>
         <div className={s.lado}>
-          {/* Ordem: IA First, BotAí, contato e, separado, o idioma. */}
+          {/* Ordem: IA First, BotAí, contato, entrar e, separado, o idioma. */}
           {!selo ? null : aoAbrirSelo ? (
             <button
               type="button"
@@ -52,6 +53,12 @@ export function Cabecalho({
           {acao ? (
             <a className={s.acao} href={acao.href}>
               {acao.rotulo}
+            </a>
+          ) : null}
+          {entrar ? (
+            <a className={s.entrar} href={entrar.href} title={entrar.rotulo}>
+              <LogIn className={s.entrarIcone} aria-hidden="true" />
+              <span className={s.entrarRotulo}>{entrar.rotulo}</span>
             </a>
           ) : null}
           {idiomas ? (
