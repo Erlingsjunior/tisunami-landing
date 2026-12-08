@@ -25,11 +25,7 @@ export function Cabecalho({
           {marca.nome}
         </a>
         <div className={s.lado}>
-          {produtos?.map((produto) => (
-            <a key={produto.href} className={s.produto} href={produto.href}>
-              {produto.rotulo}
-            </a>
-          ))}
+          {/* Ordem: IA First, BotAí, contato e, separado, o idioma. */}
           {!selo ? null : aoAbrirSelo ? (
             <button
               type="button"
@@ -42,6 +38,22 @@ export function Cabecalho({
           ) : (
             <span className={s.selo}>{selo}</span>
           )}
+          {produtos?.map((produto) => (
+            <a key={produto.href} className={s.produto} href={produto.href}>
+              {produto.rotulo}
+            </a>
+          ))}
+          {pessoa ? (
+            <a className={s.pessoa} href={pessoa.href} title={pessoa.rotulo}>
+              <Headset className={s.pessoaIcone} aria-hidden="true" />
+              <span className={s.pessoaRotulo}>{pessoa.rotulo}</span>
+            </a>
+          ) : null}
+          {acao ? (
+            <a className={s.acao} href={acao.href}>
+              {acao.rotulo}
+            </a>
+          ) : null}
           {idiomas ? (
             <nav className={s.idiomas} aria-label={idiomas.rotulo}>
               {idiomas.opcoes.map((opcao) => (
@@ -58,17 +70,6 @@ export function Cabecalho({
                 </a>
               ))}
             </nav>
-          ) : null}
-          {pessoa ? (
-            <a className={s.pessoa} href={pessoa.href} title={pessoa.rotulo}>
-              <Headset className={s.pessoaIcone} aria-hidden="true" />
-              <span className={s.pessoaRotulo}>{pessoa.rotulo}</span>
-            </a>
-          ) : null}
-          {acao ? (
-            <a className={s.acao} href={acao.href}>
-              {acao.rotulo}
-            </a>
           ) : null}
         </div>
       </div>

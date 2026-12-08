@@ -8,7 +8,7 @@ export const cabecalhoStyles = {
   sigla: 'text-onda',
   lado: 'flex items-center gap-1 sm:gap-3',
   // Seletor de idioma: siglas discretas, a atual acesa.
-  idiomas: 'pointer-events-auto flex items-center gap-0.5',
+  idiomas: 'pointer-events-auto ml-1 flex items-center gap-0.5 sm:ml-6',
   idioma:
     'rounded-full px-1 py-1.5 text-[0.6875rem] font-semibold tracking-[0.14em] sm:px-2 text-neblina transition-colors duration-300 hover:text-espuma focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-onda aria-[current=page]:text-onda sm:text-xs',
   seloBotao:
