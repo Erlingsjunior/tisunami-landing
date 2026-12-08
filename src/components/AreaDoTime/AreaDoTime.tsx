@@ -129,6 +129,9 @@ export function AreaDoTime({
                     src={chat.endereco}
                     title={chat.titulo}
                     allow="clipboard-write"
+                    // Igual ao balão do site: com o color-scheme diferente do da
+                    // página, o navegador pinta o iframe opaco e o vidro some.
+                    style={{ colorScheme: 'normal' }}
                   />
                 ) : chat.situacao === 'dormindo' ? (
                   <output className={s.espera}>

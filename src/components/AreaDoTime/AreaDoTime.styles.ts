@@ -34,8 +34,9 @@ export const areaDoTimeStyles = {
     variants: { ativa: { true: 'text-abismo/80', false: 'text-neblina' } },
   }),
   palco: 'mt-6',
+  // Vidro: translúcido e embaçando o mar por trás, como o balão da Marina no site.
   moldura:
-    'overflow-hidden rounded-2xl border border-onda/25 bg-abismo/60 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)]',
+    'overflow-hidden rounded-2xl border border-espuma/15 bg-espuma/[0.06] shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-xl',
   frame: 'block h-[min(72dvh,44rem)] w-full border-0 bg-transparent',
   espera:
     'flex h-[min(72dvh,44rem)] flex-col items-center justify-center gap-2 px-6 text-center text-sm text-neblina',
