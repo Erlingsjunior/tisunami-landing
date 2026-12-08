@@ -15,14 +15,8 @@ export type SituacaoDoChat = 'abrindo' | 'pronto' | 'dormindo'
  * mostra uma frase gentil no lugar, nunca o texto cru do erro; e tenta de novo
  * sozinha até o motor acordar.
  */
-export function useChatAoVivo(
-  bot: string,
-  tema = 'vidro',
-  /** ex.: { acesso: 'time' } pede e-mail e senha antes (área do time) */
-  extras: Record<string, string> = {},
-) {
-  const busca = new URLSearchParams({ tema, ...extras }).toString()
-  const endereco = `${BOTAI_API}/chat/${encodeURIComponent(bot)}?${busca}`
+export function useChatAoVivo(bot: string, tema = 'vidro') {
+  const endereco = `${BOTAI_API}/chat/${encodeURIComponent(bot)}?tema=${encodeURIComponent(tema)}`
   const [situacao, setSituacao] = useState<SituacaoDoChat>('abrindo')
 
   useEffect(() => {
