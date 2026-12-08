@@ -11,5 +11,6 @@ export type ModuloDaSuite = z.infer<
 export type SuiteDeDemonstracaoData = z.input<
   typeof suiteDeDemonstracaoDataSchema
 >
+export type TextosDaSuite = SuiteDeDemonstracaoData['textos']
 
 export type SuiteDeDemonstracaoProps = SuiteDeDemonstracaoData

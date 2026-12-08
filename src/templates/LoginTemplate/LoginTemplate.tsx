@@ -28,7 +28,7 @@ export function LoginTemplate(dados: LoginTemplateProps) {
     >
       <AreaDoTime
         {...tela.area}
-        dave={<CriadorDeAssistente {...botaiConteudo.dave.criador} />}
+        dave={<CriadorDeAssistente {...botaiConteudo.dave.criador} doTime />}
         suite={<SuiteDeDemonstracao {...suiteConteudo} />}
         cartaoDeVisita={
           tela.cartaoDeVisita ? (

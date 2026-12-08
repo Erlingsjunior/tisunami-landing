@@ -1,16 +1,20 @@
 import {
-  Bell,
   Bot,
   Minus,
   PanelRight,
   PictureInPicture2,
   Send,
   Smartphone,
+  Undo2,
+  UserRound,
+  X,
 } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import type { useAtendenteDaSuite } from '@/hooks/useAtendenteDaSuite'
+import type { Atendente } from '@/hooks/useAtendenteDaSuite'
 import type { useLayoutDaSuite } from '@/hooks/useLayoutDaSuite'
+import { corDe, type Negocio, porId, primeiroNome } from '@/utils/suite'
+import { Avatar } from './Avatar'
 import { suiteStyles as s } from './SuiteDeDemonstracao.styles'
 import type {
   ModuloDaSuite,
@@ -19,17 +23,28 @@ import type {
 
 type Props = {
   textos: SuiteDeDemonstracaoData['atendente']
-  negocio: string
+  negocio: Negocio
   layout: ReturnType<typeof useLayoutDaSuite>['atendente']
-  atendente: ReturnType<typeof useAtendenteDaSuite>
+  atendente: Atendente
   aoIrPara: (modulo: ModuloDaSuite) => void
 }
 
-const PERGUNTAS = ['resumo', 'proximo', 'falta'] as const
+const corDoCliente = (id: string) => ({ '--cor': corDe(id) }) as CSSProperties
 
-// Só JSX: o atendente do negócio. Na aba Avisos ele conta ao dono o que mudou
-// na suíte e quem escreveu; no Celular do cliente, quem testa faz o papel do
-// cliente e vê o atendente responder com o que está na suíte.
+function Digitando() {
+  return (
+    <span className={s.digitando} aria-hidden="true">
+      <span />
+      <span />
+      <span />
+    </span>
+  )
+}
+
+// Só JSX: o atendente do negócio, numa conversa com o dono. Os avisos da
+// suíte, os pedidos, as mensagens que ele manda e as respostas de cada cliente
+// (com cor, nome e rosto) sobem no mesmo chat. Quem pede uma pessoa divide o
+// chat: embaixo, o dono fala direto com o cliente.
 export function AtendenteDaSuite({
   textos: t,
   negocio,
@@ -38,7 +53,7 @@ export function AtendenteDaSuite({
   aoIrPara,
 }: Props) {
   const flutuante = layout.modo === 'flutuante'
-  // flutuando, vai para o corpo da página: nada em volta o prende
+  const cliente = (id: string) => porId(negocio.clientes, id)
   const noCorpo = (conteudo: ReactNode) =>
     typeof document === 'undefined'
       ? null
@@ -63,6 +78,178 @@ export function AtendenteDaSuite({
         ) : null}
       </button>,
     )
+
+  const foco = a.foco ? cliente(a.foco) : undefined
+  const sugestoes = foco ? t.sugestoesDoCliente : t.sugestoes
+  const nomeNaSugestao = (texto: string) =>
+    texto.replace('{nome}', foco ? primeiroNome(foco.nome) : '')
+  const humano = a.humano ? cliente(a.humano) : undefined
+  const fio = a.humano ? (a.fios[a.humano] ?? []) : []
+
+  const conversa = (
+    <ol className={s.fluxo} aria-live="polite">
+      {a.pensando ? (
+        <li className={s.fala({ quem: 'atendente' })}>
+          <Digitando />
+        </li>
+      ) : null}
+      {a.clienteDigitando && a.clienteDigitando !== a.humano ? (
+        <li className={s.falaCliente} style={corDoCliente(a.clienteDigitando)}>
+          <Avatar cliente={cliente(a.clienteDigitando)} />
+          <span className={s.balaoCliente}>
+            <span className={s.nomeDoCliente}>
+              {cliente(a.clienteDigitando)?.nome}
+            </span>
+            <Digitando />
+          </span>
+        </li>
+      ) : null}
+      {[...a.itens].reverse().map((item) => {
+        if (item.tipo === 'aviso')
+          return (
+            <li key={item.id} className={s.avisoItem}>
+              <button
+                type="button"
+                className={s.avisoCartao({ tom: item.tom })}
+                disabled={!item.modulo}
+                onClick={() => item.modulo && aoIrPara(item.modulo)}
+              >
+                <span>{item.texto}</span>
+                <span className={s.avisoHora}>{item.hora}</span>
+              </button>
+            </li>
+          )
+        if (item.tipo === 'dono')
+          return (
+            <li key={item.id} className={s.fala({ quem: 'dono' })}>
+              {item.texto}
+            </li>
+          )
+        if (item.tipo === 'atendente')
+          return (
+            <li key={item.id} className={s.fala({ quem: 'atendente' })}>
+              {item.texto}
+            </li>
+          )
+        const c = cliente(item.clienteId)
+        if (item.tipo === 'enviada')
+          return (
+            <li
+              key={item.id}
+              className={s.enviada}
+              style={corDoCliente(item.clienteId)}
+            >
+              <span className={s.enviadaPara}>
+                {t.para} {c?.nome ?? ''}
+              </span>
+              <span className={s.enviadaTexto}>{item.texto}</span>
+            </li>
+          )
+        return (
+          <li
+            key={item.id}
+            className={s.falaCliente}
+            style={corDoCliente(item.clienteId)}
+          >
+            <Avatar cliente={c} />
+            <span className={s.balaoCliente}>
+              <span className={s.nomeDoCliente}>
+                {c?.nome ?? ''}
+                <span className={s.avisoHora}>{item.hora}</span>
+              </span>
+              {item.texto}
+              {item.querPessoa ? (
+                <button
+                  type="button"
+                  className={s.atenderBotao}
+                  onClick={() => a.atender(item.clienteId)}
+                  disabled={a.humano === item.clienteId}
+                >
+                  <UserRound className="size-3.5" aria-hidden="true" />
+                  {a.humano === item.clienteId
+                    ? t.direto.atendendo
+                    : t.direto.atender}
+                </button>
+              ) : null}
+            </span>
+          </li>
+        )
+      })}
+      <li className={s.apresentacao}>{t.apresentacao}</li>
+    </ol>
+  )
+
+  const direto = humano ? (
+    <section
+      className={s.direto}
+      style={corDoCliente(humano.id)}
+      aria-label={`${t.direto.titulo} ${humano.nome}`}
+    >
+      <header className={s.diretoTopo}>
+        <Avatar cliente={humano} />
+        <span className="min-w-0 flex-1">
+          <span className={s.diretoTitulo}>{t.direto.titulo}</span>
+          <span className={s.nomeDoCliente}>{humano.nome}</span>
+        </span>
+        <button
+          type="button"
+          className={s.botaoVidro}
+          onClick={a.devolver}
+          title={t.direto.devolverDica}
+        >
+          <Undo2 className="size-3.5" aria-hidden="true" />
+          {t.direto.devolver}
+        </button>
+      </header>
+      <ol className={s.fluxo} aria-live="polite">
+        {a.clienteDigitando === humano.id ? (
+          <li className={s.falaCliente}>
+            <Avatar cliente={humano} />
+            <span className={s.balaoCliente}>
+              <Digitando />
+            </span>
+          </li>
+        ) : null}
+        {[...fio].reverse().map((f) =>
+          f.quem === 'cliente' ? (
+            <li key={f.id} className={s.falaCliente}>
+              <Avatar cliente={humano} />
+              <span className={s.balaoCliente}>{f.texto}</span>
+            </li>
+          ) : (
+            <li
+              key={f.id}
+              className={s.fala({
+                quem: f.quem === 'dono' ? 'dono' : 'atendente',
+              })}
+            >
+              {f.quem === 'atendente' ? (
+                <span className={s.quemFalou}>{t.titulo}</span>
+              ) : null}
+              {f.texto}
+            </li>
+          ),
+        )}
+      </ol>
+      <form className={s.escrever} onSubmit={a.falarDireto}>
+        <input
+          className={s.campo}
+          name="direto"
+          placeholder={`${t.direto.campo} ${primeiroNome(humano.nome)}…`}
+          autoComplete="off"
+          maxLength={300}
+        />
+        <button
+          type="submit"
+          className={s.iconeBotaoCheio}
+          aria-label={t.enviar}
+          title={t.enviar}
+        >
+          <Send className="size-4" aria-hidden="true" />
+        </button>
+      </form>
+    </section>
+  ) : null
 
   const painel = (
     <aside
@@ -99,7 +286,7 @@ export function AtendenteDaSuite({
         </span>
         <span className="min-w-0 flex-1">
           <span className={s.atendenteNome}>{t.titulo}</span>
-          <span className={s.atendenteNegocio}>{negocio}</span>
+          <span className={s.atendenteNegocio}>{negocio.nome}</span>
         </span>
         <button
           type="button"
@@ -129,12 +316,12 @@ export function AtendenteDaSuite({
         <button
           type="button"
           role="tab"
-          aria-selected={a.aba === 'avisos'}
-          className={s.atendenteAba({ ativa: a.aba === 'avisos' })}
-          onClick={() => a.escolherAba('avisos')}
+          aria-selected={a.aba === 'conversa'}
+          className={s.atendenteAba({ ativa: a.aba === 'conversa' })}
+          onClick={() => a.escolherAba('conversa')}
         >
-          <Bell className="size-3.5" aria-hidden="true" />
-          {t.abas.avisos}
+          <Bot className="size-3.5" aria-hidden="true" />
+          {t.abas.conversa}
           {a.naoLidos ? (
             <span className={s.contadorPequeno}>{a.naoLidos}</span>
           ) : null}
@@ -142,62 +329,84 @@ export function AtendenteDaSuite({
         <button
           type="button"
           role="tab"
-          aria-selected={a.aba === 'cliente'}
-          className={s.atendenteAba({ ativa: a.aba === 'cliente' })}
-          onClick={() => a.escolherAba('cliente')}
+          aria-selected={a.aba === 'celular'}
+          className={s.atendenteAba({ ativa: a.aba === 'celular' })}
+          onClick={() => a.escolherAba('celular')}
         >
           <Smartphone className="size-3.5" aria-hidden="true" />
-          {t.abas.cliente}
+          {t.abas.celular}
         </button>
       </div>
 
-      {a.aba === 'avisos' ? (
-        <>
-          {/* de baixo para cima: o aviso mais novo fica sempre à vista */}
-          <ol className={s.fluxo} aria-live="polite">
-            {[...a.avisos].reverse().map((aviso) => (
-              <li key={aviso.id} className={s.avisoItem}>
+      {a.aba === 'conversa' ? (
+        <div className={s.divisao({ dividido: Boolean(direto) })}>
+          <div className={s.metade}>
+            {conversa}
+            <div className={s.perguntas}>
+              {foco ? (
+                <span className={s.focoChip} style={corDoCliente(foco.id)}>
+                  <Avatar cliente={foco} pequeno />
+                  {primeiroNome(foco.nome)}
+                  <button
+                    type="button"
+                    className={s.focoTirar}
+                    onClick={a.tirarFoco}
+                    aria-label={t.tirarFoco}
+                    title={t.tirarFoco}
+                  >
+                    <X className="size-3" aria-hidden="true" />
+                  </button>
+                </span>
+              ) : null}
+              {sugestoes.map((sugestao) => (
                 <button
+                  key={sugestao}
                   type="button"
-                  className={s.avisoCartao({ tom: aviso.tom })}
-                  disabled={!aviso.modulo}
-                  onClick={() => aviso.modulo && aoIrPara(aviso.modulo)}
+                  className={s.chip}
+                  onClick={() => a.pedir(nomeNaSugestao(sugestao))}
                 >
-                  <span>{aviso.texto}</span>
-                  <span className={s.avisoHora}>{aviso.hora}</span>
+                  {nomeNaSugestao(sugestao)}
                 </button>
-              </li>
-            ))}
-            <li className={s.apresentacao}>{t.apresentacao}</li>
-          </ol>
-          <div className={s.perguntas}>
-            {PERGUNTAS.map((qual) => (
+              ))}
+            </div>
+            <form className={s.escrever} onSubmit={a.aoPedir}>
+              <input
+                className={s.campo}
+                name="pedido"
+                placeholder={
+                  foco ? `${t.campoFoco} ${primeiroNome(foco.nome)}…` : t.campo
+                }
+                autoComplete="off"
+                maxLength={300}
+              />
               <button
-                key={qual}
-                type="button"
-                className={s.chip}
-                onClick={() => a.perguntar(qual)}
+                type="submit"
+                className={s.iconeBotaoCheio}
+                aria-label={t.enviar}
+                title={t.enviar}
               >
-                {t.perguntas[qual]}
+                <Send className="size-4" aria-hidden="true" />
               </button>
-            ))}
+            </form>
           </div>
-        </>
+          {direto}
+        </div>
       ) : (
         <>
           <p className={s.clienteDica}>{t.clienteDica}</p>
           <ol className={s.fluxo} aria-live="polite">
             {a.digitando ? (
               <li className={s.fala({ quem: 'atendente' })}>
-                <span className={s.digitando} aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </span>
+                <Digitando />
               </li>
             ) : null}
-            {[...a.conversa].reverse().map((fala) => (
-              <li key={fala.id} className={s.fala({ quem: fala.quem })}>
+            {[...a.celular].reverse().map((fala) => (
+              <li
+                key={fala.id}
+                className={s.fala({
+                  quem: fala.quem === 'cliente' ? 'dono' : 'atendente',
+                })}
+              >
                 {fala.texto}
               </li>
             ))}
@@ -216,7 +425,7 @@ export function AtendenteDaSuite({
               ))}
             </div>
           ) : null}
-          <form className={s.escrever} onSubmit={a.aoEnviar}>
+          <form className={s.escrever} onSubmit={a.aoEnviarComoCliente}>
             <input
               className={s.campo}
               name="mensagem"

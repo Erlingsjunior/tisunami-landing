@@ -48,15 +48,56 @@ export type RespostaTeste = {
 
 type RespostaDave = { session: SessaoOnboarding; reply: string }
 
-async function chamar<T>(caminho: string, corpo?: unknown): Promise<T> {
+/** O que o Dave montou no perfil: a ficha do negócio, sem contato nem conversa. */
+export type FichaDoDave = {
+  empresa: string | null
+  ramo: string | null
+  bot_nome: string | null
+  servicos: {
+    nome: string
+    preco: number | null
+    duracao_min: number | null
+    descricao: string
+  }[]
+  produtos: {
+    nome: string
+    preco: number | null
+    descricao: string
+    categoria: string
+  }[]
+  dias: (string | number)[]
+  abre: string | null
+  fecha: string | null
+  horario_excecoes: Record<string, { abre?: string; fecha?: string }>
+  profissionais: { nome: string; faz: string[]; horario: unknown }[]
+  pagamentos: string[]
+  exige_sinal: unknown
+  cancelamento: string | null
+}
+export type SuiteDoTime = {
+  id: string
+  nome: string
+  ramo: string | null
+  autor: string | null
+  criada: string | null
+  pronta: boolean
+  ficha: FichaDoDave
+}
+
+async function chamar<T>(
+  caminho: string,
+  corpo?: unknown,
+  passe?: string,
+): Promise<T> {
   let resposta: Response
   try {
     resposta = await fetch(`${BOTAI_API}${caminho}`, {
       method: corpo === undefined ? 'GET' : 'POST',
-      headers:
-        corpo === undefined
-          ? undefined
-          : { 'Content-Type': 'application/json' },
+      headers: {
+        ...(corpo === undefined ? {} : { 'Content-Type': 'application/json' }),
+        // área do time: o motor marca o que é criado aqui como interno (não vaza para o sistema)
+        ...(passe ? { Authorization: `Bearer ${passe}` } : {}),
+      },
       body: corpo === undefined ? undefined : JSON.stringify(corpo),
     })
   } catch {
@@ -68,11 +109,17 @@ async function chamar<T>(caminho: string, corpo?: unknown): Promise<T> {
 }
 
 export const botai = {
-  iniciar: (dados: {
-    empresa: string
-    dificuldades: string
-    whatsapp: string
-  }) => chamar<RespostaDave>('/api/onboarding/start', dados),
+  iniciar: (
+    dados: {
+      empresa: string
+      dificuldades: string
+      whatsapp: string
+    },
+    passe?: string,
+  ) => chamar<RespostaDave>('/api/onboarding/start', dados, passe),
+  /** As suítes que o Dave montou dentro do perfil (só o time vê). */
+  suitesDoTime: (passe: string) =>
+    chamar<{ suites: SuiteDoTime[] }>('/api/time/suites', undefined, passe),
   enviar: (id: string, text: string) =>
     chamar<RespostaDave>(`/api/onboarding/${id}/message`, { text }),
   planilha: (id: string, catalogo: string, csv: string) =>

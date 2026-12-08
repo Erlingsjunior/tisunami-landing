@@ -1,6 +1,17 @@
 import type { ChangeEvent, FormEvent } from 'react'
 import { useRef, useState } from 'react'
 import { botai, MotorForaDoAr, type SessaoOnboarding } from '@/services/botai'
+import { situacaoDoTime } from '@/services/time'
+
+/** O passe do motor de quem está na área do time (vazio se não está). */
+const passeDoTime = async () => {
+  try {
+    const s = await situacaoDoTime()
+    return s.logado ? s.passeDoMotor : undefined
+  } catch {
+    return undefined
+  }
+}
 
 export type Mensagem = {
   id: number
@@ -31,7 +42,8 @@ const comReacao = (
  * Toda a lógica do criador ao vivo: formulário → conversa com o Dave →
  * planilha → test-drive com o bot criado → aprovação → pagamento (simulado).
  */
-export function useCriadorDeAssistente() {
+/** @param doTime aberto dentro do perfil (área do time): a sessão vai marcada como interna */
+export function useCriadorDeAssistente(doTime = false) {
   const [fase, setFase] = useState<Fase>('formulario')
   const [sessao, setSessao] = useState<SessaoOnboarding | null>(null)
   const [conversa, setConversa] = useState<Mensagem[]>([])
@@ -64,7 +76,8 @@ export function useCriadorDeAssistente() {
     setErro(null)
     setOcupado(true)
     try {
-      const r = await botai.iniciar({ empresa, dificuldades, whatsapp })
+      const passe = doTime ? await passeDoTime() : undefined
+      const r = await botai.iniciar({ empresa, dificuldades, whatsapp }, passe)
       setSessao(r.session)
       setConversa([nova('dave', r.reply)])
       setSugestoesDave(r.session.sugestoes ?? [])

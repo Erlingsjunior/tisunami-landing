@@ -1,195 +1,575 @@
-import { type FormEvent, useEffect, useRef, useState } from 'react'
-import type { NegocioDeExemplo } from '@/components/SuiteDeDemonstracao/SuiteDeDemonstracao.types'
-import { HORARIOS } from '@/hooks/useSuiteDeDemonstracao'
+import { type FormEvent, useCallback, useEffect, useRef, useState } from 'react'
 import {
+  type AcaoDoAtendente,
   type AvisoNovo,
   avisosDaMudanca,
+  comoResponde,
   type EtapaDoCliente,
-  oQueFalta,
-  proximoAtendimento,
+  entenderPedido,
+  falaDoCliente,
+  mensagemPara,
+  type PerguntaDoDono,
+  publicoDe,
   respostaAoCliente,
-  resumoDoDia,
+  respostaAoDono,
+  respostaDaPergunta,
+  respostaDoAtendente,
   saudacaoAoCliente,
+  type TipoDeMensagem,
 } from '@/utils/atendenteDaSuite'
+import {
+  type Cliente,
+  diaCurto,
+  fichaDoCliente,
+  hojeISO,
+  horaAgora,
+  mudancas,
+  type Negocio,
+  novoId,
+  porId,
+  primeiroNome,
+} from '@/utils/suite'
 
-export type AvisoDoAtendente = AvisoNovo & { id: string; hora: string }
-export type FalaNoCelular = {
+export type CorpoDoItem =
+  | ({ tipo: 'aviso' } & AvisoNovo)
+  | { tipo: 'dono'; texto: string }
+  | { tipo: 'atendente'; texto: string }
+  /** o atendente escreveu para um cliente */
+  | { tipo: 'enviada'; clienteId: string; texto: string }
+  /** um cliente respondeu */
+  | { tipo: 'cliente'; clienteId: string; texto: string; querPessoa: boolean }
+export type ItemDaConversa = { id: string; hora: string } & CorpoDoItem
+export type FalaDoFio = {
   id: string
-  quem: 'cliente' | 'atendente'
+  quem: 'cliente' | 'atendente' | 'dono'
   texto: string
+  hora: string
 }
-export type AbaDoAtendente = 'avisos' | 'cliente'
-export type PerguntaDoDono = 'resumo' | 'proximo' | 'falta'
+export type AbaDoAtendente = 'conversa' | 'celular'
 
-type Marcar = (dados: {
-  cliente: string
-  servicoId: string
-  profissionalId: string
-  inicio: string
-  origem?: 'bot' | 'balcao'
-}) => void
+type Guardado = { itens: ItemDaConversa[]; fios: Record<string, FalaDoFio[]> }
 
-const CHAVE = 'tisunami-suite-avisos-v1'
-const MAXIMO = 60
-const DEMORA_DA_RESPOSTA = 700
+const chave = (modelo: string) => `tisunami-suite-conversa-v2-${modelo}`
+const MAXIMO = 140
+/** quanto o atendente demora para responder (parece gente, não robô) */
+const DEMORA = 900
+const VAZIO: Guardado = { itens: [], fios: {} }
 
-const id = () => Math.random().toString(36).slice(2, 10)
-const agora = () =>
-  new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+const lerGuardado = (modelo: string): Guardado => {
+  try {
+    const lido = JSON.parse(
+      localStorage.getItem(chave(modelo)) ?? 'null',
+    ) as Guardado | null
+    if (lido && Array.isArray(lido.itens) && lido.fios) return lido
+  } catch {
+    // quebrado: começa limpo
+  }
+  return VAZIO
+}
 
 /**
- * O atendente do negócio dentro da suíte: a cada mudança salva ele compara o
- * antes e o depois e avisa o dono; do outro lado, atende o cliente que escreve
- * (aqui, simulado no "celular do cliente") e marca na agenda de verdade.
+ * O atendente do negócio dentro da suíte. Numa conversa só, com o dono:
+ * - a cada mudança salva, compara o antes e o depois e avisa;
+ * - entende pedidos ("avisa todo mundo da promoção") e escreve para cada
+ *   cliente do jeito dele; as respostas sobem no chat, cada cliente com a sua cor;
+ * - quem pede uma pessoa abre a conversa direta com o dono (o chat se divide);
+ * - no "celular do cliente", quem testa faz o papel de um cliente.
+ * Tudo o que ele combina vira mudança de verdade na suíte (marca, separa, confirma).
  */
 export function useAtendenteDaSuite(
-  negocio: NegocioDeExemplo,
+  negocio: Negocio,
   pronto: boolean,
-  marcar: Marcar,
-  /** o painel está aberto na aba de avisos (o que chega já foi visto) */
-  vendoAvisos: (aba: AbaDoAtendente) => boolean,
+  mudar: (fazer: (n: Negocio) => Negocio) => void,
+  /** o painel está à vista na conversa (o que chega já foi lido) */
+  vendo: (aba: AbaDoAtendente) => boolean,
 ) {
-  const [avisos, setAvisos] = useState<AvisoDoAtendente[]>([])
-  const [aba, setAba] = useState<AbaDoAtendente>('avisos')
+  const modelo = negocio.modelo
+  const [guardados, setGuardados] = useState<Record<string, Guardado>>({})
+  const [aba, setAba] = useState<AbaDoAtendente>('conversa')
   const [naoLidos, setNaoLidos] = useState(0)
-  const [conversa, setConversa] = useState<FalaNoCelular[]>([])
+  const [pensando, setPensando] = useState(false)
+  const [foco, setFoco] = useState<string | null>(null)
+  const [humano, setHumano] = useState<string | null>(null)
+  const [clienteDigitando, setClienteDigitando] = useState<string | null>(null)
+  // o celular de quem testa
+  const [celular, setCelular] = useState<FalaDoFio[]>([])
   const [opcoes, setOpcoes] = useState<string[]>([])
   const [etapa, setEtapa] = useState<EtapaDoCliente>({ etapa: 'livre' })
   const [digitando, setDigitando] = useState(false)
-  const anterior = useRef<NegocioDeExemplo | null>(null)
-  const pular = useRef(false)
-  const visto = vendoAvisos(aba)
 
-  const avisar = (novos: AvisoNovo[]) => {
-    if (!novos.length) return
-    const hora = agora()
-    setAvisos((antes) => {
-      const lista = [
+  const atual = useRef(negocio)
+  atual.current = negocio
+  const anterior = useRef<Negocio | null>(null)
+  const relogios = useRef<number[]>([])
+  const vez = useRef(0)
+  const vendoAgora = useRef(vendo)
+  vendoAgora.current = vendo
+
+  const conversa = guardados[modelo] ?? VAZIO
+
+  // lê a conversa guardada do ramo aberto
+  useEffect(() => {
+    if (!pronto) return
+    setGuardados((antes) =>
+      antes[modelo] ? antes : { ...antes, [modelo]: lerGuardado(modelo) },
+    )
+    setFoco(null)
+    setHumano(null)
+    setCelular([])
+    setOpcoes([])
+    setEtapa({ etapa: 'livre' })
+  }, [modelo, pronto])
+
+  useEffect(() => {
+    const g = guardados[modelo]
+    if (!g) return
+    try {
+      localStorage.setItem(chave(modelo), JSON.stringify(g))
+    } catch {
+      // vale só nesta visita
+    }
+  }, [guardados, modelo])
+
+  // ao sair da página, nenhuma resposta fica pendurada
+  useEffect(
+    () => () =>
+      relogios.current.forEach((r) => {
+        window.clearTimeout(r)
+      }),
+    [],
+  )
+
+  const depois = useCallback((ms: number, fazer: () => void) => {
+    relogios.current.push(window.setTimeout(fazer, ms))
+  }, [])
+
+  const mexer = useCallback(
+    (fazer: (g: Guardado) => Guardado) =>
+      setGuardados((antes) => ({
         ...antes,
-        ...novos.map((a) => ({ ...a, id: id(), hora })),
-      ].slice(-MAXIMO)
-      try {
-        localStorage.setItem(CHAVE, JSON.stringify(lista))
-      } catch {
-        // vale só nesta visita
+        [modelo]: fazer(antes[modelo] ?? VAZIO),
+      })),
+    [modelo],
+  )
+
+  const por = useCallback(
+    (item: CorpoDoItem) => {
+      mexer((g) => ({
+        ...g,
+        itens: [
+          ...g.itens,
+          { ...item, id: novoId(), hora: horaAgora() } as ItemDaConversa,
+        ].slice(-MAXIMO),
+      }))
+      if (item.tipo !== 'dono' && !vendoAgora.current('conversa'))
+        setNaoLidos((x) => x + 1)
+    },
+    [mexer],
+  )
+
+  const noFio = useCallback(
+    (clienteId: string, quem: FalaDoFio['quem'], texto: string) =>
+      mexer((g) => ({
+        ...g,
+        fios: {
+          ...g.fios,
+          [clienteId]: [
+            ...(g.fios[clienteId] ?? []),
+            { id: novoId(), quem, texto, hora: horaAgora() },
+          ].slice(-40),
+        },
+      })),
+    [mexer],
+  )
+
+  // ── avisos: compara o negócio a cada mudança salva ──
+  useEffect(() => {
+    if (!pronto) return
+    const antes = anterior.current
+    anterior.current = negocio
+    if (!antes || antes === negocio) return
+    for (const aviso of avisosDaMudanca(antes, negocio))
+      por({ tipo: 'aviso', ...aviso })
+  }, [negocio, pronto, por])
+
+  useEffect(() => {
+    if (vendo(aba)) setNaoLidos(0)
+  })
+
+  // ── o que o atendente faz na suíte por causa de uma resposta ──
+  const fazer = useCallback(
+    (c: Cliente, acao: AcaoDoAtendente) => {
+      const hoje = hojeISO()
+      mudar((n) => {
+        let novo = n
+        if (acao.marcar) {
+          const { vaga, servicoId } = acao.marcar
+          novo = mudancas.marcar(novo, {
+            cliente: c.nome,
+            servicoId,
+            recursoId: vaga.recursoId,
+            dia: vaga.dia,
+            inicio: vaga.inicio,
+            ate: vaga.ate,
+            origem: 'bot',
+          })
+        }
+        if (acao.separar) {
+          const produto = porId(novo.produtos, acao.separar)
+          novo = mudancas.novaTarefa(novo, {
+            texto: `Separar ${produto?.nome ?? 'pedido'} para ${c.nome}`,
+            etapas: ['Separar e etiquetar', 'Entregar e receber'],
+            dia: hoje,
+            hora: '',
+            prioridade: 'normal',
+            responsavelId: '',
+            clienteId: c.id,
+          })
+        }
+        if (acao.confirmar)
+          novo = mudancas.situacao(novo, acao.confirmar, 'confirmado')
+        if (acao.esperar)
+          novo = mudancas.esperar(novo, {
+            clienteId: c.id,
+            servicoId: acao.esperar,
+            dia: hoje,
+            deHora: '',
+            ateHora: '',
+            recursoId: '',
+          })
+        if (acao.aprender)
+          novo = mudancas.aprender(novo, c.id, acao.aprender, hoje)
+        return novo
+      })
+    },
+    [mudar],
+  )
+
+  // ── o atendente escreve para os clientes (um ou a lista toda) ──
+  const enviar = useCallback(
+    (tipo: TipoDeMensagem, para: 'todos' | string[], texto = '') => {
+      const n = atual.current
+      const lista: Cliente[] =
+        para === 'todos'
+          ? publicoDe(n, tipo)
+          : para
+              .map((id) => porId(n.clientes, id))
+              .filter((c): c is Cliente => Boolean(c))
+      const comMensagem = lista
+        .map((c) => ({ c, texto: mensagemPara(n, c.id, tipo, texto) }))
+        .filter((x) => x.texto)
+      const r = n.rotulos
+      const nada: Record<TipoDeMensagem, string> = {
+        promocao:
+          'Não tem promoção valendo. Ponha um preço de promoção no Catálogo e eu aviso.',
+        lembrete: `Ninguém com ${r.atendimento} para hoje ou amanhã esperando lembrete. Tudo confirmado!`,
+        volta: `Nenhum ${r.cliente} sumido agora. Todo mundo voltando direitinho.`,
+        parabens: 'Ninguém faz aniversário hoje.',
+        livre: 'Para quem eu mando? Diga o nome ou "todo mundo".',
       }
-      return lista
+      setPensando(true)
+      depois(DEMORA, () => {
+        setPensando(false)
+        if (!comMensagem.length) {
+          por({ tipo: 'atendente', texto: nada[tipo] })
+          return
+        }
+        por({
+          tipo: 'atendente',
+          texto:
+            comMensagem.length === 1
+              ? `Mandei para ${primeiroNome(comMensagem[0]?.c.nome ?? '')}, do jeito dele. Te conto o que responder.`
+              : `Mandando para ${comMensagem.length} ${r.clientes}, cada um do seu jeito. As respostas vão subindo aqui. 👇`,
+        })
+        const placar = {
+          responderam: 0,
+          marcaram: 0,
+          pessoa: 0,
+          total: comMensagem.length,
+        }
+        let ultima = 0
+        comMensagem.forEach(({ c, texto: mensagem }, i) => {
+          depois(500 + i * 450, () => {
+            por({ tipo: 'enviada', clienteId: c.id, texto: mensagem })
+            noFio(c.id, 'atendente', mensagem)
+            if (tipo === 'lembrete') {
+              const proximo = fichaDoCliente(atual.current, c.id).proximo
+              if (proximo) mudar((x) => mudancas.lembrar(x, [proximo.id]))
+            }
+          })
+          const jeito = comoResponde(c, tipo, vez.current++)
+          if (jeito === 'calado') return
+          const quando =
+            2600 +
+            i * 500 +
+            ((c.id.charCodeAt(1) * 977 + vez.current * 131) % 6000)
+          ultima = Math.max(ultima, quando)
+          depois(quando - 1400, () => setClienteDigitando(c.id))
+          depois(quando, () => {
+            setClienteDigitando(null)
+            const fala = falaDoCliente(c, jeito, tipo)
+            placar.responderam++
+            if (jeito === 'humano') placar.pessoa++
+            por({
+              tipo: 'cliente',
+              clienteId: c.id,
+              texto: fala,
+              querPessoa: jeito === 'humano',
+            })
+            noFio(c.id, 'cliente', fala)
+            if (jeito === 'humano') setHumano((h) => h ?? c.id)
+          })
+          depois(quando + 1300, () => {
+            const cliente = porId(atual.current.clientes, c.id) ?? c
+            const acao = respostaDoAtendente(
+              atual.current,
+              cliente,
+              jeito,
+              tipo,
+            )
+            if (acao.marcar) placar.marcaram++
+            por({ tipo: 'enviada', clienteId: c.id, texto: acao.fala })
+            noFio(c.id, 'atendente', acao.fala)
+            fazer(cliente, acao)
+          })
+        })
+        if (comMensagem.length > 1)
+          depois(ultima + 2600, () =>
+            por({
+              tipo: 'atendente',
+              texto: `Resumo: ${placar.responderam} de ${placar.total} responderam${placar.marcaram ? `, ${placar.marcaram} já marcaram` : ''}${placar.pessoa ? `, ${placar.pessoa} pediram uma pessoa` : ''}. Quem não respondeu eu chamo de novo amanhã.`,
+            }),
+          )
+      })
+    },
+    [depois, fazer, mudar, noFio, por],
+  )
+
+  const responder = useCallback(
+    (texto: string) => {
+      setPensando(true)
+      depois(DEMORA, () => {
+        setPensando(false)
+        por({ tipo: 'atendente', texto })
+      })
+    },
+    [depois, por],
+  )
+
+  /** O dono pede algo ao atendente (escrito ou num botão). */
+  const pedir = useCallback(
+    (texto: string) => {
+      const limpo = texto.trim()
+      if (!limpo) return
+      por({ tipo: 'dono', texto: limpo })
+      const pedido = entenderPedido(atual.current, limpo, foco)
+      if (pedido.tipo === 'mensagem')
+        enviar(pedido.mensagem, pedido.para, pedido.texto)
+      else if (pedido.tipo === 'pergunta')
+        responder(respostaDaPergunta(atual.current, pedido.qual))
+      else
+        responder(
+          'Posso avisar das promoções, mandar lembretes, chamar quem sumiu, dar parabéns, ou contar o resumo, o caixa e quem trabalha hoje. Para escrever a alguém, diga o nome (ex.: "avisa a Carla que chegou a cor nova").',
+        )
+    },
+    [enviar, foco, por, responder],
+  )
+
+  const perguntar = (qual: PerguntaDoDono) =>
+    responder(respostaDaPergunta(atual.current, qual))
+
+  /** Vindo da ficha do cliente: o atendente fica pronto para falar com ele. */
+  const falarCom = useCallback(
+    (clienteId: string) => {
+      const n = atual.current
+      const c = porId(n.clientes, clienteId)
+      if (!c) return
+      setAba('conversa')
+      setFoco(clienteId)
+      const ficha = fichaDoCliente(n, clienteId)
+      const levar = ficha.maisComprados[0]?.produto?.nome
+      responder(
+        [
+          `Pronto para falar com ${c.nome}.`,
+          ficha.ultima ? `Última vez: ${diaCurto(ficha.ultima.dia)}.` : '',
+          levar ? `Costuma levar ${levar}.` : '',
+          c.gostos.length
+            ? `Gosta de ${c.gostos.slice(0, 2).join(' e ')}.`
+            : '',
+          'O que eu mando? Escreva do seu jeito que eu ajeito, ou toque numa sugestão.',
+        ]
+          .filter(Boolean)
+          .join(' '),
+      )
+    },
+    [responder],
+  )
+
+  // ── conversa direta: o dono fala com o cliente ──
+  const falarDireto = (evento: FormEvent<HTMLFormElement>) => {
+    evento.preventDefault()
+    const campo = evento.currentTarget.elements.namedItem(
+      'direto',
+    ) as HTMLInputElement | null
+    const texto = campo?.value.trim() ?? ''
+    if (!texto || !humano || !campo) return
+    campo.value = ''
+    const c = porId(atual.current.clientes, humano)
+    noFio(humano, 'dono', texto)
+    if (!c) return
+    const quem = humano
+    depois(1200, () => setClienteDigitando(quem))
+    depois(3000, () => {
+      setClienteDigitando(null)
+      noFio(quem, 'cliente', respostaAoDono(c, vez.current++))
     })
-    if (!visto) setNaoLidos((n) => n + novos.length)
   }
 
-  // abre com os avisos guardados, ou com o resumo do dia
-  // biome-ignore lint/correctness/useExhaustiveDependencies: roda quando a suíte termina de ler o exemplo
-  useEffect(() => {
-    if (!pronto || anterior.current) return
-    anterior.current = negocio
-    let guardados: AvisoDoAtendente[] = []
-    try {
-      guardados = JSON.parse(localStorage.getItem(CHAVE) ?? '[]')
-    } catch {
-      // começa do zero
+  const devolver = () => {
+    const c = humano ? porId(atual.current.clientes, humano) : null
+    setHumano(null)
+    if (c) {
+      mudar((n) =>
+        mudancas.aprender(
+          n,
+          c.id,
+          `Conversou com a equipe em ${diaCurto(hojeISO())}.`,
+          hojeISO(),
+        ),
+      )
+      responder(
+        `Voltei a cuidar da conversa com ${primeiroNome(c.nome)}. Anotei na ficha.`,
+      )
     }
-    if (guardados.length) setAvisos(guardados)
-    else avisar([{ tom: 'info', texto: resumoDoDia(negocio) }])
-    const ola = saudacaoAoCliente(negocio)
-    setConversa([{ id: id(), quem: 'atendente', texto: ola.fala }])
-    setOpcoes(ola.opcoes)
-  }, [pronto])
+  }
 
-  // a cada mudança salva: o que mudou vira aviso
-  // biome-ignore lint/correctness/useExhaustiveDependencies: compara só quando o negócio muda
-  useEffect(() => {
-    const antes = anterior.current
-    if (!antes || antes === negocio) return
-    anterior.current = negocio
-    if (pular.current) {
-      pular.current = false
-      return
-    }
-    avisar(avisosDaMudanca(antes, negocio))
-  }, [negocio])
+  const aoPedir = (evento: FormEvent<HTMLFormElement>) => {
+    evento.preventDefault()
+    const campo = evento.currentTarget.elements.namedItem(
+      'pedido',
+    ) as HTMLInputElement | null
+    if (!campo) return
+    pedir(campo.value)
+    campo.value = ''
+  }
 
-  useEffect(() => {
-    if (visto) setNaoLidos(0)
-  }, [visto])
-
+  // ── o celular de quem testa (faz o papel de um cliente) ──
   const enviarComoCliente = (texto: string) => {
     const limpo = texto.trim()
     if (!limpo || digitando) return
-    setConversa((c) => [...c, { id: id(), quem: 'cliente', texto: limpo }])
+    setCelular((c) => [
+      ...c,
+      { id: novoId(), quem: 'cliente', texto: limpo, hora: horaAgora() },
+    ])
     setOpcoes([])
     setDigitando(true)
-    const resposta = respostaAoCliente(negocio, HORARIOS, etapa, limpo)
-    window.setTimeout(() => {
-      setConversa((c) => [
-        ...c,
-        { id: id(), quem: 'atendente', texto: resposta.fala },
-      ])
-      setOpcoes(resposta.opcoes)
-      setEtapa(resposta.etapa)
+    const comecoDeAssunto = etapa.etapa === 'livre'
+    depois(DEMORA, () => {
+      const r = respostaAoCliente(atual.current, etapa, limpo)
       setDigitando(false)
-      // no meio de uma marcação fica quieto: avisa o assunto novo e o resultado
-      if (resposta.chamarPessoa)
-        avisar([
-          {
-            tom: 'alerta',
-            texto: `Cliente pediu uma pessoa da equipe: “${limpo}”. Eu não soube responder sozinho.`,
-          },
-        ])
-      else if (etapa.etapa === 'livre')
-        avisar([
-          {
-            tom: 'cliente',
-            texto: `Cliente no WhatsApp: “${limpo}”. Já respondi.`,
-          },
-        ])
-      if (resposta.marcar)
-        marcar({
-          cliente: resposta.marcar.cliente,
-          servicoId: resposta.marcar.servicoId,
-          profissionalId: resposta.marcar.vaga.profissionalId,
-          inicio: resposta.marcar.vaga.inicio,
-          origem: 'bot',
+      setCelular((c) => [
+        ...c,
+        { id: novoId(), quem: 'atendente', texto: r.fala, hora: horaAgora() },
+      ])
+      setOpcoes(r.opcoes)
+      setEtapa(r.etapa)
+      if (r.marcar) {
+        const { cliente, servicoId, vaga } = r.marcar
+        mudar((n) =>
+          mudancas.marcar(n, {
+            cliente,
+            servicoId,
+            recursoId: vaga.recursoId,
+            dia: vaga.dia,
+            inicio: vaga.inicio,
+            ate: vaga.ate,
+            origem: 'bot',
+          }),
+        )
+      }
+      if (r.chamarPessoa)
+        por({
+          tipo: 'aviso',
+          tom: 'alerta',
+          texto: `Um cliente no WhatsApp pediu uma pessoa: "${limpo}". Responda pelo celular do cliente.`,
         })
-    }, DEMORA_DA_RESPOSTA)
+      else if (comecoDeAssunto)
+        por({
+          tipo: 'aviso',
+          tom: 'cliente',
+          texto: `Cliente no WhatsApp: "${limpo}". Estou atendendo.`,
+        })
+    })
   }
 
-  const respostasDoDono: Record<PerguntaDoDono, () => string> = {
-    resumo: () => resumoDoDia(negocio),
-    proximo: () => proximoAtendimento(negocio),
-    falta: () => oQueFalta(negocio),
+  const aoEnviarComoCliente = (evento: FormEvent<HTMLFormElement>) => {
+    evento.preventDefault()
+    const campo = evento.currentTarget.elements.namedItem(
+      'mensagem',
+    ) as HTMLInputElement | null
+    if (!campo) return
+    enviarComoCliente(campo.value)
+    campo.value = ''
+  }
+
+  const escolherAba = (qual: AbaDoAtendente) => {
+    setAba(qual)
+    if (qual === 'celular' && !celular.length) {
+      const s = saudacaoAoCliente(atual.current)
+      setCelular([
+        { id: novoId(), quem: 'atendente', texto: s.fala, hora: horaAgora() },
+      ])
+      setOpcoes(s.opcoes)
+      setEtapa(s.etapa)
+    }
+  }
+
+  const recomecar = () => {
+    relogios.current.forEach((r) => {
+      window.clearTimeout(r)
+    })
+    relogios.current = []
+    setGuardados((antes) => ({ ...antes, [modelo]: VAZIO }))
+    try {
+      localStorage.removeItem(chave(modelo))
+    } catch {
+      // nada guardado
+    }
+    setFoco(null)
+    setHumano(null)
+    setCelular([])
+    setOpcoes([])
+    setEtapa({ etapa: 'livre' })
+    setNaoLidos(0)
+    anterior.current = null
   }
 
   return {
-    avisos,
+    itens: conversa.itens,
+    fios: conversa.fios,
     aba,
-    escolherAba: setAba,
+    escolherAba,
     naoLidos,
-    conversa,
+    pensando,
+    clienteDigitando,
+    foco,
+    tirarFoco: () => setFoco(null),
+    humano,
+    atender: (clienteId: string) => setHumano(clienteId),
+    devolver,
+    falarDireto,
+    pedir,
+    aoPedir,
+    perguntar,
+    enviar,
+    falarCom,
+    celular,
     opcoes,
     digitando,
-    perguntar: (qual: PerguntaDoDono) =>
-      avisar([{ tom: 'info', texto: respostasDoDono[qual]() }]),
     enviarComoCliente,
-    aoEnviar: (evento: FormEvent<HTMLFormElement>) => {
-      evento.preventDefault()
-      const campo = evento.currentTarget.elements.namedItem('mensagem')
-      if (!(campo instanceof HTMLInputElement)) return
-      enviarComoCliente(campo.value)
-      campo.value = ''
-    },
-    /** "Recomeçar o exemplo": a volta ao começo não vira uma enxurrada de avisos */
-    recomecar: () => {
-      pular.current = true
-      try {
-        localStorage.removeItem(CHAVE)
-      } catch {
-        // nada a apagar
-      }
-      setAvisos([])
-      setNaoLidos(0)
-      setEtapa({ etapa: 'livre' })
-      anterior.current = null
-    },
+    aoEnviarComoCliente,
+    recomecar,
   }
 }
+
+export type Atendente = ReturnType<typeof useAtendenteDaSuite>

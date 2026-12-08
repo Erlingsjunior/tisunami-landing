@@ -166,6 +166,9 @@ export function useLayoutDaSuite() {
       soltarOuPrender: () =>
         abrirAtendente(modo === 'flutuante' ? 'lado' : 'flutuante'),
       fechar: () => setModo('fechada'),
+      abrir: () => {
+        if (modo === 'fechada') abrirAtendente(ultimo)
+      },
     },
   }
 }

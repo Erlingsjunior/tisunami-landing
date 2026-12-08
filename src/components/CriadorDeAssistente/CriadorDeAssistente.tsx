@@ -16,8 +16,11 @@ import type { CriadorDeAssistenteProps } from './CriadorDeAssistente.types'
 
 // Só JSX. Estado e chamadas ao motor ficam em useCriadorDeAssistente; o
 // retorno de cada campo e a prévia com o nome, em useFichaDoCriador.
-export function CriadorDeAssistente(t: CriadorDeAssistenteProps) {
-  const c = useCriadorDeAssistente()
+export function CriadorDeAssistente({
+  doTime = false,
+  ...t
+}: CriadorDeAssistenteProps & { doTime?: boolean }) {
+  const c = useCriadorDeAssistente(doTime)
   const ficha = useFichaDoCriador()
   const nomeDaPrevia = ficha.empresa || t.previa.semNome
   const etapa = c.sessao?.stage
