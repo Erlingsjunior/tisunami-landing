@@ -33,8 +33,8 @@ const palavras = (texto: string) =>
 
 /**
  * O nome digitado confere se começa pelo primeiro nome do cadastro e todas as
- * outras palavras também estão nele. "Marcelo", "marcelo mokrejs" e
- * "Marcélo Mokrejs" entram; "Mokrejs" sozinho ou "Marcelo Silva", não.
+ * outras palavras também estão nele. "Ana", "ana souza" e
+ * "Âna Souza" entram; "Souza" sozinho ou "Ana Lima", não.
  */
 export function nomeConfere(digitado: string, cadastrado: string) {
   const d = palavras(digitado)

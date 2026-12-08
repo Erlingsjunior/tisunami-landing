@@ -39,7 +39,7 @@ export const painelConteudo = painelTemplateDataSchema.parse({
         titulo: 'Cadastrar no time',
         descricao:
           'O código do cartão é criado na hora, a partir do nome e do time.',
-        nome: { rotulo: 'Nome completo', dica: 'Marcelo Mokrejs' },
+        nome: { rotulo: 'Nome completo', dica: 'Ana Souza' },
         funcao: { rotulo: 'Função', dica: 'Novos negócios' },
         time: { rotulo: 'Time (opcional)', dica: 'Growth Vendas' },
         telefone: { rotulo: 'Telefone (opcional)', dica: '(11) 99999-9999' },
