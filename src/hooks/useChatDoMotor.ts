@@ -7,6 +7,8 @@ export const PAGINAS_SEM_CHAT_DO_SITE = [
   '/botai',
   '/en/botai',
   '/es/botai',
+  // a área do time tem a Maia, a Marina e o atendente da suíte nas abas
+  '/login',
 ] as const
 
 const naPagina = (caminho: string, pagina: string) =>
