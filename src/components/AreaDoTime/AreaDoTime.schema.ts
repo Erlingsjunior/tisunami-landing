@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 const opcaoSchema = z.object({
-  id: z.enum(['maia', 'marina', 'dave', 'pessoa']),
+  id: z.enum(['maia', 'marina', 'suite', 'dave', 'cartao']),
   nome: z.string(),
   descricao: z.string(),
 })
@@ -23,10 +23,21 @@ export const areaDoTimeDataSchema = z.object({
   dentro: z.object({
     selo: z.string(),
     saudacao: z.string(),
-    descricao: z.string(),
-    opcoes: z.array(opcaoSchema).length(4),
+    opcoes: z.array(opcaoSchema).length(5),
+    /** Botão discreto: abre a janela "Falar com a T.I.Sunami". */
+    pessoa: z.string(),
+    cartao: z.object({ abrir: z.string(), descricao: z.string() }),
     abrindo: z.string(),
     dormindo: z.object({ titulo: z.string(), texto: z.string() }),
+    conversas: z.object({
+      titulo: z.string(),
+      nova: z.string(),
+      vazio: z.string(),
+      atual: z.string(),
+      trocarLado: z.string(),
+      mostrar: z.string(),
+      esconder: z.string(),
+    }),
   }),
   erros: z.record(z.string(), z.string()),
 })

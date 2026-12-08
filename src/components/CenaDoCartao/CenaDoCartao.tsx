@@ -10,16 +10,17 @@ export function CenaDoCartao({
   atalho,
   acao,
   aoCriarMar,
+  cheia = false,
   children,
 }: CenaDoCartaoProps) {
   return (
-    <div className={s.pagina}>
+    <div className={s.pagina({ cheia })}>
       <div className={s.mar}>
         <OceanoCanvas aoCriar={aoCriarMar} />
       </div>
       <div className={s.veu} aria-hidden="true" />
 
-      <header className={s.topo}>
+      <header className={s.topo({ cheia })}>
         <a className={s.marca} href={marca.href} aria-label={marca.rotulo}>
           <span className={s.sigla}>{marca.sigla}</span>
           {marca.nome}
@@ -39,7 +40,7 @@ export function CenaDoCartao({
         </div>
       </header>
 
-      <main className={s.conteudo}>
+      <main className={s.conteudo({ cheia })}>
         <h1 className={s.titulo}>{titulo}</h1>
         {children}
       </main>

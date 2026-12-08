@@ -14,11 +14,14 @@ export function BotaoDeAgua({
   desativado = false,
   aoClicar,
   tamanho = 'normal',
+  icone: Icone,
+  titulo,
 }: BotaoDeAguaProps) {
   const miolo = (
     <>
       <PilulaDeAgua />
       <span className={s.varre} aria-hidden="true" />
+      {Icone ? <Icone className={s.icone} aria-hidden="true" /> : null}
       <span className={s.rotulo}>{rotulo}</span>
       {externo ? <ArrowUpRight className={s.seta} aria-hidden="true" /> : null}
     </>
@@ -30,6 +33,7 @@ export function BotaoDeAgua({
         className={s.raiz({ variante, tamanho })}
         type={tipo === 'submit' ? 'submit' : 'button'}
         disabled={desativado}
+        title={titulo}
         onClick={aoClicar}
       >
         {miolo}

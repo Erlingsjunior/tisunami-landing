@@ -1,3 +1,4 @@
+import type { LucideIcon } from 'lucide-react'
 import type { z } from 'zod'
 import type { botaoDeAguaDataSchema } from './BotaoDeAgua.schema'
 
@@ -12,5 +13,9 @@ export type BotaoDeAguaProps = Omit<
   /** Só para o botão (sem href): o que fazer no clique. */
   aoClicar?: () => void
   /** grande: a chamada final da página. */
-  tamanho?: 'normal' | 'grande'
+  tamanho?: 'normal' | 'grande' | 'pequeno'
+  /** Ícone antes do rótulo (lucide). */
+  icone?: LucideIcon
+  /** Nome para leitores de tela, quando o rótulo sozinho não basta. */
+  titulo?: string
 }

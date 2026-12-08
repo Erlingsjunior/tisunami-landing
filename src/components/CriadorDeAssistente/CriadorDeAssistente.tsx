@@ -2,6 +2,7 @@ import { Check, Sparkles } from 'lucide-react'
 import { Fragment, useEffect, useRef } from 'react'
 import { BotaoDeAgua } from '@/components/BotaoDeAgua/BotaoDeAgua'
 import { PainelDeConfianca } from '@/components/PainelDeConfianca/PainelDeConfianca'
+import { RostoAnimado } from '@/components/RostoAnimado/RostoAnimado'
 import {
   type Mensagem,
   useCriadorDeAssistente,
@@ -24,7 +25,14 @@ export function CriadorDeAssistente(t: CriadorDeAssistenteProps) {
 
   const cabecalho = (
     <header className={s.cabecalho}>
-      <p className={s.selo}>{t.selo}</p>
+      <div className={s.apresentacao}>
+        <RostoAnimado
+          personagem="dave"
+          nome="Dave"
+          humor={c.ocupado ? 'escrevendo' : c.sessao ? 'explicando' : 'oi'}
+        />
+        <p className={s.selo}>{t.selo}</p>
+      </div>
       <h2 className={s.titulo}>{t.titulo}</h2>
       <p className={s.descricao}>{t.descricao}</p>
     </header>

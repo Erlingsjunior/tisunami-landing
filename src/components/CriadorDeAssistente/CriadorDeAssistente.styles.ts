@@ -5,6 +5,7 @@ export const criadorDeAssistenteStyles = {
   luz: 'luz-submersa pointer-events-none absolute inset-0',
   miolo: 'relative mx-auto flex w-full max-w-[90rem] flex-col gap-12',
   cabecalho: 'flex max-w-3xl flex-col gap-4',
+  apresentacao: 'flex items-center gap-4',
   selo: 'text-[0.6875rem] font-medium uppercase tracking-[0.28em] text-onda sm:text-sm',
   titulo:
     'font-display text-[clamp(2rem,6vw,4.5rem)] font-black uppercase leading-[0.92] tracking-[-0.02em] text-espuma [font-stretch:110%] text-balance',

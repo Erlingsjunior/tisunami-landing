@@ -1,13 +1,29 @@
 import { cva } from 'class-variance-authority'
 
 export const cenaDoCartaoStyles = {
-  pagina: 'relative isolate flex min-h-dvh flex-col overflow-hidden bg-abismo',
+  // Tela cheia (área do time por dentro): a página fica do tamanho da janela e o
+  // conteúdo ocupa toda a parte de baixo do cabeçalho.
+  pagina: cva('relative isolate flex flex-col overflow-hidden bg-abismo', {
+    variants: { cheia: { true: 'h-dvh', false: 'min-h-dvh' } },
+    defaultVariants: { cheia: false },
+  }),
   // O mesmo mar do site, em WebGL e calmo: aqui a onda não vem, só o mar
   // aberto, o céu e o código correndo na água. Sem WebGL, fica o horizonte em CSS.
   mar: 'pointer-events-none absolute inset-0 -z-20',
   // Escurece o alto e o pé para o cabeçalho e o cartão lerem bem sobre a água.
   veu: 'pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(2_8_18/0.6)_0%,rgb(2_8_18/0)_24%,rgb(2_8_18/0)_66%,rgb(2_8_18/0.7)_100%)]',
-  topo: 'mx-auto flex w-full max-w-[90rem] items-center justify-between gap-4 px-5 py-5 sm:px-10 sm:py-7',
+  topo: cva(
+    'mx-auto flex w-full items-center justify-between gap-4 px-5 sm:px-10',
+    {
+      variants: {
+        cheia: {
+          true: 'max-w-none py-3 sm:px-6 sm:py-3.5',
+          false: 'max-w-[90rem] py-5 sm:py-7',
+        },
+      },
+      defaultVariants: { cheia: false },
+    },
+  ),
   marca:
     'rounded-sm font-display text-xl font-extrabold tracking-tight text-espuma [font-stretch:110%] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda sm:text-2xl',
   sigla: 'text-onda',
@@ -22,7 +38,14 @@ export const cenaDoCartaoStyles = {
       defaultVariants: { comAcao: false },
     },
   ),
-  conteudo:
-    'flex flex-1 flex-col items-center justify-center px-5 pt-2 pb-8 sm:pb-16',
+  conteudo: cva('flex min-h-0 flex-1 flex-col', {
+    variants: {
+      cheia: {
+        true: 'px-3 pb-3 sm:px-5 sm:pb-5',
+        false: 'items-center justify-center px-5 pt-2 pb-8 sm:pb-16',
+      },
+    },
+    defaultVariants: { cheia: false },
+  }),
   titulo: 'sr-only',
 }

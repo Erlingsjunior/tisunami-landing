@@ -35,7 +35,10 @@ export const loginConteudo = loginTemplateDataSchema.parse({
       titulo: 'Entrar',
       descricao: 'Use o seu nome e o código do seu cartão.',
       nome: { rotulo: 'Seu nome', dica: 'Como está no seu cartão' },
-      codigo: { rotulo: 'Código do cartão', dica: 'Letras e números do cartão' },
+      codigo: {
+        rotulo: 'Código do cartão',
+        dica: 'Letras e números do cartão',
+      },
       acao: 'Entrar',
       ocupado: 'Conferindo…',
       erro: 'Nome ou código não conferem.',
@@ -43,18 +46,17 @@ export const loginConteudo = loginTemplateDataSchema.parse({
     dentro: {
       selo: 'Área do time',
       saudacao: 'Olá,',
-      descricao:
-        'Aqui você usa tudo sem o limite do teste. Escolha com quem quer falar.',
       opcoes: [
         {
           id: 'maia',
           nome: 'Maia',
           descricao: 'Especialista em Microsoft 365 e Copilot',
         },
+        { id: 'marina', nome: 'Marina', descricao: 'Atendente da T.I.Sunami' },
         {
-          id: 'marina',
-          nome: 'Marina',
-          descricao: 'Atendente da T.I.Sunami',
+          id: 'suite',
+          nome: 'Suíte',
+          descricao: 'Os aplicativos do negócio, de uso livre',
         },
         {
           id: 'dave',
@@ -62,15 +64,29 @@ export const loginConteudo = loginTemplateDataSchema.parse({
           descricao: 'Cria um assistente de WhatsApp',
         },
         {
-          id: 'pessoa',
-          nome: 'T.I.Sunami',
-          descricao: 'Mande uma mensagem para uma pessoa',
+          id: 'cartao',
+          nome: 'Meu cartão',
+          descricao: 'O seu cartão de visitas',
         },
       ],
+      pessoa: 'Falar com a T.I.Sunami',
+      cartao: {
+        abrir: 'Abrir o cartão',
+        descricao: 'O seu cartão de visitas, pronto para compartilhar.',
+      },
       abrindo: 'Abrindo a conversa…',
       dormindo: {
         titulo: 'O motor está descansando agora.',
         texto: 'Ele volta em instantes; a janela tenta de novo sozinha.',
+      },
+      conversas: {
+        titulo: 'Conversas',
+        nova: 'Nova conversa',
+        vazio: 'As suas conversas aparecem aqui para você continuar depois.',
+        atual: 'aberta agora',
+        trocarLado: 'Trocar de lado',
+        mostrar: 'Conversas',
+        esconder: 'Fechar a lista',
       },
     },
     erros: {

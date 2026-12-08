@@ -8,7 +8,7 @@ const vidro =
 
 export const botaoDeAguaStyles = {
   raiz: cva(
-    `chip-vivo contorno-vivo group/pilula relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-abismo font-semibold text-white [text-shadow:0_1px_2px_rgb(2_8_18/0.95),0_0_12px_rgb(2_8_18/0.8)] transition-[box-shadow,translate,opacity] duration-500 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda disabled:cursor-progress disabled:opacity-60 disabled:hover:translate-y-0 motion-reduce:transition-none max-sm:w-full ${vidro}`,
+    `chip-vivo contorno-vivo group/pilula relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-abismo font-semibold text-white [text-shadow:0_1px_2px_rgb(2_8_18/0.95),0_0_12px_rgb(2_8_18/0.8)] transition-[box-shadow,translate,opacity] duration-500 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onda disabled:cursor-progress disabled:opacity-60 disabled:hover:translate-y-0 motion-reduce:transition-none ${vidro}`,
     {
       variants: {
         // Os dois são cheios de água (decisão do Erling): o principal só
@@ -20,9 +20,12 @@ export const botaoDeAguaStyles = {
             'hover:shadow-[inset_0_1px_0_rgb(234_246_247/0.4),0_0_0_1px_rgb(47_240_222/0.5),0_0_32px_-4px_rgb(47_240_222/0.6),0_18px_50px_-18px_rgb(47_240_222/0.6)] focus-visible:shadow-[0_0_32px_-4px_rgb(47_240_222/0.6)]',
         },
         tamanho: {
-          normal: 'min-h-14 px-8 text-base sm:text-lg',
+          normal: 'min-h-14 px-8 text-base max-sm:w-full sm:text-lg',
+          // Discreto, para ações dentro de telas de trabalho (área do time, suíte).
+          pequeno: 'min-h-9 px-4 text-sm',
           // A chamada final da página: maior, para ser o clímax.
-          grande: 'min-h-16 px-10 text-lg sm:min-h-20 sm:px-14 sm:text-2xl',
+          grande:
+            'min-h-16 px-10 text-lg max-sm:w-full sm:min-h-20 sm:px-14 sm:text-2xl',
         },
       },
       defaultVariants: { tamanho: 'normal' },
@@ -34,5 +37,6 @@ export const botaoDeAguaStyles = {
   // Se o rótulo precisar de duas linhas (celular estreito), quebra centrado e
   // equilibrado, nunca uma palavra sozinha embaixo.
   rotulo: 'relative text-balance text-center leading-tight',
+  icone: 'relative size-4 shrink-0',
   seta: 'relative size-5 transition-transform duration-500 group-hover/pilula:translate-x-0.5 group-hover/pilula:-translate-y-0.5',
 }

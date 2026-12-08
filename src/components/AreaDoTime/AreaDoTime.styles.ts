@@ -1,45 +1,89 @@
 import { cva } from 'class-variance-authority'
 import { painelStyles } from '@/components/Painel/Painel.styles'
 
-// O mesmo corpo do painel (vidro escuro sobre o mar, botão cheio de água);
-// dentro, as quatro opções e a janela da escolhida.
+// Fora: o mesmo cartão do painel (vidro escuro sobre o mar, botão cheio de
+// água). Dentro: um aplicativo em tela cheia, com abas compactas no alto e a
+// opção escolhida ocupando todo o resto da janela.
 export const areaDoTimeStyles = {
   ...painelStyles,
-  raiz: cva(painelStyles.raiz({ largo: false }), {
-    variants: {
-      largo: {
-        true: '!w-[min(96vw,72rem)]',
-        false: '',
-      },
-    },
-  }),
-  opcoes: 'mt-7 grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-4',
-  // Cada opção é um botão cheio: a escolhida brilha em água.
-  opcao: cva(
-    'flex h-full w-full cursor-pointer flex-col items-start gap-1.5 rounded-2xl border px-4 py-4 text-left transition-[background-color,border-color,box-shadow,scale] duration-300 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espuma',
+  dentro:
+    'flex min-h-0 w-full flex-1 flex-col gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500',
+  barra:
+    'flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl border border-onda/20 bg-abismo/70 px-4 py-2.5 backdrop-blur-xl',
+  ola: 'flex items-baseline gap-3',
+  olaSelo:
+    'text-[0.625rem] font-semibold uppercase tracking-[0.24em] text-onda max-sm:hidden',
+  olaNome:
+    'font-display text-lg font-black uppercase leading-none text-espuma [font-stretch:110%]',
+  abas: 'min-w-0 max-w-full overflow-x-auto [scrollbar-width:none]',
+  // Abas compactas e cheias de água; a escolhida brilha.
+  aba: cva(
+    'inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide transition-[background-color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espuma sm:text-[0.8125rem]',
     {
       variants: {
         ativa: {
-          true: 'border-onda bg-onda text-abismo shadow-[0_0_40px_rgb(47_240_222/0.45)]',
+          true: 'border-onda bg-onda text-abismo shadow-[0_0_28px_rgb(47_240_222/0.45)]',
           false:
-            'border-onda/35 bg-onda/[0.12] text-espuma hover:border-onda hover:bg-onda/25',
+            'border-onda/35 bg-onda/[0.14] text-espuma hover:border-onda hover:bg-onda/25',
         },
       },
     },
   ),
-  opcaoTopo:
-    'flex items-center gap-2 font-display text-lg font-black uppercase leading-none [font-stretch:110%]',
-  opcaoIcone: 'size-5 shrink-0',
-  opcaoTexto: cva('text-xs leading-snug', {
-    variants: { ativa: { true: 'text-abismo/80', false: 'text-neblina' } },
-  }),
-  palco: 'mt-6',
+  abaIcone: 'size-4 shrink-0',
+  // Cada troca de aba entra subindo de leve (a chave do painel muda).
+  palco:
+    'relative flex min-h-0 flex-1 gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-500',
+  // A coluna de conversas troca de lado (esquerda ou direita) com um toque.
+  coluna: cva(
+    'flex w-64 shrink-0 flex-col overflow-hidden rounded-2xl border border-onda/20 bg-abismo/70 backdrop-blur-xl max-lg:absolute max-lg:inset-y-0 max-lg:z-10 max-lg:w-[min(80vw,18rem)] max-lg:shadow-[0_0_60px_rgb(0_0_0/0.8)]',
+    {
+      variants: {
+        lado: {
+          esquerda: 'order-first max-lg:left-0',
+          direita: 'order-last max-lg:right-0',
+        },
+        aberta: { true: '', false: 'max-lg:hidden' },
+      },
+    },
+  ),
+  colunaTopo:
+    'flex items-center justify-between gap-2 border-b border-espuma/10 px-3 py-2.5',
+  colunaTitulo:
+    'text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-neblina',
+  colunaBotoes: 'flex items-center gap-1',
+  icone:
+    'inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-neblina transition-colors duration-300 hover:bg-espuma/10 hover:text-onda focus-visible:outline-2 focus-visible:outline-onda',
+  nova: 'mx-3 mt-3 flex [&>*]:w-full',
+  lista:
+    'mt-2 flex min-h-0 flex-1 list-none flex-col gap-0.5 overflow-y-auto p-2',
+  item: cva(
+    'flex w-full cursor-pointer flex-col items-start gap-0.5 rounded-xl px-3 py-2 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-onda',
+    {
+      variants: {
+        atual: {
+          true: 'bg-onda/20 text-espuma',
+          false: 'text-neblina hover:bg-espuma/[0.07] hover:text-espuma',
+        },
+      },
+    },
+  ),
+  itemTitulo: 'line-clamp-2 text-sm leading-snug',
+  itemQuando: 'text-[0.6875rem] text-neblina/80',
+  vazio: 'px-4 py-3 text-xs leading-relaxed text-neblina',
+  janela: 'relative flex min-h-0 min-w-0 flex-1',
+  mostrarConversas:
+    'absolute top-2 z-[5] inline-flex items-center gap-1.5 rounded-full border border-onda/40 bg-abismo/80 px-3 py-1.5 text-xs font-semibold text-onda backdrop-blur-md lg:hidden',
   // Vidro: translúcido e embaçando o mar por trás, como o balão da Marina no site.
   moldura:
-    'overflow-hidden rounded-2xl border border-espuma/15 bg-espuma/[0.06] shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-xl',
-  frame: 'block h-[min(72dvh,44rem)] w-full border-0 bg-transparent',
+    'flex min-h-0 w-full flex-1 overflow-hidden rounded-2xl border border-espuma/15 bg-espuma/[0.06] shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-xl',
+  frame: 'block h-full w-full border-0 bg-transparent',
   espera:
-    'flex h-[min(72dvh,44rem)] flex-col items-center justify-center gap-2 px-6 text-center text-sm text-neblina',
+    'flex h-full w-full flex-col items-center justify-center gap-2 px-6 text-center text-sm text-neblina',
   esperaTitulo: 'text-base font-semibold text-espuma',
-  dave: '-mx-7 sm:-mx-9',
+  cartao:
+    'flex min-h-0 w-full flex-1 flex-col items-center gap-3 overflow-y-auto rounded-2xl border border-onda/15 bg-abismo/60 p-4 backdrop-blur-xl',
+  cartaoTexto: 'flex items-center gap-2 text-sm text-neblina',
+  cartaoPalco: 'flex w-full max-w-3xl flex-1 items-center justify-center py-2',
+  rolagem:
+    'min-h-0 w-full flex-1 overflow-y-auto rounded-2xl border border-onda/15 bg-abismo/70 backdrop-blur-xl',
 }

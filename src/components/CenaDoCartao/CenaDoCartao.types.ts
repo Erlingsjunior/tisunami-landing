@@ -8,5 +8,7 @@ export type CenaDoCartaoProps = z.input<typeof cenaDoCartaoDataSchema> & {
   acao?: { rotulo: string; aoClicar: () => void }
   /** Entrega o controle do mar a quem quiser mexer nele (ex.: pulsar na virada). */
   aoCriarMar?: (oceano: Oceano) => void
+  /** Tela cheia: a página do tamanho da janela, o conteúdo em toda a parte de baixo. */
+  cheia?: boolean
   children: ReactNode
 }
