@@ -3,7 +3,7 @@ import { homeConteudo as pt } from './home'
 import { seletorDeIdioma } from './idiomas'
 
 // Imagens, vídeo e símbolo são os mesmos da versão em português.
-const [botai, karmika, tagged, borai] = pt.projetos.itens
+const [botai, karmika, tagged, borai, qiao] = pt.projetos.itens
 
 /** Home en español. El mismo contrato de la versión en portugués; solo cambian las palabras. */
 export const homeConteudoEs = homeTemplateDataSchema.parse({
@@ -321,6 +321,15 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
           },
         },
       },
+      {
+        ...qiao,
+        tipo: 'Producto propio · Venta por Pix',
+        frase: 'El puente entre tu venta y tu cliente.',
+        descricao:
+          'Para quien vende guías, recetas o clases en PDF: pegas un enlace, la persona paga y el archivo llega solo a su correo.',
+        etiquetas: ['Pix y tarjeta', 'Entrega automática', 'Por invitación'],
+        link: { rotulo: 'Conocer QIAO', href: 'https://qiao.tisunami.com' },
+      },
     ],
   },
   janelaIaFirst: {
@@ -395,7 +404,7 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
       {
         pergunta: '¿Tienen productos propios?',
         resposta:
-          'Sí, cuatro: Tagged, plataforma cívica con IA; Boraí, red social de viajes con conserje; KARMIKA, MMORPG en tiempo real en el navegador; y PRUMO, gestión de obras desde la propia obra.',
+          'Sí, cinco: QIAO, venta de archivos por Pix con entrega automática; Tagged, plataforma cívica con IA; Boraí, red social de viajes con conserje; KARMIKA, MMORPG en tiempo real en el navegador; y PRUMO, gestión de obras desde la propia obra.',
       },
       {
         pergunta: '¿Cómo empieza un proyecto?',

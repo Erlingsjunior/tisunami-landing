@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority'
 
-const tema = { onda: '', arte: '', laranja: '', borai: '' }
+const tema = { onda: '', arte: '', laranja: '', borai: '', qiao: '' }
 
 export const projetosStyles = {
   raiz: 'relative bg-abismo pt-24 sm:pt-36',
@@ -10,12 +10,12 @@ export const projetosStyles = {
   titulo:
     'font-display text-[clamp(2rem,6vw,4.5rem)] font-black uppercase leading-[0.92] tracking-[-0.02em] text-espuma [font-stretch:110%] text-balance',
   descricao: 'max-w-xl text-base leading-relaxed text-neblina sm:text-lg',
-  // Tela dividida (3 ou 4): lado a lado no desktop, um painel sobre o outro no celular.
+  // Tela dividida (3 a 5): lado a lado no desktop, um painel sobre o outro no celular.
   divisao:
     'relative flex flex-col lg:h-[max(44rem,min(88dvh,56rem))] lg:flex-row',
   // O painel aberto cresce e empurra os vizinhos, como água mudando de leito.
   painel: cva(
-    'group relative flex min-h-[max(74dvh,40rem)] flex-1 basis-0 flex-col justify-end overflow-hidden p-7 [container-type:inline-size] transition-[flex-grow] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-12 lg:min-h-0 lg:min-w-0 lg:p-10 lg:[container-type:size] lg:data-[aberto=true]:grow-[2.8] xl:p-12',
+    'group relative flex min-h-[max(74dvh,40rem)] flex-1 basis-0 flex-col justify-end overflow-hidden p-7 [container-type:inline-size] transition-[flex-grow,padding] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-12 lg:min-h-0 lg:min-w-0 lg:p-6 lg:[container-type:size] lg:data-[aberto=true]:grow-[3.8] lg:data-[aberto=true]:p-10 xl:data-[aberto=true]:p-12',
     {
       variants: {
         tema: {
@@ -25,6 +25,8 @@ export const projetosStyles = {
           // Boraí: foto quente de viagem no alto e o areia do app embaixo, com o Azul Maré e o dourado de acento.
           // Texto mais longo: no celular o painel ganha altura para o leque não cobrir o nome.
           borai: 'bg-[#EFEDE6] text-[#16191C] max-lg:min-h-[max(90dvh,52rem)]',
+          // QIAO: o céu vermelho em cima e o chão em vermelho escuro embaixo, onde mora o texto.
+          qiao: 'bg-[#ad0b15] text-[#fff8ec] max-lg:min-h-[max(82dvh,46rem)]',
         },
       },
     },
@@ -43,6 +45,9 @@ export const projetosStyles = {
   }),
   imagem:
     'absolute inset-0 size-full object-cover transition-[scale] duration-[1200ms] ease-out lg:scale-[1.08] lg:group-data-[aberto=true]:scale-100',
+  // A cena começa no topo e termina no chão; o resto do painel segue na mesma cor.
+  cenaNoAlto:
+    'absolute inset-x-0 top-0 h-[40%] w-full object-cover object-top lg:h-[min(40%,22rem)]',
   veu: cva('absolute inset-0', {
     variants: {
       tema: {
@@ -53,6 +58,7 @@ export const projetosStyles = {
         // A foto do pôr do sol fica no alto (atrás dos celulares) e se desfaz no areia, onde mora o texto.
         // Boraí: areia limpo, como o site dele (a foto mora no palco, num cartão).
         borai: 'bg-[#EFEDE6]',
+        qiao: 'bg-[linear-gradient(0deg,rgb(140_8_16/0.9)_0%,transparent_45%)]',
       },
     },
   }),
@@ -136,7 +142,7 @@ export const projetosStyles = {
   palavraGira:
     'inline-block text-[#0A6E8C]',
   // Número do painel e o tipo do produto, no alto.
-  topo: 'absolute inset-x-7 top-7 flex items-baseline gap-4 sm:inset-x-12 sm:top-12 lg:inset-x-10 lg:top-10 xl:inset-x-12 xl:top-12',
+  topo: 'absolute inset-x-7 top-7 flex items-baseline gap-4 sm:inset-x-12 sm:top-12 lg:inset-x-6 lg:top-10 lg:group-data-[aberto=true]:inset-x-10 xl:top-12 xl:group-data-[aberto=true]:inset-x-12',
   numero: cva(
     'font-display text-sm font-black tracking-[0.08em] [font-stretch:112%]',
     {
@@ -146,6 +152,7 @@ export const projetosStyles = {
           arte: 'text-onda',
           laranja: 'text-abismo',
           borai: 'text-[#0A6E8C]',
+          qiao: 'text-[#fff8ec]',
         },
       },
     },
@@ -160,6 +167,7 @@ export const projetosStyles = {
           laranja: 'text-abismo/80',
           borai:
             'rounded-full bg-[#EFEDE6]/90 px-3 py-1 font-semibold text-[#3B4147] max-sm:rounded-xl max-sm:tracking-[0.1em]',
+          qiao: 'text-[#fff8ec]',
         },
       },
     },
@@ -167,7 +175,7 @@ export const projetosStyles = {
   conteudo: 'relative flex flex-col',
   // O nome acompanha a largura do painel: pequeno quando fechado, cheio quando aberto.
   nome: cva(
-    'font-display text-[clamp(2.75rem,15cqw,4.75rem)] font-black uppercase leading-[0.86] tracking-[-0.03em] [font-stretch:118%] lg:text-[clamp(1.75rem,13.5cqw,5.25rem)]',
+    'font-display text-[clamp(2.75rem,15cqw,4.75rem)] font-black uppercase leading-[0.86] tracking-[-0.03em] [font-stretch:118%] lg:text-[clamp(1rem,13.5cqw,5.25rem)]',
     {
       variants: {
         tema: {
@@ -175,6 +183,7 @@ export const projetosStyles = {
           arte: '',
           laranja: 'text-white',
           borai: '!normal-case',
+          qiao: '',
         },
       },
     },
@@ -201,6 +210,7 @@ export const projetosStyles = {
         arte: 'text-neblina',
         laranja: 'text-abismo/85',
         borai: 'font-normal text-[#3B4147]',
+        qiao: 'text-[#ffe3dc]',
       },
     },
   }),
@@ -214,6 +224,7 @@ export const projetosStyles = {
           arte: 'border-espuma/25 text-espuma/90',
           laranja: 'border-abismo/40 text-abismo',
           borai: 'border-[#0A6E8C]/45 bg-white/60 font-semibold text-[#08566E]',
+          qiao: 'border-[#fff8ec]/50 text-[#fff8ec]',
         },
       },
     },
@@ -227,6 +238,7 @@ export const projetosStyles = {
           arte: 'bg-onda text-abismo focus-visible:outline-espuma',
           laranja: 'bg-abismo text-espuma focus-visible:outline-abismo',
           borai: 'bg-[#0A6E8C] text-white focus-visible:outline-[#0A6E8C]',
+          qiao: 'bg-[#fff8ec] text-[#a80c15] focus-visible:outline-[#fff8ec]',
         },
       },
     },
@@ -236,7 +248,7 @@ export const projetosStyles = {
   }),
   // Sinal de "abrir" no canto do painel fechado; some quando ele abre.
   sinal: cva(
-    'pointer-events-none absolute right-7 bottom-7 hidden size-11 place-items-center rounded-full border text-xl font-light transition-[opacity,rotate] duration-500 xl:grid lg:group-data-[aberto=true]:rotate-90 lg:group-data-[aberto=true]:opacity-0 xl:right-12 xl:bottom-12',
+    'pointer-events-none absolute right-7 bottom-7 hidden size-11 place-items-center rounded-full border text-xl font-light transition-[opacity,rotate] duration-500 xl:grid lg:group-data-[aberto=true]:rotate-90 lg:group-data-[aberto=true]:opacity-0 xl:right-6 xl:bottom-12',
     {
       variants: {
         tema: {
@@ -244,6 +256,7 @@ export const projetosStyles = {
           arte: 'border-espuma/30 text-espuma',
           laranja: 'border-abismo/40 text-abismo',
           borai: 'border-[#0A6E8C]/35 text-[#0A6E8C]',
+          qiao: 'border-[#fff8ec]/40 text-[#fff8ec]',
         },
       },
     },

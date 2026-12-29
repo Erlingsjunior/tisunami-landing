@@ -92,6 +92,15 @@ export function Projetos({
                     </div>
                   </>
                 ) : null}
+                {item.cenaNoAlto ? (
+                  <img
+                    className={s.cenaNoAlto}
+                    src={item.cenaNoAlto}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : null}
                 {item.imagem ? (
                   <img
                     className={s.imagem}

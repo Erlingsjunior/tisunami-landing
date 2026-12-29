@@ -340,6 +340,22 @@ export const homeConteudo = homeTemplateDataSchema.parse({
           },
         },
       },
+      {
+        // QIAO está abrindo aos poucos, por convite: nunca dizer que já está aberto a todos.
+        id: 'qiao',
+        tema: 'qiao',
+        tipo: 'Produto próprio · Venda por Pix',
+        nome: 'QIAO',
+        frase: 'A ponte entre sua venda e seu cliente.',
+        descricao:
+          'Para quem vende guia, receita ou aula em PDF: você cola um link, a pessoa paga e o arquivo chega sozinho no e-mail dela.',
+        etiquetas: ['Pix e cartão', 'Entrega automática', 'Por convite'],
+        link: {
+          rotulo: 'Conhecer o QIAO',
+          href: 'https://qiao.tisunami.com',
+        },
+        cenaNoAlto: '/projetos/qiao-ponte.svg',
+      },
     ],
   },
   janelaIaFirst: {
@@ -414,7 +430,7 @@ export const homeConteudo = homeTemplateDataSchema.parse({
       {
         pergunta: 'Vocês têm produtos próprios?',
         resposta:
-          'Sim, quatro: Tagged, plataforma cívica com IA; Boraí, rede social de viagens com concierge; KARMIKA, MMORPG em tempo real no navegador; e PRUMO, gestão de obras direto do canteiro.',
+          'Sim, cinco: QIAO, venda de arquivos por Pix com entrega automática; Tagged, plataforma cívica com IA; Boraí, rede social de viagens com concierge; KARMIKA, MMORPG em tempo real no navegador; e PRUMO, gestão de obras direto do canteiro.',
       },
       {
         pergunta: 'Como começa um projeto?',

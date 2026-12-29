@@ -6,13 +6,13 @@ export const projetosDataSchema = z.object({
   selo: z.string(),
   titulo: z.string(),
   descricao: z.string(),
-  /** Os painéis da tela dividida (3 ou 4 produtos). */
+  /** Os painéis da tela dividida (3 a 5 produtos). */
   itens: z
     .array(
       z.object({
         id: z.string(),
         /** Mundo visual do painel: a água da T.I.Sunami, arte de fundo ou a cor da marca do produto. */
-        tema: z.enum(['onda', 'arte', 'laranja', 'borai']),
+        tema: z.enum(['onda', 'arte', 'laranja', 'borai', 'qiao']),
         tipo: z.string(),
         nome: z.string(),
         /** Logo do produto no lugar do nome escrito (o nome vira o texto alternativo). */
@@ -53,6 +53,8 @@ export const projetosDataSchema = z.object({
           href: z.string(),
           externo: z.boolean().default(true),
         }),
+        /** Cenário desenhado no alto do painel, que continua na cor de baixo (QIAO: a ponte). */
+        cenaNoAlto: z.string().optional(),
         /** Arte que cobre o painel inteiro. */
         imagem: z.object({ src: z.string(), alt: z.string() }).optional(),
         /** Conversa de exemplo, em balões, no alto do painel. */
@@ -75,5 +77,5 @@ export const projetosDataSchema = z.object({
       }),
     )
     .min(3)
-    .max(4),
+    .max(5),
 })
