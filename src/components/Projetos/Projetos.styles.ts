@@ -45,9 +45,10 @@ export const projetosStyles = {
   }),
   imagem:
     'absolute inset-0 size-full object-cover transition-[scale] duration-[1200ms] ease-out lg:scale-[1.08] lg:group-data-[aberto=true]:scale-100',
+  // Aberta, fica mais larga que o painel: a ponte vai para a direita e não cobre o nome em telas baixas.
   // A cena começa no topo e termina no chão; o resto do painel segue na mesma cor.
   cenaNoAlto:
-    'absolute inset-x-0 top-0 h-[40%] w-full object-cover object-top lg:h-[min(40%,22rem)]',
+    'absolute left-0 top-0 h-[40%] w-full max-w-none object-cover object-top lg:h-[min(40%,22rem)] lg:group-data-[aberto=true]:w-[152%]',
   veu: cva('absolute inset-0', {
     variants: {
       tema: {
@@ -190,6 +191,11 @@ export const projetosStyles = {
   ),
   // Logo do produto (ex.: Boraí v2: "Bor" no Azul Maré e "aí" no dourado em degradê).
   logo: 'block h-[0.9em] w-auto max-w-full drop-shadow-[0_2px_10px_rgb(239_237_230/0.9)]',
+  // Acima do nome quando o painel está fechado (estreito); ao lado quando abre.
+  marca:
+    'flex items-end gap-[0.2em] lg:flex-col lg:items-start lg:group-data-[aberto=true]:flex-row lg:group-data-[aberto=true]:items-end',
+  simbolo:
+    'block h-[1.45em] w-auto shrink-0 lg:h-[2.6em] lg:group-data-[aberto=true]:h-[1.45em]',
   // Avisos de reserva sobre a foto: cartãozinho claro, com o sinal no dourado.
   reservas:
     'pointer-events-none absolute right-5 top-[calc(4.5rem+38cqw)] sm:top-[calc(5rem+36cqw)] flex list-none flex-col items-end gap-2 p-0 sm:right-10 lg:right-6 lg:top-[19%] xl:right-8 lg:opacity-0 lg:transition-opacity lg:duration-700 lg:group-data-[aberto=true]:opacity-100 lg:group-data-[aberto=true]:delay-300',

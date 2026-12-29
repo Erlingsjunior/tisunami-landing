@@ -248,6 +248,11 @@ export function Projetos({
                   <h3 className={s.nome({ tema: item.tema })}>
                     {item.logo ? (
                       <img className={s.logo} src={item.logo} alt={item.nome} />
+                    ) : item.simbolo ? (
+                      <span className={s.marca}>
+                        <img className={s.simbolo} src={item.simbolo} alt="" />
+                        {item.nome}
+                      </span>
                     ) : (
                       item.nome
                     )}
@@ -278,7 +283,11 @@ export function Projetos({
                         <a
                           className={s.link({ tema: item.tema })}
                           href={item.link.href}
-                          target="_blank"
+                          target={
+                            item.link.href.startsWith('#')
+                              ? undefined
+                              : '_blank'
+                          }
                           rel="noreferrer"
                         >
                           {item.link.rotulo}

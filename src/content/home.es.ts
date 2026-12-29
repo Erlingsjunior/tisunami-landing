@@ -328,7 +328,7 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
         descricao:
           'Para quien vende guías, recetas o clases en PDF: pegas un enlace, la persona paga y el archivo llega solo a su correo.',
         etiquetas: ['Pix y tarjeta', 'Entrega automática', 'Por invitación'],
-        link: { rotulo: 'Conocer QIAO', href: 'https://qiao.tisunami.com' },
+        link: { rotulo: 'Pedir invitación', href: '#contato' },
       },
     ],
   },

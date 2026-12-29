@@ -17,6 +17,8 @@ export const projetosDataSchema = z.object({
         nome: z.string(),
         /** Logo do produto no lugar do nome escrito (o nome vira o texto alternativo). */
         logo: z.string().optional(),
+        /** Símbolo que fica ao lado do nome escrito (QIAO: a ponte que forma o Q). */
+        simbolo: z.string().optional(),
         /** Até 2 avisos de reserva que flutuam sobre a foto (ex.: "Yoga na praia · amanhã 7h · reservado"). */
         reservas: z.array(z.string()).max(2).optional(),
         frase: z.string(),

@@ -330,7 +330,7 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
         descricao:
           'For people who sell guides, recipes or lessons as PDFs: paste a link, the buyer pays and the file reaches their inbox on its own.',
         etiquetas: ['Pix and card', 'Automatic delivery', 'By invitation'],
-        link: { rotulo: 'Discover QIAO', href: 'https://qiao.tisunami.com' },
+        link: { rotulo: 'Request an invite', href: '#contato' },
       },
     ],
   },

@@ -351,9 +351,11 @@ export const homeConteudo = homeTemplateDataSchema.parse({
           'Para quem vende guia, receita ou aula em PDF: você cola um link, a pessoa paga e o arquivo chega sozinho no e-mail dela.',
         etiquetas: ['Pix e cartão', 'Entrega automática', 'Por convite'],
         link: {
-          rotulo: 'Conhecer o QIAO',
-          href: 'https://qiao.tisunami.com',
+          // Quando qiao.tisunami.com estiver no ar: 'Conhecer o QIAO' e o endereço dele.
+          rotulo: 'Pedir convite',
+          href: '#contato',
         },
+        simbolo: '/projetos/qiao-simbolo.svg',
         cenaNoAlto: '/projetos/qiao-ponte.svg',
       },
     ],
