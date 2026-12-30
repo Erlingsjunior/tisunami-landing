@@ -44,10 +44,17 @@ export const projetosDataSchema = z.object({
                 }),
               )
               .max(3),
-            pedido: z.object({ quem: z.string(), texto: z.string() }).optional(),
+            pedido: z
+              .object({ quem: z.string(), texto: z.string() })
+              .optional(),
           })
           .optional(),
         descricao: z.string(),
+        /** O que o produto faz, um por linha: palavra forte e explicação curta. */
+        pontos: z
+          .array(z.object({ nome: z.string(), texto: z.string() }))
+          .max(4)
+          .optional(),
         etiquetas: z.array(z.string()).default([]),
         /** externo: abre o site do produto em outra aba. Interno: página dentro da T.I.Sunami. */
         link: z.object({

@@ -323,12 +323,36 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
       },
       {
         ...qiao,
-        tipo: 'Producto propio · Venta por Pix',
+        tipo: 'Producto propio · Plataforma de ventas online',
         frase: 'El puente entre tu venta y tu cliente.',
         descricao:
-          'Para quien vende guías, recetas o clases en PDF: pegas un enlace, la persona paga y el archivo llega solo a su correo.',
-        etiquetas: ['Pix y tarjeta', 'Entrega automática', 'Por invitación'],
-        link: { rotulo: 'Pedir invitación', href: '#contato' },
+          'Vende tu producto digital por internet sin montar una tienda. Lo registras, recibes un enlace y lo compartes donde quieras. El cliente paga con Pix o tarjeta y el archivo llega solo a su correo.',
+        pontos: [
+          {
+            nome: 'Cobra',
+            texto:
+              'Pix y tarjeta, con el dinero directo en tu cuenta de Mercado Pago.',
+          },
+          {
+            nome: 'Entrega',
+            texto: 'El archivo sale en cuanto se confirma el pago.',
+          },
+          {
+            nome: 'Avisa',
+            texto: 'Un correo por cada venta y un resumen al día.',
+          },
+          {
+            nome: 'Muestra',
+            texto: 'Quién compró, de dónde vino, qué día y a qué hora.',
+          },
+        ],
+        etiquetas: [
+          'Pix y tarjeta',
+          'Entrega automática',
+          'Gráficos de venta',
+          'Por invitación',
+        ],
+        link: { rotulo: 'Conocer QIAO', href: 'https://qiao.tisunami.com' },
       },
     ],
   },
@@ -404,7 +428,7 @@ export const homeConteudoEs = homeTemplateDataSchema.parse({
       {
         pergunta: '¿Tienen productos propios?',
         resposta:
-          'Sí, cinco: QIAO, venta de archivos por Pix con entrega automática; Tagged, plataforma cívica con IA; Boraí, red social de viajes con conserje; KARMIKA, MMORPG en tiempo real en el navegador; y PRUMO, gestión de obras desde la propia obra.',
+          'Sí, cinco: QIAO, plataforma de ventas online con Pix, tarjeta y entrega automática; Tagged, plataforma cívica con IA; Boraí, red social de viajes con conserje; KARMIKA, MMORPG en tiempo real en el navegador; y PRUMO, gestión de obras desde la propia obra.',
       },
       {
         pergunta: '¿Cómo empieza un proyecto?',

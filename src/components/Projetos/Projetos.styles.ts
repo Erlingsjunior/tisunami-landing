@@ -26,7 +26,8 @@ export const projetosStyles = {
           // Texto mais longo: no celular o painel ganha altura para o leque não cobrir o nome.
           borai: 'bg-[#EFEDE6] text-[#16191C] max-lg:min-h-[max(90dvh,52rem)]',
           // QIAO: o céu vermelho em cima e o chão em vermelho escuro embaixo, onde mora o texto.
-          qiao: 'bg-[#ad0b15] text-[#fff8ec] max-lg:min-h-[max(82dvh,46rem)]',
+          // No celular o texto começa sempre abaixo da ponte, seja qual for o tamanho dele.
+          qiao: 'bg-[#ad0b15] text-[#fff8ec] max-lg:flex-none max-lg:pt-[21rem]',
         },
       },
     },
@@ -48,7 +49,7 @@ export const projetosStyles = {
   // Aberta, fica mais larga que o painel: a ponte vai para a direita e não cobre o nome em telas baixas.
   // A cena começa no topo e termina no chão; o resto do painel segue na mesma cor.
   cenaNoAlto:
-    'absolute left-0 top-0 h-[40%] w-full max-w-none object-cover object-top lg:h-[min(40%,22rem)] lg:group-data-[aberto=true]:w-[152%]',
+    'absolute left-0 top-0 h-[19rem] w-full max-w-none object-cover object-top lg:h-[min(40%,22rem)] lg:group-data-[aberto=true]:w-[152%]',
   veu: cva('absolute inset-0', {
     variants: {
       tema: {
@@ -140,8 +141,7 @@ export const projetosStyles = {
   // "Já decidiu o que vai / viver hoje?": a palavra da vez no Azul Maré.
   fraseGira:
     'pt-5 font-display text-[clamp(1.75rem,7cqw,2.6rem)] leading-[1.05] font-bold tracking-[-0.02em] text-[#16191C]',
-  palavraGira:
-    'inline-block text-[#0A6E8C]',
+  palavraGira: 'inline-block text-[#0A6E8C]',
   // Número do painel e o tipo do produto, no alto.
   topo: 'absolute inset-x-7 top-7 flex items-baseline gap-4 sm:inset-x-12 sm:top-12 lg:inset-x-6 lg:top-10 lg:group-data-[aberto=true]:inset-x-10 xl:top-12 xl:group-data-[aberto=true]:inset-x-12',
   numero: cva(
@@ -208,9 +208,13 @@ export const projetosStyles = {
     'grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-rows-[0fr] lg:opacity-0 lg:group-data-[aberto=true]:grid-rows-[1fr] lg:group-data-[aberto=true]:opacity-100',
   detalhesMiolo:
     '-m-2 flex min-h-0 flex-col gap-4 overflow-hidden p-2 lg:w-[min(27rem,calc(40vw-4rem))]',
-  frase: 'pt-5 font-display text-xl font-bold leading-tight sm:text-2xl',
+  // Estreita quando há cena no alto: não passa por cima da ponte.
+  frase: cva('pt-5 font-display text-xl font-bold leading-tight sm:text-2xl', {
+    variants: { comCena: { true: 'lg:max-w-[20rem]' } },
+  }),
   projetoDescricao: cva('text-base leading-relaxed sm:text-lg', {
     variants: {
+      comPontos: { true: 'lg:text-base lg:leading-normal' },
       tema: {
         onda: 'text-neblina',
         arte: 'text-neblina',
@@ -220,7 +224,16 @@ export const projetosStyles = {
       },
     },
   }),
-  etiquetas: 'flex list-none flex-wrap gap-2 p-0',
+  pontos:
+    'm-0 flex flex-col gap-2 text-base leading-snug lg:gap-1.5 lg:text-sm',
+  ponto: 'grid grid-cols-[5.25rem_1fr] gap-3 lg:grid-cols-[4.5rem_1fr]',
+  pontoNome: 'font-bold',
+  // Com a lista do que o produto faz, as etiquetas só cabem no desktop de tela alta.
+  etiquetas: cva('flex list-none flex-wrap gap-2 p-0', {
+    variants: {
+      comPontos: { true: 'lg:hidden lg:[@media(min-height:56rem)]:flex' },
+    },
+  }),
   etiqueta: cva(
     'rounded-full border px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em]',
     {

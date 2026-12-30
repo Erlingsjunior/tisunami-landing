@@ -325,12 +325,37 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
       },
       {
         ...qiao,
-        tipo: 'Own product · Selling with Pix',
+        tipo: 'Own product · Online sales platform',
         frase: 'The bridge between your sale and your customer.',
         descricao:
-          'For people who sell guides, recipes or lessons as PDFs: paste a link, the buyer pays and the file reaches their inbox on its own.',
-        etiquetas: ['Pix and card', 'Automatic delivery', 'By invitation'],
-        link: { rotulo: 'Request an invite', href: '#contato' },
+          'Sell your digital product online without building a store. You register it, get a link and share it anywhere. The customer pays with Pix or card, and the file reaches their inbox on its own.',
+        pontos: [
+          {
+            nome: 'Charges',
+            texto:
+              'Pix and card, with the money going straight to your Mercado Pago account.',
+          },
+          {
+            nome: 'Delivers',
+            texto: 'The file goes out as soon as the payment is confirmed.',
+          },
+          {
+            nome: 'Notifies',
+            texto: 'An e-mail for every sale and a daily summary.',
+          },
+          {
+            nome: 'Shows',
+            texto:
+              'Who bought, where they came from, on what day and at what time.',
+          },
+        ],
+        etiquetas: [
+          'Pix and card',
+          'Automatic delivery',
+          'Sales charts',
+          'By invitation',
+        ],
+        link: { rotulo: 'Discover QIAO', href: 'https://qiao.tisunami.com' },
       },
     ],
   },
@@ -406,7 +431,7 @@ export const homeConteudoEn = homeTemplateDataSchema.parse({
       {
         pergunta: 'Do you have products of your own?',
         resposta:
-          'Yes, five: QIAO, file sales by Pix with automatic delivery; Tagged, a civic platform with AI; Boraí, a travel social network with a concierge; KARMIKA, a real-time MMORPG in the browser; and PRUMO, construction management straight from the site.',
+          'Yes, five: QIAO, an online sales platform with Pix, card and automatic delivery; Tagged, a civic platform with AI; Boraí, a travel social network with a concierge; KARMIKA, a real-time MMORPG in the browser; and PRUMO, construction management straight from the site.',
       },
       {
         pergunta: 'How does a project start?',

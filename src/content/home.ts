@@ -344,17 +344,37 @@ export const homeConteudo = homeTemplateDataSchema.parse({
         // QIAO está abrindo aos poucos, por convite: nunca dizer que já está aberto a todos.
         id: 'qiao',
         tema: 'qiao',
-        tipo: 'Produto próprio · Venda por Pix',
+        tipo: 'Produto próprio · Plataforma de vendas online',
         nome: 'QIAO',
         frase: 'A ponte entre sua venda e seu cliente.',
         descricao:
-          'Para quem vende guia, receita ou aula em PDF: você cola um link, a pessoa paga e o arquivo chega sozinho no e-mail dela.',
-        etiquetas: ['Pix e cartão', 'Entrega automática', 'Por convite'],
-        link: {
-          // Quando qiao.tisunami.com estiver no ar: 'Conhecer o QIAO' e o endereço dele.
-          rotulo: 'Pedir convite',
-          href: '#contato',
-        },
+          'Venda seu produto digital pela internet sem montar loja. Você cadastra, recebe um link e divulga onde quiser. O cliente paga por Pix ou cartão, e o arquivo chega sozinho no e-mail dele.',
+        pontos: [
+          {
+            nome: 'Cobra',
+            texto:
+              'Pix e cartão, com o dinheiro direto na sua conta do Mercado Pago.',
+          },
+          {
+            nome: 'Entrega',
+            texto: 'O arquivo sai assim que o pagamento é confirmado.',
+          },
+          {
+            nome: 'Avisa',
+            texto: 'Um e-mail a cada venda e um resumo por dia.',
+          },
+          {
+            nome: 'Mostra',
+            texto: 'Quem comprou, de onde veio, em que dia e em que horário.',
+          },
+        ],
+        etiquetas: [
+          'Pix e cartão',
+          'Entrega automática',
+          'Gráficos de venda',
+          'Por convite',
+        ],
+        link: { rotulo: 'Conhecer o QIAO', href: 'https://qiao.tisunami.com' },
         simbolo: '/projetos/qiao-simbolo.svg',
         cenaNoAlto: '/projetos/qiao-ponte.svg',
       },
@@ -432,7 +452,7 @@ export const homeConteudo = homeTemplateDataSchema.parse({
       {
         pergunta: 'Vocês têm produtos próprios?',
         resposta:
-          'Sim, cinco: QIAO, venda de arquivos por Pix com entrega automática; Tagged, plataforma cívica com IA; Boraí, rede social de viagens com concierge; KARMIKA, MMORPG em tempo real no navegador; e PRUMO, gestão de obras direto do canteiro.',
+          'Sim, cinco: QIAO, plataforma de vendas online com Pix, cartão e entrega automática; Tagged, plataforma cívica com IA; Boraí, rede social de viagens com concierge; KARMIKA, MMORPG em tempo real no navegador; e PRUMO, gestão de obras direto do canteiro.',
       },
       {
         pergunta: 'Como começa um projeto?',

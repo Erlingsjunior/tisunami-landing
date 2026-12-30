@@ -262,13 +262,38 @@ export function Projetos({
                       {item.fraseQueGira ? (
                         <FraseQueGira {...item.fraseQueGira} />
                       ) : (
-                        <p className={s.frase}>{item.frase}</p>
+                        <p
+                          className={s.frase({
+                            comCena: Boolean(item.cenaNoAlto),
+                          })}
+                        >
+                          {item.frase}
+                        </p>
                       )}
-                      <p className={s.projetoDescricao({ tema: item.tema })}>
+                      <p
+                        className={s.projetoDescricao({
+                          tema: item.tema,
+                          comPontos: Boolean(item.pontos),
+                        })}
+                      >
                         {item.descricao}
                       </p>
+                      {item.pontos ? (
+                        <dl className={s.pontos}>
+                          {item.pontos.map((ponto) => (
+                            <div key={ponto.nome} className={s.ponto}>
+                              <dt className={s.pontoNome}>{ponto.nome}</dt>
+                              <dd>{ponto.texto}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      ) : null}
                       {item.etiquetas && item.etiquetas.length > 0 ? (
-                        <ul className={s.etiquetas}>
+                        <ul
+                          className={s.etiquetas({
+                            comPontos: Boolean(item.pontos),
+                          })}
+                        >
                           {item.etiquetas.map((etiqueta) => (
                             <li
                               key={etiqueta}
